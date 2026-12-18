@@ -1,0 +1,126 @@
+% Generated from benchmarks/results by benchmarks/report.py.
+\newcommand{\MatchedReplay}{13.5}
+\newcommand{\AnchorReplay}{28.1}
+\newcommand{\AnchorFlip}{35.5}
+\newcommand{\AnchorNll}{5.255}
+\newcommand{\AccuracyRows}{%
+Frozen model & 0.0 & 0.0 & 12.5 & 0.0 & 0.0 & 0.0 & 4.182 \\
+\midrule
+Modal count & 100.0 & 100.0 & 12.5 & 89.1 & 100.0 & 2.8 & 4.339 \\
+Sparse, 2--5 & 100.0 & 100.0 & 12.5 & 89.1 & 100.0 & 2.3 & 4.266 \\
+Sparse, 8--9 & 100.0 & 100.0 & 12.5 & 0.0 & 0.0 & 0.0 & 4.182 \\
+\midrule
+Suffix export, rank 8 & 12.5 & 13.5 & 13.0 & 97.9 & 100.0 & 86.4 & 15.248 \\
+Prompt export, rank 2 & 9.4 & 9.9 & 12.5 & 66.7 & 55.7 & 65.3 & 14.499 \\
+Prompt export, rank 4 & 27.1 & 15.6 & 12.5 & 100.0 & 80.7 & 95.9 & 29.979 \\
+Prompt export, rank 8 & 52.1 & 12.5 & 12.5 & 100.0 & 100.0 & 99.4 & 43.675 \\
+\midrule
+Head LoRA, 100 & 11.5 & 12.5 & 12.5 & 100.0 & 100.0 & 37.4 & 5.343 \\
+Head LoRA, 1,000 & 92.2 & 13.5 & 12.5 & 100.0 & 100.0 & 100.0 & 90.566 \\
+Q,V LoRA, 32 & 14.6 & 12.5 & 12.5 & 0.0 & 100.0 & 26.8 & 4.356 \\
+}
+\newcommand{\CostRows}{%
+Sparse, 2--5 & 0.0179 & 0.0134--0.0399 & 20,564 & --- & 100.0--100.0 \\
+Suffix export, rank 8 & 2.1358 & 2.0844--2.7509 & 1,592,508 & 47.43 & 12.5--12.5 \\
+Prompt export, rank 2 & 1.0508 & 0.8191--1.0531 & 399,036 & 90.11 & 4.7--14.1 \\
+Prompt export, rank 4 & 0.8530 & 0.7925--1.1622 & 796,860 & 84.57 & 25.0--29.7 \\
+Prompt export, rank 8 & 0.8076 & 0.7516--0.8213 & 1,592,508 & 77.27 & 50.0--54.7 \\
+Head LoRA, 100 & 1.3803 & 1.2296--1.7298 & 1,592,508 & --- & 9.4--12.5 \\
+Head LoRA, 1,000 & 16.5447 & 15.6769--17.0056 & 1,592,508 & --- & 87.5--96.9 \\
+Q,V LoRA, 32 & 49.3787 & 47.7356--49.4562 & 1,859,753 & --- & 12.5--17.2 \\
+}
+\newcommand{\ScaleRows}{%
+500 & 12,227 & 18,207 & 17,180 & 0.123 & 0.118--0.133 & 0.455 \\
+2,000 & 48,894 & 56,694 & 52,455 & 0.267 & 0.263--0.452 & 1.325 \\
+5,000 & 122,186 & 119,483 & 107,803 & 0.550 & 0.541--0.683 & 2.662 \\
+}
+\newcommand{\WikiRows}{%
+Frozen & --- & 0 & 3.7980 & 4.1825 & 28.71 & 0.00 \\
+Validation choice & 0.01 & 0.1 & 3.7557 & 4.1678 & 28.66 & 5.47 \\
+Weaker update & 0.05 & 0.1 & 3.7587 & 4.1679 & 28.61 & 4.79 \\
+Default & 0.05 & 1 & 5.3420 & 5.9059 & 26.27 & 27.25 \\
+Higher penalty & 0.15 & 1 & 4.9902 & 5.5060 & 26.76 & 23.34 \\
+}
+\newcommand{\WikiPlot}{%
+\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\footnotesize]
+\node[anchor=west,ink,font=\sffamily\bfseries\small] at (0.1,3.94) {Mean NLL (nats per token)};
+\draw[line] (0.6800,0.0000) -- (6.9800,0.0000);
+\node[left,muted] at (0.6800,0.0000) {4};
+\draw[line] (0.6800,0.6900) -- (6.9800,0.6900);
+\node[left,muted] at (0.6800,0.6900) {4.5};
+\draw[line] (0.6800,1.3800) -- (6.9800,1.3800);
+\node[left,muted] at (0.6800,1.3800) {5};
+\draw[line] (0.6800,2.0700) -- (6.9800,2.0700);
+\node[left,muted] at (0.6800,2.0700) {5.5};
+\draw[line] (0.6800,2.7600) -- (6.9800,2.7600);
+\node[left,muted] at (0.6800,2.7600) {6};
+\draw[line] (0.6800,3.4500) -- (6.9800,3.4500);
+\node[left,muted] at (0.6800,3.4500) {6.5};
+\node[below,muted] at (0.6800,0.0000) {0};
+\node[below,muted] at (1.3100,0.0000) {0.1};
+\node[below,muted] at (2.2550,0.0000) {0.25};
+\node[below,muted] at (3.8300,0.0000) {0.5};
+\node[below,muted] at (6.9800,0.0000) {1};
+\node[below] at (3.83,-.44) {Correction strength $\gamma$};
+\draw[ink,solid,line width=1.0pt] (0.6800,0.2518) -- (1.3100,0.2315) -- (2.2550,0.3611) -- (3.8300,0.9995) -- (6.9800,3.2783);
+\fill[ink] (0.6800,0.2518) circle[radius=1.5pt];
+\fill[ink] (1.3100,0.2315) circle[radius=1.5pt];
+\fill[ink] (2.2550,0.3611) circle[radius=1.5pt];
+\fill[ink] (3.8300,0.9995) circle[radius=1.5pt];
+\fill[ink] (6.9800,3.2783) circle[radius=1.5pt];
+\draw[teal,dashed,line width=1.0pt] (0.6800,0.2518) -- (1.3100,0.2316) -- (2.2550,0.3217) -- (3.8300,0.7964) -- (6.9800,2.6301);
+\fill[teal] (0.6800,0.2518) circle[radius=1.5pt];
+\fill[teal] (1.3100,0.2316) circle[radius=1.5pt];
+\fill[teal] (2.2550,0.3217) circle[radius=1.5pt];
+\fill[teal] (3.8300,0.7964) circle[radius=1.5pt];
+\fill[teal] (6.9800,2.6301) circle[radius=1.5pt];
+\draw[rust,densely dotted,line width=1.0pt] (0.6800,0.2518) -- (1.3100,0.2370) -- (2.2550,0.3015) -- (3.8300,0.6504) -- (6.9800,2.0782);
+\fill[rust] (0.6800,0.2518) circle[radius=1.5pt];
+\fill[rust] (1.3100,0.2370) circle[radius=1.5pt];
+\fill[rust] (2.2550,0.3015) circle[radius=1.5pt];
+\fill[rust] (3.8300,0.6504) circle[radius=1.5pt];
+\fill[rust] (6.9800,2.0782) circle[radius=1.5pt];
+\node[anchor=west,ink,font=\sffamily\bfseries\small] at (8.15,3.94) {Top-1 accuracy (\%)};
+\draw[line] (8.7300,0.4929) -- (15.0300,0.4929);
+\node[left,muted] at (8.7300,0.4929) {26};
+\draw[line] (8.7300,1.4786) -- (15.0300,1.4786);
+\node[left,muted] at (8.7300,1.4786) {27};
+\draw[line] (8.7300,2.4643) -- (15.0300,2.4643);
+\node[left,muted] at (8.7300,2.4643) {28};
+\draw[line] (8.7300,3.4500) -- (15.0300,3.4500);
+\node[left,muted] at (8.7300,3.4500) {29};
+\node[below,muted] at (8.7300,0.0000) {0};
+\node[below,muted] at (9.3600,0.0000) {0.1};
+\node[below,muted] at (10.3050,0.0000) {0.25};
+\node[below,muted] at (11.8800,0.0000) {0.5};
+\node[below,muted] at (15.0300,0.0000) {1};
+\node[below] at (11.88,-.44) {Correction strength $\gamma$};
+\draw[ink,solid,line width=1.0pt] (8.7300,3.1651) -- (9.3600,3.1169) -- (10.3050,2.5394) -- (11.8800,1.6249) -- (15.0300,0.4698);
+\fill[ink] (8.7300,3.1651) circle[radius=1.5pt];
+\fill[ink] (9.3600,3.1169) circle[radius=1.5pt];
+\fill[ink] (10.3050,2.5394) circle[radius=1.5pt];
+\fill[ink] (11.8800,1.6249) circle[radius=1.5pt];
+\fill[ink] (15.0300,0.4698) circle[radius=1.5pt];
+\draw[teal,dashed,line width=1.0pt] (8.7300,3.1651) -- (9.3600,3.0688) -- (10.3050,2.6838) -- (11.8800,1.5768) -- (15.0300,0.7585);
+\fill[teal] (8.7300,3.1651) circle[radius=1.5pt];
+\fill[teal] (9.3600,3.0688) circle[radius=1.5pt];
+\fill[teal] (10.3050,2.6838) circle[radius=1.5pt];
+\fill[teal] (11.8800,1.5768) circle[radius=1.5pt];
+\fill[teal] (15.0300,0.7585) circle[radius=1.5pt];
+\draw[rust,densely dotted,line width=1.0pt] (8.7300,3.1651) -- (9.3600,2.9725) -- (10.3050,2.6838) -- (11.8800,1.7693) -- (15.0300,1.2398);
+\fill[rust] (8.7300,3.1651) circle[radius=1.5pt];
+\fill[rust] (9.3600,2.9725) circle[radius=1.5pt];
+\fill[rust] (10.3050,2.6838) circle[radius=1.5pt];
+\fill[rust] (11.8800,1.7693) circle[radius=1.5pt];
+\fill[rust] (15.0300,1.2398) circle[radius=1.5pt];
+\draw[ink,solid,line width=1.2pt] (3.2,-1.23) -- (4.03,-1.23) node[right] {$\lambda=0.01$};
+\draw[teal,dashed,line width=1.2pt] (6.7,-1.23) -- (7.53,-1.23) node[right] {$\lambda=0.05$};
+\draw[rust,densely dotted,line width=1.2pt] (10.2,-1.23) -- (11.03,-1.23) node[right] {$\lambda=0.15$};
+\end{tikzpicture}
+}
+\newcommand{\RetrievalRows}{%
+Suffix only & 3.7 & 31.2 & 0.0 & 20.7 & 14.6 & 16.7 \\
+Semantic & 51.7 & 33.3 & 50.0 & 20.7 & 0.0 & 16.7 \\
+Two aliases & 68.4 & 50.0 & 66.7 & 83.3 & 29.2 & 83.3 \\
+Expanded + negatives & --- & --- & --- & 83.3 & 61.1 & 83.3 \\
+}

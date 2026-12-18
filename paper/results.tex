@@ -1,0 +1,49 @@
+\partpage{Recall and unintended changes}
+All scores in Table~\ref{tab:edits} are means across the three independent label
+assignments. Each association column covers 192 scored prompts. The same natural
+text is reused across assignments. We therefore report run ranges for replay in
+Section~8 and do not treat all predictions as independent trials.
+
+\begingroup\smalltable
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\toprule
+&\multicolumn{3}{c}{\textbf{Accuracy (\%)}}&\multicolumn{3}{c}{\textbf{Top-1 change (\%)}} &\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+\textbf{Method} & Replay & Prefix & Rewrite & Foil & New ID & Wiki & Wiki NLL\\
+\midrule
+\AccuracyRows
+\bottomrule
+\end{tabular*}
+\captionof{table}{Single-token recall and locality. The three accuracy columns
+measure agreement with the assigned color. The three change columns measure
+departure from the frozen prediction. Smaller changes indicate greater locality.
+LoRA rows with step counts use gradient training.}
+\label{tab:edits}
+\endgroup
+
+\subsection{The key determines both recall and interference}
+Both sparse settings and the modal count control recalled every association and
+prefix variant. By the singleton identity in Section~2.3, this result offers no
+evidence that logistic fitting improves recall over counting on these keys.
+
+The five-token key ends in the space before the office number, the three digits,
+and the word \emph{is}. It omits the attribute entirely. The default memory changed
+89.1\% of rent predictions. On the new IDs, falling back to the last two digits
+and \emph{is} changed every prediction. Requiring eight tokens includes the word
+\emph{badge} and all three digits. It eliminated both effects on these probes and
+preserved the prefix result. The rewritten prompts lost the key and scored
+12.5\%, equal to the frozen model.
+
+\subsection{Calibration on the original prompts matters}
+Rank-8 export scored 12.5\% on replay with sampled suffixes and 52.1\% with
+full prompts. Sampling also changes which transitions are represented. In a
+post hoc check, we kept the same 64 color targets but shortened every calibration
+input to its last five tokens. Replay fell to \MatchedReplay\%, even though all
+lookup corrections were identical. The frozen representation of a suffix
+depends on the words preceding it.
+
+The 1,000-step head LoRA reached 92.2\% replay. It changed every measured WikiText
+top prediction and raised NLL to 90.566. Rank-8 prompt export changed 99.4\%.
+Neither adapter preserved the locality of explicit lookup on these inputs.
+
+\input{diagnostic.tex}
