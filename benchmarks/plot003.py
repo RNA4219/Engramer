@@ -59,8 +59,8 @@ def confirmation(ja):
         ["検索正解率 ↑", "先頭トークン正解率 ↑", "誤受理率 ↓", "対象外の予測変更率 ↓"]
         if ja
         else [
-            "Correct retrieval ↑",
-            "First token correct ↑",
+            "Retrieval accuracy ↑",
+            "First-token accuracy ↑",
             "False acceptance ↓",
             "Off-target changes ↓",
         ]
@@ -71,7 +71,7 @@ def confirmation(ja):
     ax.set_title(
         f"Engramer 独立テスト（全{n}件）"
         if ja
-        else f"Engramer independent test ({n} questions)"
+        else f"Engramer independent evaluation ({n} questions)"
     )
     ax.legend(loc="upper right")
     return fig
@@ -84,11 +84,11 @@ def bilingual(ja):
         if r["memory"] == "uniform"
     }
     suites = ["original", "bilingual", "en", "ja"]
-    names = ["論文", "日英", "英語", "日本語"] if ja else ["Paper", "Both", "EN", "JA"]
+    names = ["論文", "日英", "英語", "日本語"] if ja else ["Original", "EN + JA", "EN", "JA"]
     titles = (
         ["検索正解率 ↑", "先頭トークン正解率 ↑", "誤受理率 ↓"]
         if ja
-        else ["Correct retrieval ↑", "First token correct ↑", "False acceptance ↓"]
+        else ["Retrieval accuracy ↑", "First-token accuracy ↑", "False acceptance ↓"]
     )
     fig, axes = plt.subplots(1, 3, figsize=(13.5, 4.5), layout="constrained")
     for ax, title, key in zip(
@@ -101,7 +101,7 @@ def bilingual(ja):
     fig.suptitle(
         "論文の再現と日英の開発用テスト（3シード平均）"
         if ja
-        else "Original and bilingual development tests (3-seed mean)"
+        else "Original and bilingual development tests (mean over 3 seeds)"
     )
     return fig
 
@@ -128,16 +128,18 @@ def capitals(ja):
         ]
         if ja
         else [
-            "Correct retrieval\nOverall ↑",
-            "Correct retrieval\nJapanese ↑",
-            "Correct retrieval\nEnglish ↑",
+            "Retrieval accuracy\nOverall ↑",
+            "Retrieval accuracy\nJapanese ↑",
+            "Retrieval accuracy\nEnglish ↑",
             "False acceptance\nSame country ↓",
-            "False acceptance\nUnregistered ↓",
+            "False acceptance\nNew country ↓",
         ]
     )
     fig, ax = plt.subplots(figsize=(10, 5), layout="constrained")
     bars(ax, labels, series, ja)
-    ax.set_title("数字を使わない首都検索" if ja else "Capital retrieval without numeric IDs")
+    ax.set_title(
+        "数字を使わない首都検索" if ja else "Capital city retrieval without numeric IDs"
+    )
     ax.legend(loc="upper right")
     return fig
 
@@ -148,7 +150,7 @@ def continuation(ja):
         for folder in (".", "strength15", "strength20")
     ]
     methods = ["v002_first", "v003_path"]
-    legend = ["初手のみ", "継続補正"] if ja else ["First token only", "Full path"]
+    legend = ["初手のみ", "継続補正"] if ja else ["First token only", "Full answer path"]
     titles = (
         ["3トークン完全一致率 ↑", "対象外の出力変更率 ↓"]
         if ja
@@ -166,7 +168,7 @@ def continuation(ja):
     fig.suptitle(
         "複数トークン生成（強度1.5と2.0は事後検証）"
         if ja
-        else "Multi-token generation (1.5 and 2.0 tested post hoc)"
+        else "Multi-token generation (strengths 1.5 and 2.0 tested post hoc)"
     )
     return fig
 
@@ -176,7 +178,7 @@ def main():
     parser.add_argument(
         "--check", action="store_true", help="Check PNGs with the same renderer and fonts."
     )
-    parser.add_argument("--lang", choices=["en", "ja", "both"], default="both")
+    parser.add_argument("--lang", choices=["en", "ja", "both"], default="en")
     args = parser.parse_args()
     if not args.check:
         FIGURES.mkdir(parents=True, exist_ok=True)
