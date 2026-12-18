@@ -1,0 +1,6 @@
+\subsection{Post hoc check with zero-target examples}
+We repeated rank-8 prompt calibration with 128 additional nine-token inputs on
+which the memory returned zero. These were the first unmatched prefixes among
+256 eligible WikiText training rows. The mean WikiText change rate fell from
+99.4\% to \AnchorFlip\%, and NLL fell from 43.675 to \AnchorNll. Replay also fell, from 52.1\%
+to \AnchorReplay\%. The extra examples reduced interference at a cost to recall.

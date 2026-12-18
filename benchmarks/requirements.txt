@@ -1,0 +1,10 @@
+# Install torch==2.8.0 from the CPU index before these dependencies.
+torch==2.8.0
+transformers==4.57.6
+peft==0.18.1
+accelerate==1.16.0
+numpy==2.3.5
+pyarrow==19.0.1
+huggingface-hub==0.36.2
+safetensors==0.8.0
+tokenizers==0.22.2
