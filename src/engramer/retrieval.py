@@ -209,9 +209,19 @@ class PromptIndex:
         threshold=0.73,
         margin=0.05,
         gate=None,
+        answer_ids=None,
     ):
-        """Bind to a specific input batch. Only the first generated token receives a bias."""
-        from .generation import PromptLogitsProcessor
+        """Bind to one input batch, correcting only the first token by default.
+
+        For multi-token answers, supply one nonempty, unpadded sequence of
+        continuation IDs per canonical prompt in registration order. The IDs
+        must be the exact suffixes used when fitting the memory, including any
+        leading-space tokenization. Never supply test labels ordered by query.
+        Only positive, memory-supported steps on a matching path are biased.
+        Divergence, a missing step or the end of the path stops correction.
+        Rebind after updates to the memory, index or answer paths.
+        """
+        from .generation import ContinuationLogitsProcessor, PromptLogitsProcessor
 
         self._check(tokenizer)
         if adapter.config.vocab_size != len(tokenizer) or (
@@ -226,6 +236,10 @@ class PromptIndex:
         if isinstance(texts, str) or len(texts) != len(input_ids):
             raise ValueError("supply one query text per prompt")
         matches = self.match_many(texts, threshold=threshold, margin=margin, gate=gate)
+        if answer_ids is not None:
+            return ContinuationLogitsProcessor(
+                adapter, strength, input_ids, matches, self.token_ids, answer_ids
+            )
         updates = {}
         for prompt, match in zip(input_ids.tolist(), matches):
             key = tuple(prompt)

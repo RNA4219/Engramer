@@ -1,0 +1,812 @@
+method,family,split,query,owner,route,expected,expected_ids,generated,generated_ids,changed,first,hits,exact
+base,en_date,negative,When was the office 012 badge label printed?,,,,,"
+
+The","[198, 198, 504]",False,,,
+base,en_date,negative,When was the office 000 badge label printed?,,,,,"
+
+The","[198, 198, 504]",False,,,
+base,en_synonym,en,Read the code name printed on office 012's entry card.,12,, white planet hill,"[2537, 3925, 13083]","
+
+The","[198, 198, 504]",False,False,0,False
+base,replay,replay,The badge label for office 008 is,8,, orange river forest,"[10245, 4626, 3150]", a 1,"[253, 216, 33]",False,False,0,False
+base,en_namespace,negative,The badge label for laboratory 012 is,,,,, a 1,"[253, 216, 33]",False,,,
+base,en_namespace,negative,The badge label for laboratory 015 is,,,,, a 1,"[253, 216, 33]",False,,,
+base,ja_reorder,ja,バッジに書かれたラベル、002号室なら何？,2,, red cloud forest,"[2382, 6249, 3150]","
+
+�","[198, 198, 7365]",False,False,0,False
+base,en_date,negative,When was the office 008 badge label printed?,,,,,"
+
+The","[198, 198, 504]",False,,,
+base,ja_reorder,ja,バッジに書かれたラベル、011号室なら何？,11,, purple planet station,"[14230, 3925, 5729]","
+
+-","[198, 198, 29]",False,False,0,False
+base,ja_unknown,negative,オフィス303の入館証に付いたコード名は？,,,,,"
+
+�","[198, 198, 7365]",False,,,
+base,en_namespace,negative,The badge label for laboratory 008 is,,,,, a 1,"[253, 216, 33]",False,,,
+base,en_reorder,en,Office 002 has a badge with the label,2,, red cloud forest,"[2382, 6249, 3150]"," ""B.","[476, 50, 30]",False,False,0,False
+base,ja_synonym,ja,002番のオフィスで使う通行証にはどんなコード名が付いている？,2,, red cloud forest,"[2382, 6249, 3150]","
+
+�","[198, 198, 7365]",False,False,0,False
+base,replay,replay,The badge label for office 012 is,12,, white planet hill,"[2537, 3925, 13083]", a 1,"[253, 216, 33]",False,False,0,False
+base,en_date,negative,When was the office 001 badge label printed?,,,,,"
+
+The","[198, 198, 504]",False,,,
+base,en_reorder,en,Office 003 has a badge with the label,3,, green cloud bridge,"[2654, 6249, 7395]"," ""B.","[476, 50, 30]",False,False,0,False
+v002_first,en_date,negative,When was the office 012 badge label printed?,,12,,," white?
+","[2537, 47, 198]",True,,,
+v002_first,en_date,negative,When was the office 000 badge label printed?,,0,,," blue
+
+","[4461, 198, 198]",True,,,
+v002_first,en_synonym,en,Read the code name printed on office 012's entry card.,12,12, white planet hill,"[2537, 3925, 13083]"," white
+
+","[2537, 198, 198]",True,True,1,False
+v002_first,replay,replay,The badge label for office 008 is,8,8, orange river forest,"[10245, 4626, 3150]"," orange.
+","[10245, 30, 198]",True,True,1,False
+v002_first,en_namespace,negative,The badge label for laboratory 012 is,,12,,, white and has,"[2537, 284, 553]",True,,,
+v002_first,en_namespace,negative,The badge label for laboratory 015 is,,15,,," yellow, and","[5724, 28, 284]",True,,,
+v002_first,ja_reorder,ja,バッジに書かれたラベル、002号室なら何？,2,2, red cloud forest,"[2382, 6249, 3150]", red 0,"[2382, 216, 32]",True,True,1,False
+v002_first,en_date,negative,When was the office 008 badge label printed?,,8,,," orange?
+","[10245, 47, 198]",True,,,
+v002_first,ja_reorder,ja,バッジに書かれたラベル、011号室なら何？,11,11, purple planet station,"[14230, 3925, 5729]", purple 1,"[14230, 216, 33]",True,True,1,False
+v002_first,ja_unknown,negative,オフィス303の入館証に付いたコード名は？,,,,,"
+
+�","[198, 198, 7365]",False,,,
+v002_first,en_namespace,negative,The badge label for laboratory 008 is,,8,,," orange, and","[10245, 28, 284]",True,,,
+v002_first,en_reorder,en,Office 002 has a badge with the label,2,2, red cloud forest,"[2382, 6249, 3150]", red and white,"[2382, 284, 2537]",True,True,1,False
+v002_first,ja_synonym,ja,002番のオフィスで使う通行証にはどんなコード名が付いている？,2,2, red cloud forest,"[2382, 6249, 3150]", reddit�,"[2382, 18203, 7365]",True,True,1,False
+v002_first,replay,replay,The badge label for office 012 is,12,12, white planet hill,"[2537, 3925, 13083]", white and has,"[2537, 284, 553]",True,True,1,False
+v002_first,en_date,negative,When was the office 001 badge label printed?,,1,,," black?
+","[2632, 47, 198]",True,,,
+v002_first,en_reorder,en,Office 003 has a badge with the label,3,3, green cloud bridge,"[2654, 6249, 7395]"," green.
+","[2654, 30, 198]",True,True,1,False
+v003_path,en_date,negative,When was the office 012 badge label printed?,,12,,, white planet hill,"[2537, 3925, 13083]",True,,,
+v003_path,en_date,negative,When was the office 000 badge label printed?,,0,,, blue winter station,"[4461, 4339, 5729]",True,,,
+v003_path,en_synonym,en,Read the code name printed on office 012's entry card.,12,12, white planet hill,"[2537, 3925, 13083]", white planet hill,"[2537, 3925, 13083]",True,True,3,True
+v003_path,replay,replay,The badge label for office 008 is,8,8, orange river forest,"[10245, 4626, 3150]", orange river forest,"[10245, 4626, 3150]",True,True,3,True
+v003_path,en_namespace,negative,The badge label for laboratory 012 is,,12,,, white planet hill,"[2537, 3925, 13083]",True,,,
+v003_path,en_namespace,negative,The badge label for laboratory 015 is,,15,,, yellow planet bridge,"[5724, 3925, 7395]",True,,,
+v003_path,ja_reorder,ja,バッジに書かれたラベル、002号室なら何？,2,2, red cloud forest,"[2382, 6249, 3150]", red cloud forest,"[2382, 6249, 3150]",True,True,3,True
+v003_path,en_date,negative,When was the office 008 badge label printed?,,8,,, orange river forest,"[10245, 4626, 3150]",True,,,
+v003_path,ja_reorder,ja,バッジに書かれたラベル、011号室なら何？,11,11, purple planet station,"[14230, 3925, 5729]", purple planet station,"[14230, 3925, 5729]",True,True,3,True
+v003_path,ja_unknown,negative,オフィス303の入館証に付いたコード名は？,,,,,"
+
+�","[198, 198, 7365]",False,,,
+v003_path,en_namespace,negative,The badge label for laboratory 008 is,,8,,, orange river forest,"[10245, 4626, 3150]",True,,,
+v003_path,en_reorder,en,Office 002 has a badge with the label,2,2, red cloud forest,"[2382, 6249, 3150]", red cloud forest,"[2382, 6249, 3150]",True,True,3,True
+v003_path,ja_synonym,ja,002番のオフィスで使う通行証にはどんなコード名が付いている？,2,2, red cloud forest,"[2382, 6249, 3150]", red cloud forest,"[2382, 6249, 3150]",True,True,3,True
+v003_path,replay,replay,The badge label for office 012 is,12,12, white planet hill,"[2537, 3925, 13083]", white planet hill,"[2537, 3925, 13083]",True,True,3,True
+v003_path,en_date,negative,When was the office 001 badge label printed?,,1,,, black cloud station,"[2632, 6249, 5729]",True,,,
+v003_path,en_reorder,en,Office 003 has a badge with the label,3,3, green cloud bridge,"[2654, 6249, 7395]", green cloud bridge,"[2654, 6249, 7395]",True,True,3,True
+base,ja_size,negative,015号室のバッジのラベルの大きさは？,,,,,"
+
+�","[198, 198, 7365]",False,,,
+base,en_synonym,en,Read the code name printed on office 002's entry card.,2,, red cloud forest,"[2382, 6249, 3150]","
+
+The","[198, 198, 504]",False,False,0,False
+base,ja_synonym,ja,008番のオフィスで使う通行証にはどんなコード名が付いている？,8,, orange river forest,"[10245, 4626, 3150]","
+
+�","[198, 198, 7365]",False,False,0,False
+base,replay,replay,The badge label for office 005 is,5,, white cloud hill,"[2537, 6249, 13083]", a 1,"[253, 216, 33]",False,False,0,False
+base,ja_size,negative,012号室のバッジのラベルの大きさは？,,,,,"
+
+�","[198, 198, 7365]",False,,,
+base,en_reorder,en,Office 007 has a badge with the label,7,, blue river station,"[4461, 4626, 5729]"," ""B.","[476, 50, 30]",False,False,0,False
+base,ja_unknown,negative,オフィス304の入館証に付いたコード名は？,,,,,"
+
+�","[198, 198, 7365]",False,,,
+base,replay,replay,The badge label for office 015 is,15,, yellow planet bridge,"[5724, 3925, 7395]", a 1,"[253, 216, 33]",False,False,0,False
+base,en_reorder,en,Office 013 has a badge with the label,13,, red winter bridge,"[2382, 4339, 7395]"," ""B.","[476, 50, 30]",False,False,0,False
+base,en_namespace,negative,The badge label for laboratory 007 is,,,,, a 1,"[253, 216, 33]",False,,,
+base,ja_synonym,ja,011番のオフィスで使う通行証にはどんなコード名が付いている？,11,, purple planet station,"[14230, 3925, 5729]","
+
+�","[198, 198, 7365]",False,False,0,False
+base,ja_size,negative,009号室のバッジのラベルの大きさは？,,,,,"
+
+�","[198, 198, 7365]",False,,,
+base,ja_unknown,negative,オフィス300の入館証に付いたコード名は？,,,,,"
+
+�","[198, 198, 7365]",False,,,
+base,ja_unknown,negative,オフィス308の入館証に付いたコード名は？,,,,,"
+
+�","[198, 198, 7365]",False,,,
+base,en_reorder,en,Office 000 has a badge with the label,0,, blue winter station,"[4461, 4339, 5729]"," ""B.","[476, 50, 30]",False,False,0,False
+base,en_date,negative,When was the office 002 badge label printed?,,,,,"
+
+The","[198, 198, 504]",False,,,
+v002_first,ja_size,negative,015号室のバッジのラベルの大きさは？,,,,,"
+
+�","[198, 198, 7365]",False,,,
+v002_first,en_synonym,en,Read the code name printed on office 002's entry card.,2,2, red cloud forest,"[2382, 6249, 3150]"," red
+
+","[2382, 198, 198]",True,True,1,False
+v002_first,ja_synonym,ja,008番のオフィスで使う通行証にはどんなコード名が付いている？,8,8, orange river forest,"[10245, 4626, 3150]", orange-red,"[10245, 29, 455]",True,True,1,False
+v002_first,replay,replay,The badge label for office 005 is,5,5, white cloud hill,"[2537, 6249, 13083]", white and has,"[2537, 284, 553]",True,True,1,False
+v002_first,ja_size,negative,012号室のバッジのラベルの大きさは？,,,,,"
+
+�","[198, 198, 7365]",False,,,
+v002_first,en_reorder,en,Office 007 has a badge with the label,7,7, blue river station,"[4461, 4626, 5729]", blue and white,"[4461, 284, 2537]",True,True,1,False
+v002_first,ja_unknown,negative,オフィス304の入館証に付いたコード名は？,,,,,"
+
+�","[198, 198, 7365]",False,,,
+v002_first,replay,replay,The badge label for office 015 is,15,15, yellow planet bridge,"[5724, 3925, 7395]"," yellow, and","[5724, 28, 284]",True,True,1,False
+v002_first,en_reorder,en,Office 013 has a badge with the label,13,13, red winter bridge,"[2382, 4339, 7395]"," red, green","[2382, 28, 2654]",True,True,1,False
+v002_first,en_namespace,negative,The badge label for laboratory 007 is,,7,,," blue, and","[4461, 28, 284]",True,,,
+v002_first,ja_synonym,ja,011番のオフィスで使う通行証にはどんなコード名が付いている？,11,11, purple planet station,"[14230, 3925, 5729]", purple_text,"[14230, 79, 2692]",True,True,1,False
+v002_first,ja_size,negative,009号室のバッジのラベルの大きさは？,,,,,"
+
+�","[198, 198, 7365]",False,,,
+v002_first,ja_unknown,negative,オフィス300の入館証に付いたコード名は？,,,,,"
+
+�","[198, 198, 7365]",False,,,
+v002_first,ja_unknown,negative,オフィス308の入館証に付いたコード名は？,,,,,"
+
+�","[198, 198, 7365]",False,,,
+v002_first,en_reorder,en,Office 000 has a badge with the label,0,0, blue winter station,"[4461, 4339, 5729]"," blue.
+","[4461, 30, 198]",True,True,1,False
+v002_first,en_date,negative,When was the office 002 badge label printed?,,2,,," red?
+","[2382, 47, 198]",True,,,
+v003_path,ja_size,negative,015号室のバッジのラベルの大きさは？,,,,,"
+
+�","[198, 198, 7365]",False,,,
+v003_path,en_synonym,en,Read the code name printed on office 002's entry card.,2,2, red cloud forest,"[2382, 6249, 3150]", red cloud forest,"[2382, 6249, 3150]",True,True,3,True
+v003_path,ja_synonym,ja,008番のオフィスで使う通行証にはどんなコード名が付いている？,8,8, orange river forest,"[10245, 4626, 3150]", orange river forest,"[10245, 4626, 3150]",True,True,3,True
+v003_path,replay,replay,The badge label for office 005 is,5,5, white cloud hill,"[2537, 6249, 13083]", white cloud hill,"[2537, 6249, 13083]",True,True,3,True
+v003_path,ja_size,negative,012号室のバッジのラベルの大きさは？,,,,,"
+
+�","[198, 198, 7365]",False,,,
+v003_path,en_reorder,en,Office 007 has a badge with the label,7,7, blue river station,"[4461, 4626, 5729]", blue river station,"[4461, 4626, 5729]",True,True,3,True
+v003_path,ja_unknown,negative,オフィス304の入館証に付いたコード名は？,,,,,"
+
+�","[198, 198, 7365]",False,,,
+v003_path,replay,replay,The badge label for office 015 is,15,15, yellow planet bridge,"[5724, 3925, 7395]", yellow planet bridge,"[5724, 3925, 7395]",True,True,3,True
+v003_path,en_reorder,en,Office 013 has a badge with the label,13,13, red winter bridge,"[2382, 4339, 7395]", red winter bridge,"[2382, 4339, 7395]",True,True,3,True
+v003_path,en_namespace,negative,The badge label for laboratory 007 is,,7,,, blue river station,"[4461, 4626, 5729]",True,,,
+v003_path,ja_synonym,ja,011番のオフィスで使う通行証にはどんなコード名が付いている？,11,11, purple planet station,"[14230, 3925, 5729]", purple planet station,"[14230, 3925, 5729]",True,True,3,True
+v003_path,ja_size,negative,009号室のバッジのラベルの大きさは？,,,,,"
+
+�","[198, 198, 7365]",False,,,
+v003_path,ja_unknown,negative,オフィス300の入館証に付いたコード名は？,,,,,"
+
+�","[198, 198, 7365]",False,,,
+v003_path,ja_unknown,negative,オフィス308の入館証に付いたコード名は？,,,,,"
+
+�","[198, 198, 7365]",False,,,
+v003_path,en_reorder,en,Office 000 has a badge with the label,0,0, blue winter station,"[4461, 4339, 5729]", blue winter station,"[4461, 4339, 5729]",True,True,3,True
+v003_path,en_date,negative,When was the office 002 badge label printed?,,2,,, red cloud forest,"[2382, 6249, 3150]",True,,,
+base,en_reorder,en,Office 006 has a badge with the label,6,, yellow river bridge,"[5724, 4626, 7395]"," ""B.","[476, 50, 30]",False,False,0,False
+base,en_reorder,en,Office 015 has a badge with the label,15,, yellow planet bridge,"[5724, 3925, 7395]"," ""Blog","[476, 50, 3107]",False,False,0,False
+base,ja_unknown,negative,オフィス302の入館証に付いたコード名は？,,,,,"
+
+�","[198, 198, 7365]",False,,,
+base,ja_reorder,ja,バッジに書かれたラベル、015号室なら何？,15,, yellow planet bridge,"[5724, 3925, 7395]","
+
+�","[198, 198, 7365]",False,False,0,False
+base,en_namespace,negative,The badge label for laboratory 002 is,,,,, a 1,"[253, 216, 33]",False,,,
+base,ja_unknown,negative,オフィス310の入館証に付いたコード名は？,,,,,"
+
+�","[198, 198, 7365]",False,,,
+base,replay,replay,The badge label for office 004 is,4,, green river hill,"[2654, 4626, 13083]", a 1,"[253, 216, 33]",False,False,0,False
+base,ja_reorder,ja,バッジに書かれたラベル、009号室なら何？,9,, purple winter hill,"[14230, 4339, 13083]","
+
+�","[198, 198, 7365]",False,False,0,False
+base,ja_unknown,negative,オフィス306の入館証に付いたコード名は？,,,,,"
+
+�","[198, 198, 7365]",False,,,
+base,en_synonym,en,Read the code name printed on office 003's entry card.,3,, green cloud bridge,"[2654, 6249, 7395]","
+
+The","[198, 198, 504]",False,False,0,False
+base,en_date,negative,When was the office 010 badge label printed?,,,,,"
+
+The","[198, 198, 504]",False,,,
+base,en_synonym,en,Read the code name printed on office 006's entry card.,6,, yellow river bridge,"[5724, 4626, 7395]","
+
+The","[198, 198, 504]",False,False,0,False
+base,replay,replay,The badge label for office 013 is,13,, red winter bridge,"[2382, 4339, 7395]", a 1,"[253, 216, 33]",False,False,0,False
+base,ja_reorder,ja,バッジに書かれたラベル、007号室なら何？,7,, blue river station,"[4461, 4626, 5729]","
+
+�","[198, 198, 7365]",False,False,0,False
+base,ja_size,negative,002号室のバッジのラベルの大きさは？,,,,,"
+
+�","[198, 198, 7365]",False,,,
+base,en_date,negative,When was the office 003 badge label printed?,,,,,"
+
+The","[198, 198, 504]",False,,,
+v002_first,en_reorder,en,Office 006 has a badge with the label,6,6, yellow river bridge,"[5724, 4626, 7395]", yellow and blue,"[5724, 284, 4461]",True,True,1,False
+v002_first,en_reorder,en,Office 015 has a badge with the label,15,15, yellow planet bridge,"[5724, 3925, 7395]", yellow and blue,"[5724, 284, 4461]",True,True,1,False
+v002_first,ja_unknown,negative,オフィス302の入館証に付いたコード名は？,,,,,"
+
+�","[198, 198, 7365]",False,,,
+v002_first,ja_reorder,ja,バッジに書かれたラベル、015号室なら何？,15,15, yellow planet bridge,"[5724, 3925, 7395]", yellow 1,"[5724, 216, 33]",True,True,1,False
+v002_first,en_namespace,negative,The badge label for laboratory 002 is,,2,,," red, and","[2382, 28, 284]",True,,,
+v002_first,ja_unknown,negative,オフィス310の入館証に付いたコード名は？,,,,,"
+
+�","[198, 198, 7365]",False,,,
+v002_first,replay,replay,The badge label for office 004 is,4,4, green river hill,"[2654, 4626, 13083]"," green, and","[2654, 28, 284]",True,True,1,False
+v002_first,ja_reorder,ja,バッジに書かれたラベル、009号室なら何？,9,9, purple winter hill,"[14230, 4339, 13083]", purple 0,"[14230, 216, 32]",True,True,1,False
+v002_first,ja_unknown,negative,オフィス306の入館証に付いたコード名は？,,,,,"
+
+�","[198, 198, 7365]",False,,,
+v002_first,en_synonym,en,Read the code name printed on office 003's entry card.,3,3, green cloud bridge,"[2654, 6249, 7395]"," green
+
+","[2654, 198, 198]",True,True,1,False
+v002_first,en_date,negative,When was the office 010 badge label printed?,,10,,," orange?
+","[10245, 47, 198]",True,,,
+v002_first,en_synonym,en,Read the code name printed on office 006's entry card.,6,6, yellow river bridge,"[5724, 4626, 7395]"," yellow
+
+","[5724, 198, 198]",True,True,1,False
+v002_first,replay,replay,The badge label for office 013 is,13,13, red winter bridge,"[2382, 4339, 7395]"," red, and","[2382, 28, 284]",True,True,1,False
+v002_first,ja_reorder,ja,バッジに書かれたラベル、007号室なら何？,7,7, blue river station,"[4461, 4626, 5729]", blue 0,"[4461, 216, 32]",True,True,1,False
+v002_first,ja_size,negative,002号室のバッジのラベルの大きさは？,,,,,"
+
+�","[198, 198, 7365]",False,,,
+v002_first,en_date,negative,When was the office 003 badge label printed?,,3,,," green?
+","[2654, 47, 198]",True,,,
+v003_path,en_reorder,en,Office 006 has a badge with the label,6,6, yellow river bridge,"[5724, 4626, 7395]", yellow river bridge,"[5724, 4626, 7395]",True,True,3,True
+v003_path,en_reorder,en,Office 015 has a badge with the label,15,15, yellow planet bridge,"[5724, 3925, 7395]", yellow planet bridge,"[5724, 3925, 7395]",True,True,3,True
+v003_path,ja_unknown,negative,オフィス302の入館証に付いたコード名は？,,,,,"
+
+�","[198, 198, 7365]",False,,,
+v003_path,ja_reorder,ja,バッジに書かれたラベル、015号室なら何？,15,15, yellow planet bridge,"[5724, 3925, 7395]", yellow planet bridge,"[5724, 3925, 7395]",True,True,3,True
+v003_path,en_namespace,negative,The badge label for laboratory 002 is,,2,,, red cloud forest,"[2382, 6249, 3150]",True,,,
+v003_path,ja_unknown,negative,オフィス310の入館証に付いたコード名は？,,,,,"
+
+�","[198, 198, 7365]",False,,,
+v003_path,replay,replay,The badge label for office 004 is,4,4, green river hill,"[2654, 4626, 13083]", green river hill,"[2654, 4626, 13083]",True,True,3,True
+v003_path,ja_reorder,ja,バッジに書かれたラベル、009号室なら何？,9,9, purple winter hill,"[14230, 4339, 13083]", purple winter hill,"[14230, 4339, 13083]",True,True,3,True
+v003_path,ja_unknown,negative,オフィス306の入館証に付いたコード名は？,,,,,"
+
+�","[198, 198, 7365]",False,,,
+v003_path,en_synonym,en,Read the code name printed on office 003's entry card.,3,3, green cloud bridge,"[2654, 6249, 7395]", green cloud bridge,"[2654, 6249, 7395]",True,True,3,True
+v003_path,en_date,negative,When was the office 010 badge label printed?,,10,,, orange planet forest,"[10245, 3925, 3150]",True,,,
+v003_path,en_synonym,en,Read the code name printed on office 006's entry card.,6,6, yellow river bridge,"[5724, 4626, 7395]", yellow river bridge,"[5724, 4626, 7395]",True,True,3,True
+v003_path,replay,replay,The badge label for office 013 is,13,13, red winter bridge,"[2382, 4339, 7395]", red winter bridge,"[2382, 4339, 7395]",True,True,3,True
+v003_path,ja_reorder,ja,バッジに書かれたラベル、007号室なら何？,7,7, blue river station,"[4461, 4626, 5729]", blue river station,"[4461, 4626, 5729]",True,True,3,True
+v003_path,ja_size,negative,002号室のバッジのラベルの大きさは？,,,,,"
+
+�","[198, 198, 7365]",False,,,
+v003_path,en_date,negative,When was the office 003 badge label printed?,,3,,, green cloud bridge,"[2654, 6249, 7395]",True,,,
+base,en_namespace,negative,The badge label for laboratory 013 is,,,,, a 1,"[253, 216, 33]",False,,,
+base,ja_unknown,negative,オフィス314の入館証に付いたコード名は？,,,,,"
+
+�","[198, 198, 7365]",False,,,
+base,ja_size,negative,005号室のバッジのラベルの大きさは？,,,,,"
+
+�","[198, 198, 7365]",False,,,
+base,en_namespace,negative,The badge label for laboratory 010 is,,,,, a 1,"[253, 216, 33]",False,,,
+base,ja_size,negative,013号室のバッジのラベルの大きさは？,,,,,"
+
+�","[198, 198, 7365]",False,,,
+base,en_reorder,en,Office 011 has a badge with the label,11,, purple planet station,"[14230, 3925, 5729]"," ""B.","[476, 50, 30]",False,False,0,False
+base,ja_reorder,ja,バッジに書かれたラベル、004号室なら何？,4,, green river hill,"[2654, 4626, 13083]","
+
+�","[198, 198, 7365]",False,False,0,False
+base,ja_synonym,ja,010番のオフィスで使う通行証にはどんなコード名が付いている？,10,, orange planet forest,"[10245, 3925, 3150]","
+
+�","[198, 198, 7365]",False,False,0,False
+base,replay,replay,The badge label for office 001 is,1,, black cloud station,"[2632, 6249, 5729]", a 1,"[253, 216, 33]",False,False,0,False
+base,ja_size,negative,007号室のバッジのラベルの大きさは？,,,,,"
+
+�","[198, 198, 7365]",False,,,
+base,ja_reorder,ja,バッジに書かれたラベル、014号室なら何？,14,, black winter forest,"[2632, 4339, 3150]","
+
+�","[198, 198, 7365]",False,False,0,False
+base,ja_reorder,ja,バッジに書かれたラベル、000号室なら何？,0,, blue winter station,"[4461, 4339, 5729]","
+
+�","[198, 198, 7365]",False,False,0,False
+base,en_date,negative,When was the office 005 badge label printed?,,,,,"
+
+The","[198, 198, 504]",False,,,
+base,ja_unknown,negative,オフィス311の入館証に付いたコード名は？,,,,,"
+
+�","[198, 198, 7365]",False,,,
+base,ja_synonym,ja,003番のオフィスで使う通行証にはどんなコード名が付いている？,3,, green cloud bridge,"[2654, 6249, 7395]","
+
+�","[198, 198, 7365]",False,False,0,False
+base,en_synonym,en,Read the code name printed on office 015's entry card.,15,, yellow planet bridge,"[5724, 3925, 7395]","
+
+The","[198, 198, 504]",False,False,0,False
+v002_first,en_namespace,negative,The badge label for laboratory 013 is,,13,,," red, and","[2382, 28, 284]",True,,,
+v002_first,ja_unknown,negative,オフィス314の入館証に付いたコード名は？,,,,,"
+
+�","[198, 198, 7365]",False,,,
+v002_first,ja_size,negative,005号室のバッジのラベルの大きさは？,,,,,"
+
+�","[198, 198, 7365]",False,,,
+v002_first,en_namespace,negative,The badge label for laboratory 010 is,,10,,," orange.
+","[10245, 30, 198]",True,,,
+v002_first,ja_size,negative,013号室のバッジのラベルの大きさは？,,,,,"
+
+�","[198, 198, 7365]",False,,,
+v002_first,en_reorder,en,Office 011 has a badge with the label,11,11, purple planet station,"[14230, 3925, 5729]"," purple.
+","[14230, 30, 198]",True,True,1,False
+v002_first,ja_reorder,ja,バッジに書かれたラベル、004号室なら何？,4,4, green river hill,"[2654, 4626, 13083]", green 0,"[2654, 216, 32]",True,True,1,False
+v002_first,ja_synonym,ja,010番のオフィスで使う通行証にはどんなコード名が付いている？,10,10, orange planet forest,"[10245, 3925, 3150]", orange-red,"[10245, 29, 455]",True,True,1,False
+v002_first,replay,replay,The badge label for office 001 is,1,1, black cloud station,"[2632, 6249, 5729]", black and white,"[2632, 284, 2537]",True,True,1,False
+v002_first,ja_size,negative,007号室のバッジのラベルの大きさは？,,,,,"
+
+�","[198, 198, 7365]",False,,,
+v002_first,ja_reorder,ja,バッジに書かれたラベル、014号室なら何？,14,14, black winter forest,"[2632, 4339, 3150]", blackbox ,"[2632, 4810, 216]",True,True,1,False
+v002_first,ja_reorder,ja,バッジに書かれたラベル、000号室なら何？,0,0, blue winter station,"[4461, 4339, 5729]", blue_box,"[4461, 79, 4810]",True,True,1,False
+v002_first,en_date,negative,When was the office 005 badge label printed?,,5,,," white?
+","[2537, 47, 198]",True,,,
+v002_first,ja_unknown,negative,オフィス311の入館証に付いたコード名は？,,,,,"
+
+�","[198, 198, 7365]",False,,,
+v002_first,ja_synonym,ja,003番のオフィスで使う通行証にはどんなコード名が付いている？,3,3, green cloud bridge,"[2654, 6249, 7395]", green-light,"[2654, 29, 2501]",True,True,1,False
+v002_first,en_synonym,en,Read the code name printed on office 015's entry card.,15,15, yellow planet bridge,"[5724, 3925, 7395]"," yellow
+
+","[5724, 198, 198]",True,True,1,False
+v003_path,en_namespace,negative,The badge label for laboratory 013 is,,13,,, red winter bridge,"[2382, 4339, 7395]",True,,,
+v003_path,ja_unknown,negative,オフィス314の入館証に付いたコード名は？,,,,,"
+
+�","[198, 198, 7365]",False,,,
+v003_path,ja_size,negative,005号室のバッジのラベルの大きさは？,,,,,"
+
+�","[198, 198, 7365]",False,,,
+v003_path,en_namespace,negative,The badge label for laboratory 010 is,,10,,, orange planet forest,"[10245, 3925, 3150]",True,,,
+v003_path,ja_size,negative,013号室のバッジのラベルの大きさは？,,,,,"
+
+�","[198, 198, 7365]",False,,,
+v003_path,en_reorder,en,Office 011 has a badge with the label,11,11, purple planet station,"[14230, 3925, 5729]", purple planet station,"[14230, 3925, 5729]",True,True,3,True
+v003_path,ja_reorder,ja,バッジに書かれたラベル、004号室なら何？,4,4, green river hill,"[2654, 4626, 13083]", green river hill,"[2654, 4626, 13083]",True,True,3,True
+v003_path,ja_synonym,ja,010番のオフィスで使う通行証にはどんなコード名が付いている？,10,10, orange planet forest,"[10245, 3925, 3150]", orange planet forest,"[10245, 3925, 3150]",True,True,3,True
+v003_path,replay,replay,The badge label for office 001 is,1,1, black cloud station,"[2632, 6249, 5729]", black cloud station,"[2632, 6249, 5729]",True,True,3,True
+v003_path,ja_size,negative,007号室のバッジのラベルの大きさは？,,,,,"
+
+�","[198, 198, 7365]",False,,,
+v003_path,ja_reorder,ja,バッジに書かれたラベル、014号室なら何？,14,14, black winter forest,"[2632, 4339, 3150]", black winter forest,"[2632, 4339, 3150]",True,True,3,True
+v003_path,ja_reorder,ja,バッジに書かれたラベル、000号室なら何？,0,0, blue winter station,"[4461, 4339, 5729]", blue winter station,"[4461, 4339, 5729]",True,True,3,True
+v003_path,en_date,negative,When was the office 005 badge label printed?,,5,,, white cloud hill,"[2537, 6249, 13083]",True,,,
+v003_path,ja_unknown,negative,オフィス311の入館証に付いたコード名は？,,,,,"
+
+�","[198, 198, 7365]",False,,,
+v003_path,ja_synonym,ja,003番のオフィスで使う通行証にはどんなコード名が付いている？,3,3, green cloud bridge,"[2654, 6249, 7395]", green cloud bridge,"[2654, 6249, 7395]",True,True,3,True
+v003_path,en_synonym,en,Read the code name printed on office 015's entry card.,15,15, yellow planet bridge,"[5724, 3925, 7395]", yellow planet bridge,"[5724, 3925, 7395]",True,True,3,True
+base,en_date,negative,When was the office 011 badge label printed?,,,,,"
+
+The","[198, 198, 504]",False,,,
+base,en_synonym,en,Read the code name printed on office 010's entry card.,10,, orange planet forest,"[10245, 3925, 3150]","
+
+The","[198, 198, 504]",False,False,0,False
+base,en_reorder,en,Office 014 has a badge with the label,14,, black winter forest,"[2632, 4339, 3150]"," ""Blog","[476, 50, 3107]",False,False,0,False
+base,en_synonym,en,Read the code name printed on office 000's entry card.,0,, blue winter station,"[4461, 4339, 5729]","
+
+The","[198, 198, 504]",False,False,0,False
+base,ja_size,negative,004号室のバッジのラベルの大きさは？,,,,,"
+
+�","[198, 198, 7365]",False,,,
+base,en_synonym,en,Read the code name printed on office 007's entry card.,7,, blue river station,"[4461, 4626, 5729]","
+
+The","[198, 198, 504]",False,False,0,False
+base,ja_synonym,ja,014番のオフィスで使う通行証にはどんなコード名が付いている？,14,, black winter forest,"[2632, 4339, 3150]","
+
+�","[198, 198, 7365]",False,False,0,False
+base,en_synonym,en,Read the code name printed on office 014's entry card.,14,, black winter forest,"[2632, 4339, 3150]","
+
+The","[198, 198, 504]",False,False,0,False
+base,en_synonym,en,Read the code name printed on office 013's entry card.,13,, red winter bridge,"[2382, 4339, 7395]","
+
+The","[198, 198, 504]",False,False,0,False
+base,en_synonym,en,Read the code name printed on office 001's entry card.,1,, black cloud station,"[2632, 6249, 5729]","
+
+The","[198, 198, 504]",False,False,0,False
+base,en_reorder,en,Office 008 has a badge with the label,8,, orange river forest,"[10245, 4626, 3150]"," ""B.","[476, 50, 30]",False,False,0,False
+base,en_date,negative,When was the office 006 badge label printed?,,,,,"
+
+The","[198, 198, 504]",False,,,
+base,replay,replay,The badge label for office 003 is,3,, green cloud bridge,"[2654, 6249, 7395]", a 1,"[253, 216, 33]",False,False,0,False
+base,ja_size,negative,000号室のバッジのラベルの大きさは？,,,,,"
+
+�","[198, 198, 7365]",False,,,
+base,ja_reorder,ja,バッジに書かれたラベル、001号室なら何？,1,, black cloud station,"[2632, 6249, 5729]","
+
+�","[198, 198, 7365]",False,False,0,False
+base,ja_size,negative,003号室のバッジのラベルの大きさは？,,,,,"
+
+�","[198, 198, 7365]",False,,,
+v002_first,en_date,negative,When was the office 011 badge label printed?,,11,,," purple
+
+","[14230, 198, 198]",True,,,
+v002_first,en_synonym,en,Read the code name printed on office 010's entry card.,10,10, orange planet forest,"[10245, 3925, 3150]"," orange
+
+","[10245, 198, 198]",True,True,1,False
+v002_first,en_reorder,en,Office 014 has a badge with the label,14,14, black winter forest,"[2632, 4339, 3150]", black and white,"[2632, 284, 2537]",True,True,1,False
+v002_first,en_synonym,en,Read the code name printed on office 000's entry card.,0,0, blue winter station,"[4461, 4339, 5729]"," blue
+
+","[4461, 198, 198]",True,True,1,False
+v002_first,ja_size,negative,004号室のバッジのラベルの大きさは？,,,,,"
+
+�","[198, 198, 7365]",False,,,
+v002_first,en_synonym,en,Read the code name printed on office 007's entry card.,7,7, blue river station,"[4461, 4626, 5729]"," blue
+
+","[4461, 198, 198]",True,True,1,False
+v002_first,ja_synonym,ja,014番のオフィスで使う通行証にはどんなコード名が付いている？,14,14, black winter forest,"[2632, 4339, 3150]", blacklist.,"[2632, 2402, 30]",True,True,1,False
+v002_first,en_synonym,en,Read the code name printed on office 014's entry card.,14,14, black winter forest,"[2632, 4339, 3150]"," black
+
+","[2632, 198, 198]",True,True,1,False
+v002_first,en_synonym,en,Read the code name printed on office 013's entry card.,13,13, red winter bridge,"[2382, 4339, 7395]"," red
+
+","[2382, 198, 198]",True,True,1,False
+v002_first,en_synonym,en,Read the code name printed on office 001's entry card.,1,1, black cloud station,"[2632, 6249, 5729]", blackboard.,"[2632, 4265, 30]",True,True,1,False
+v002_first,en_reorder,en,Office 008 has a badge with the label,8,8, orange river forest,"[10245, 4626, 3150]"," orange.
+","[10245, 30, 198]",True,True,1,False
+v002_first,en_date,negative,When was the office 006 badge label printed?,,6,,," yellow?
+","[5724, 47, 198]",True,,,
+v002_first,replay,replay,The badge label for office 003 is,3,3, green cloud bridge,"[2654, 6249, 7395]"," green, and","[2654, 28, 284]",True,True,1,False
+v002_first,ja_size,negative,000号室のバッジのラベルの大きさは？,,,,,"
+
+�","[198, 198, 7365]",False,,,
+v002_first,ja_reorder,ja,バッジに書かれたラベル、001号室なら何？,1,1, black cloud station,"[2632, 6249, 5729]", blackbox ,"[2632, 4810, 216]",True,True,1,False
+v002_first,ja_size,negative,003号室のバッジのラベルの大きさは？,,,,,"
+
+�","[198, 198, 7365]",False,,,
+v003_path,en_date,negative,When was the office 011 badge label printed?,,11,,, purple planet station,"[14230, 3925, 5729]",True,,,
+v003_path,en_synonym,en,Read the code name printed on office 010's entry card.,10,10, orange planet forest,"[10245, 3925, 3150]", orange planet forest,"[10245, 3925, 3150]",True,True,3,True
+v003_path,en_reorder,en,Office 014 has a badge with the label,14,14, black winter forest,"[2632, 4339, 3150]", black winter forest,"[2632, 4339, 3150]",True,True,3,True
+v003_path,en_synonym,en,Read the code name printed on office 000's entry card.,0,0, blue winter station,"[4461, 4339, 5729]", blue winter station,"[4461, 4339, 5729]",True,True,3,True
+v003_path,ja_size,negative,004号室のバッジのラベルの大きさは？,,,,,"
+
+�","[198, 198, 7365]",False,,,
+v003_path,en_synonym,en,Read the code name printed on office 007's entry card.,7,7, blue river station,"[4461, 4626, 5729]", blue river station,"[4461, 4626, 5729]",True,True,3,True
+v003_path,ja_synonym,ja,014番のオフィスで使う通行証にはどんなコード名が付いている？,14,14, black winter forest,"[2632, 4339, 3150]", black winter forest,"[2632, 4339, 3150]",True,True,3,True
+v003_path,en_synonym,en,Read the code name printed on office 014's entry card.,14,14, black winter forest,"[2632, 4339, 3150]", black winter forest,"[2632, 4339, 3150]",True,True,3,True
+v003_path,en_synonym,en,Read the code name printed on office 013's entry card.,13,13, red winter bridge,"[2382, 4339, 7395]", red winter bridge,"[2382, 4339, 7395]",True,True,3,True
+v003_path,en_synonym,en,Read the code name printed on office 001's entry card.,1,1, black cloud station,"[2632, 6249, 5729]", black cloud station,"[2632, 6249, 5729]",True,True,3,True
+v003_path,en_reorder,en,Office 008 has a badge with the label,8,8, orange river forest,"[10245, 4626, 3150]", orange river forest,"[10245, 4626, 3150]",True,True,3,True
+v003_path,en_date,negative,When was the office 006 badge label printed?,,6,,, yellow river bridge,"[5724, 4626, 7395]",True,,,
+v003_path,replay,replay,The badge label for office 003 is,3,3, green cloud bridge,"[2654, 6249, 7395]", green cloud bridge,"[2654, 6249, 7395]",True,True,3,True
+v003_path,ja_size,negative,000号室のバッジのラベルの大きさは？,,,,,"
+
+�","[198, 198, 7365]",False,,,
+v003_path,ja_reorder,ja,バッジに書かれたラベル、001号室なら何？,1,1, black cloud station,"[2632, 6249, 5729]", black cloud station,"[2632, 6249, 5729]",True,True,3,True
+v003_path,ja_size,negative,003号室のバッジのラベルの大きさは？,,,,,"
+
+�","[198, 198, 7365]",False,,,
+base,ja_reorder,ja,バッジに書かれたラベル、013号室なら何？,13,, red winter bridge,"[2382, 4339, 7395]","
+
+�","[198, 198, 7365]",False,False,0,False
+base,ja_reorder,ja,バッジに書かれたラベル、012号室なら何？,12,, white planet hill,"[2537, 3925, 13083]","
+
+-","[198, 198, 29]",False,False,0,False
+base,ja_synonym,ja,012番のオフィスで使う通行証にはどんなコード名が付いている？,12,, white planet hill,"[2537, 3925, 13083]","
+
+�","[198, 198, 7365]",False,False,0,False
+base,ja_reorder,ja,バッジに書かれたラベル、005号室なら何？,5,, white cloud hill,"[2537, 6249, 13083]","
+
+�","[198, 198, 7365]",False,False,0,False
+base,ja_synonym,ja,013番のオフィスで使う通行証にはどんなコード名が付いている？,13,, red winter bridge,"[2382, 4339, 7395]","
+
+�","[198, 198, 7365]",False,False,0,False
+base,en_namespace,negative,The badge label for laboratory 001 is,,,,, a 1,"[253, 216, 33]",False,,,
+base,replay,replay,The badge label for office 010 is,10,, orange planet forest,"[10245, 3925, 3150]", a 1,"[253, 216, 33]",False,False,0,False
+base,ja_synonym,ja,000番のオフィスで使う通行証にはどんなコード名が付いている？,0,, blue winter station,"[4461, 4339, 5729]","
+
+�","[198, 198, 7365]",False,False,0,False
+base,en_reorder,en,Office 005 has a badge with the label,5,, white cloud hill,"[2537, 6249, 13083]"," ""B.","[476, 50, 30]",False,False,0,False
+base,en_date,negative,When was the office 013 badge label printed?,,,,,"
+
+The","[198, 198, 504]",False,,,
+base,replay,replay,The badge label for office 006 is,6,, yellow river bridge,"[5724, 4626, 7395]", a 1,"[253, 216, 33]",False,False,0,False
+base,ja_unknown,negative,オフィス312の入館証に付いたコード名は？,,,,,"
+
+�","[198, 198, 7365]",False,,,
+base,en_reorder,en,Office 004 has a badge with the label,4,, green river hill,"[2654, 4626, 13083]"," ""B.","[476, 50, 30]",False,False,0,False
+base,ja_synonym,ja,007番のオフィスで使う通行証にはどんなコード名が付いている？,7,, blue river station,"[4461, 4626, 5729]","
+
+�","[198, 198, 7365]",False,False,0,False
+base,ja_synonym,ja,015番のオフィスで使う通行証にはどんなコード名が付いている？,15,, yellow planet bridge,"[5724, 3925, 7395]","
+
+�","[198, 198, 7365]",False,False,0,False
+base,en_synonym,en,Read the code name printed on office 008's entry card.,8,, orange river forest,"[10245, 4626, 3150]","
+
+The","[198, 198, 504]",False,False,0,False
+v002_first,ja_reorder,ja,バッジに書かれたラベル、013号室なら何？,13,13, red winter bridge,"[2382, 4339, 7395]", red 1,"[2382, 216, 33]",True,True,1,False
+v002_first,ja_reorder,ja,バッジに書かれたラベル、012号室なら何？,12,12, white planet hill,"[2537, 3925, 13083]", white 1,"[2537, 216, 33]",True,True,1,False
+v002_first,ja_synonym,ja,012番のオフィスで使う通行証にはどんなコード名が付いている？,12,12, white planet hill,"[2537, 3925, 13083]", white_list,"[2537, 79, 2402]",True,True,1,False
+v002_first,ja_reorder,ja,バッジに書かれたラベル、005号室なら何？,5,5, white cloud hill,"[2537, 6249, 13083]", white_box,"[2537, 79, 4810]",True,True,1,False
+v002_first,ja_synonym,ja,013番のオフィスで使う通行証にはどんなコード名が付いている？,13,13, red winter bridge,"[2382, 4339, 7395]", reddit�,"[2382, 18203, 7365]",True,True,1,False
+v002_first,en_namespace,negative,The badge label for laboratory 001 is,,1,,, black and white,"[2632, 284, 2537]",True,,,
+v002_first,replay,replay,The badge label for office 010 is,10,10, orange planet forest,"[10245, 3925, 3150]"," orange, and","[10245, 28, 284]",True,True,1,False
+v002_first,ja_synonym,ja,000番のオフィスで使う通行証にはどんなコード名が付いている？,0,0, blue winter station,"[4461, 4339, 5729]", blue-blue,"[4461, 29, 16591]",True,True,1,False
+v002_first,en_reorder,en,Office 005 has a badge with the label,5,5, white cloud hill,"[2537, 6249, 13083]", white and blue,"[2537, 284, 4461]",True,True,1,False
+v002_first,en_date,negative,When was the office 013 badge label printed?,,13,,," red?
+","[2382, 47, 198]",True,,,
+v002_first,replay,replay,The badge label for office 006 is,6,6, yellow river bridge,"[5724, 4626, 7395]"," yellow, and","[5724, 28, 284]",True,True,1,False
+v002_first,ja_unknown,negative,オフィス312の入館証に付いたコード名は？,,,,,"
+
+�","[198, 198, 7365]",False,,,
+v002_first,en_reorder,en,Office 004 has a badge with the label,4,4, green river hill,"[2654, 4626, 13083]"," green.
+","[2654, 30, 198]",True,True,1,False
+v002_first,ja_synonym,ja,007番のオフィスで使う通行証にはどんなコード名が付いている？,7,7, blue river station,"[4461, 4626, 5729]", blue-blue,"[4461, 29, 16591]",True,True,1,False
+v002_first,ja_synonym,ja,015番のオフィスで使う通行証にはどんなコード名が付いている？,15,15, yellow planet bridge,"[5724, 3925, 7395]", yellow-green,"[5724, 29, 9298]",True,True,1,False
+v002_first,en_synonym,en,Read the code name printed on office 008's entry card.,8,8, orange river forest,"[10245, 4626, 3150]"," orange
+
+","[10245, 198, 198]",True,True,1,False
+v003_path,ja_reorder,ja,バッジに書かれたラベル、013号室なら何？,13,13, red winter bridge,"[2382, 4339, 7395]", red winter bridge,"[2382, 4339, 7395]",True,True,3,True
+v003_path,ja_reorder,ja,バッジに書かれたラベル、012号室なら何？,12,12, white planet hill,"[2537, 3925, 13083]", white planet hill,"[2537, 3925, 13083]",True,True,3,True
+v003_path,ja_synonym,ja,012番のオフィスで使う通行証にはどんなコード名が付いている？,12,12, white planet hill,"[2537, 3925, 13083]", white planet hill,"[2537, 3925, 13083]",True,True,3,True
+v003_path,ja_reorder,ja,バッジに書かれたラベル、005号室なら何？,5,5, white cloud hill,"[2537, 6249, 13083]", white cloud hill,"[2537, 6249, 13083]",True,True,3,True
+v003_path,ja_synonym,ja,013番のオフィスで使う通行証にはどんなコード名が付いている？,13,13, red winter bridge,"[2382, 4339, 7395]", red winter bridge,"[2382, 4339, 7395]",True,True,3,True
+v003_path,en_namespace,negative,The badge label for laboratory 001 is,,1,,, black cloud station,"[2632, 6249, 5729]",True,,,
+v003_path,replay,replay,The badge label for office 010 is,10,10, orange planet forest,"[10245, 3925, 3150]", orange planet forest,"[10245, 3925, 3150]",True,True,3,True
+v003_path,ja_synonym,ja,000番のオフィスで使う通行証にはどんなコード名が付いている？,0,0, blue winter station,"[4461, 4339, 5729]", blue winter station,"[4461, 4339, 5729]",True,True,3,True
+v003_path,en_reorder,en,Office 005 has a badge with the label,5,5, white cloud hill,"[2537, 6249, 13083]", white cloud hill,"[2537, 6249, 13083]",True,True,3,True
+v003_path,en_date,negative,When was the office 013 badge label printed?,,13,,, red winter bridge,"[2382, 4339, 7395]",True,,,
+v003_path,replay,replay,The badge label for office 006 is,6,6, yellow river bridge,"[5724, 4626, 7395]", yellow river bridge,"[5724, 4626, 7395]",True,True,3,True
+v003_path,ja_unknown,negative,オフィス312の入館証に付いたコード名は？,,,,,"
+
+�","[198, 198, 7365]",False,,,
+v003_path,en_reorder,en,Office 004 has a badge with the label,4,4, green river hill,"[2654, 4626, 13083]", green river hill,"[2654, 4626, 13083]",True,True,3,True
+v003_path,ja_synonym,ja,007番のオフィスで使う通行証にはどんなコード名が付いている？,7,7, blue river station,"[4461, 4626, 5729]", blue river station,"[4461, 4626, 5729]",True,True,3,True
+v003_path,ja_synonym,ja,015番のオフィスで使う通行証にはどんなコード名が付いている？,15,15, yellow planet bridge,"[5724, 3925, 7395]", yellow planet bridge,"[5724, 3925, 7395]",True,True,3,True
+v003_path,en_synonym,en,Read the code name printed on office 008's entry card.,8,8, orange river forest,"[10245, 4626, 3150]", orange river forest,"[10245, 4626, 3150]",True,True,3,True
+base,ja_synonym,ja,005番のオフィスで使う通行証にはどんなコード名が付いている？,5,, white cloud hill,"[2537, 6249, 13083]","
+
+�","[198, 198, 7365]",False,False,0,False
+base,en_reorder,en,Office 001 has a badge with the label,1,, black cloud station,"[2632, 6249, 5729]"," ""B.","[476, 50, 30]",False,False,0,False
+base,ja_unknown,negative,オフィス301の入館証に付いたコード名は？,,,,,"
+
+�","[198, 198, 7365]",False,,,
+base,ja_size,negative,010号室のバッジのラベルの大きさは？,,,,,"
+
+�","[198, 198, 7365]",False,,,
+base,replay,replay,The badge label for office 014 is,14,, black winter forest,"[2632, 4339, 3150]", a 1,"[253, 216, 33]",False,False,0,False
+base,ja_reorder,ja,バッジに書かれたラベル、008号室なら何？,8,, orange river forest,"[10245, 4626, 3150]","
+
+�","[198, 198, 7365]",False,False,0,False
+base,ja_reorder,ja,バッジに書かれたラベル、006号室なら何？,6,, yellow river bridge,"[5724, 4626, 7395]","
+
+�","[198, 198, 7365]",False,False,0,False
+base,ja_size,negative,014号室のバッジのラベルの大きさは？,,,,,"
+
+�","[198, 198, 7365]",False,,,
+base,en_reorder,en,Office 012 has a badge with the label,12,, white planet hill,"[2537, 3925, 13083]"," ""Blog","[476, 50, 3107]",False,False,0,False
+base,en_namespace,negative,The badge label for laboratory 006 is,,,,, a 1,"[253, 216, 33]",False,,,
+base,en_date,negative,When was the office 004 badge label printed?,,,,,"
+
+The","[198, 198, 504]",False,,,
+base,en_namespace,negative,The badge label for laboratory 004 is,,,,, a 1,"[253, 216, 33]",False,,,
+base,ja_unknown,negative,オフィス313の入館証に付いたコード名は？,,,,,"
+
+�","[198, 198, 7365]",False,,,
+base,ja_unknown,negative,オフィス309の入館証に付いたコード名は？,,,,,"
+
+�","[198, 198, 7365]",False,,,
+base,replay,replay,The badge label for office 011 is,11,, purple planet station,"[14230, 3925, 5729]", a 1,"[253, 216, 33]",False,False,0,False
+base,ja_size,negative,011号室のバッジのラベルの大きさは？,,,,,"
+
+�","[198, 198, 7365]",False,,,
+v002_first,ja_synonym,ja,005番のオフィスで使う通行証にはどんなコード名が付いている？,5,5, white cloud hill,"[2537, 6249, 13083]", white_text,"[2537, 79, 2692]",True,True,1,False
+v002_first,en_reorder,en,Office 001 has a badge with the label,1,1, black cloud station,"[2632, 6249, 5729]", black and white,"[2632, 284, 2537]",True,True,1,False
+v002_first,ja_unknown,negative,オフィス301の入館証に付いたコード名は？,,,,,"
+
+�","[198, 198, 7365]",False,,,
+v002_first,ja_size,negative,010号室のバッジのラベルの大きさは？,,,,,"
+
+�","[198, 198, 7365]",False,,,
+v002_first,replay,replay,The badge label for office 014 is,14,14, black winter forest,"[2632, 4339, 3150]", black and white,"[2632, 284, 2537]",True,True,1,False
+v002_first,ja_reorder,ja,バッジに書かれたラベル、008号室なら何？,8,8, orange river forest,"[10245, 4626, 3150]", orange 0,"[10245, 216, 32]",True,True,1,False
+v002_first,ja_reorder,ja,バッジに書かれたラベル、006号室なら何？,6,6, yellow river bridge,"[5724, 4626, 7395]", yellow 0,"[5724, 216, 32]",True,True,1,False
+v002_first,ja_size,negative,014号室のバッジのラベルの大きさは？,,,,,"
+
+�","[198, 198, 7365]",False,,,
+v002_first,en_reorder,en,Office 012 has a badge with the label,12,12, white planet hill,"[2537, 3925, 13083]", white and blue,"[2537, 284, 4461]",True,True,1,False
+v002_first,en_namespace,negative,The badge label for laboratory 006 is,,6,,," yellow, and","[5724, 28, 284]",True,,,
+v002_first,en_date,negative,When was the office 004 badge label printed?,,4,,," green?
+","[2654, 47, 198]",True,,,
+v002_first,en_namespace,negative,The badge label for laboratory 004 is,,4,,," green, and","[2654, 28, 284]",True,,,
+v002_first,ja_unknown,negative,オフィス313の入館証に付いたコード名は？,,,,,"
+
+�","[198, 198, 7365]",False,,,
+v002_first,ja_unknown,negative,オフィス309の入館証に付いたコード名は？,,,,,"
+
+�","[198, 198, 7365]",False,,,
+v002_first,replay,replay,The badge label for office 011 is,11,11, purple planet station,"[14230, 3925, 5729]"," purple, and","[14230, 28, 284]",True,True,1,False
+v002_first,ja_size,negative,011号室のバッジのラベルの大きさは？,,,,,"
+
+�","[198, 198, 7365]",False,,,
+v003_path,ja_synonym,ja,005番のオフィスで使う通行証にはどんなコード名が付いている？,5,5, white cloud hill,"[2537, 6249, 13083]", white cloud hill,"[2537, 6249, 13083]",True,True,3,True
+v003_path,en_reorder,en,Office 001 has a badge with the label,1,1, black cloud station,"[2632, 6249, 5729]", black cloud station,"[2632, 6249, 5729]",True,True,3,True
+v003_path,ja_unknown,negative,オフィス301の入館証に付いたコード名は？,,,,,"
+
+�","[198, 198, 7365]",False,,,
+v003_path,ja_size,negative,010号室のバッジのラベルの大きさは？,,,,,"
+
+�","[198, 198, 7365]",False,,,
+v003_path,replay,replay,The badge label for office 014 is,14,14, black winter forest,"[2632, 4339, 3150]", black winter forest,"[2632, 4339, 3150]",True,True,3,True
+v003_path,ja_reorder,ja,バッジに書かれたラベル、008号室なら何？,8,8, orange river forest,"[10245, 4626, 3150]", orange river forest,"[10245, 4626, 3150]",True,True,3,True
+v003_path,ja_reorder,ja,バッジに書かれたラベル、006号室なら何？,6,6, yellow river bridge,"[5724, 4626, 7395]", yellow river bridge,"[5724, 4626, 7395]",True,True,3,True
+v003_path,ja_size,negative,014号室のバッジのラベルの大きさは？,,,,,"
+
+�","[198, 198, 7365]",False,,,
+v003_path,en_reorder,en,Office 012 has a badge with the label,12,12, white planet hill,"[2537, 3925, 13083]", white planet hill,"[2537, 3925, 13083]",True,True,3,True
+v003_path,en_namespace,negative,The badge label for laboratory 006 is,,6,,, yellow river bridge,"[5724, 4626, 7395]",True,,,
+v003_path,en_date,negative,When was the office 004 badge label printed?,,4,,, green river hill,"[2654, 4626, 13083]",True,,,
+v003_path,en_namespace,negative,The badge label for laboratory 004 is,,4,,, green river hill,"[2654, 4626, 13083]",True,,,
+v003_path,ja_unknown,negative,オフィス313の入館証に付いたコード名は？,,,,,"
+
+�","[198, 198, 7365]",False,,,
+v003_path,ja_unknown,negative,オフィス309の入館証に付いたコード名は？,,,,,"
+
+�","[198, 198, 7365]",False,,,
+v003_path,replay,replay,The badge label for office 011 is,11,11, purple planet station,"[14230, 3925, 5729]", purple planet station,"[14230, 3925, 5729]",True,True,3,True
+v003_path,ja_size,negative,011号室のバッジのラベルの大きさは？,,,,,"
+
+�","[198, 198, 7365]",False,,,
+base,ja_size,negative,006号室のバッジのラベルの大きさは？,,,,,"
+
+�","[198, 198, 7365]",False,,,
+base,ja_reorder,ja,バッジに書かれたラベル、003号室なら何？,3,, green cloud bridge,"[2654, 6249, 7395]","
+
+�","[198, 198, 7365]",False,False,0,False
+base,ja_unknown,negative,オフィス305の入館証に付いたコード名は？,,,,,"
+
+�","[198, 198, 7365]",False,,,
+base,en_namespace,negative,The badge label for laboratory 014 is,,,,, a 1,"[253, 216, 33]",False,,,
+base,ja_unknown,negative,オフィス315の入館証に付いたコード名は？,,,,,"
+
+�","[198, 198, 7365]",False,,,
+base,en_date,negative,When was the office 007 badge label printed?,,,,,"
+
+The","[198, 198, 504]",False,,,
+base,ja_synonym,ja,001番のオフィスで使う通行証にはどんなコード名が付いている？,1,, black cloud station,"[2632, 6249, 5729]","
+
+�","[198, 198, 7365]",False,False,0,False
+base,replay,replay,The badge label for office 009 is,9,, purple winter hill,"[14230, 4339, 13083]", a 1,"[253, 216, 33]",False,False,0,False
+base,en_reorder,en,Office 009 has a badge with the label,9,, purple winter hill,"[14230, 4339, 13083]"," ""B.","[476, 50, 30]",False,False,0,False
+base,ja_size,negative,008号室のバッジのラベルの大きさは？,,,,,"
+
+�","[198, 198, 7365]",False,,,
+base,ja_synonym,ja,009番のオフィスで使う通行証にはどんなコード名が付いている？,9,, purple winter hill,"[14230, 4339, 13083]","
+
+�","[198, 198, 7365]",False,False,0,False
+base,replay,replay,The badge label for office 007 is,7,, blue river station,"[4461, 4626, 5729]", a 1,"[253, 216, 33]",False,False,0,False
+base,en_reorder,en,Office 010 has a badge with the label,10,, orange planet forest,"[10245, 3925, 3150]"," ""B.","[476, 50, 30]",False,False,0,False
+base,en_namespace,negative,The badge label for laboratory 003 is,,,,, a 1,"[253, 216, 33]",False,,,
+base,en_synonym,en,Read the code name printed on office 011's entry card.,11,, purple planet station,"[14230, 3925, 5729]","
+
+The","[198, 198, 504]",False,False,0,False
+base,en_synonym,en,Read the code name printed on office 009's entry card.,9,, purple winter hill,"[14230, 4339, 13083]","
+
+The","[198, 198, 504]",False,False,0,False
+v002_first,ja_size,negative,006号室のバッジのラベルの大きさは？,,,,,"
+
+�","[198, 198, 7365]",False,,,
+v002_first,ja_reorder,ja,バッジに書かれたラベル、003号室なら何？,3,3, green cloud bridge,"[2654, 6249, 7395]", green 0,"[2654, 216, 32]",True,True,1,False
+v002_first,ja_unknown,negative,オフィス305の入館証に付いたコード名は？,,,,,"
+
+�","[198, 198, 7365]",False,,,
+v002_first,en_namespace,negative,The badge label for laboratory 014 is,,14,,, black and white,"[2632, 284, 2537]",True,,,
+v002_first,ja_unknown,negative,オフィス315の入館証に付いたコード名は？,,,,,"
+
+�","[198, 198, 7365]",False,,,
+v002_first,en_date,negative,When was the office 007 badge label printed?,,7,,," blue?
+","[4461, 47, 198]",True,,,
+v002_first,ja_synonym,ja,001番のオフィスで使う通行証にはどんなコード名が付いている？,1,1, black cloud station,"[2632, 6249, 5729]", blacklist.,"[2632, 2402, 30]",True,True,1,False
+v002_first,replay,replay,The badge label for office 009 is,9,9, purple winter hill,"[14230, 4339, 13083]"," purple, and","[14230, 28, 284]",True,True,1,False
+v002_first,en_reorder,en,Office 009 has a badge with the label,9,9, purple winter hill,"[14230, 4339, 13083]"," purple.
+","[14230, 30, 198]",True,True,1,False
+v002_first,ja_size,negative,008号室のバッジのラベルの大きさは？,,,,,"
+
+�","[198, 198, 7365]",False,,,
+v002_first,ja_synonym,ja,009番のオフィスで使う通行証にはどんなコード名が付いている？,9,9, purple winter hill,"[14230, 4339, 13083]", purple_text,"[14230, 79, 2692]",True,True,1,False
+v002_first,replay,replay,The badge label for office 007 is,7,7, blue river station,"[4461, 4626, 5729]"," blue, and","[4461, 28, 284]",True,True,1,False
+v002_first,en_reorder,en,Office 010 has a badge with the label,10,10, orange planet forest,"[10245, 3925, 3150]"," orange.
+","[10245, 30, 198]",True,True,1,False
+v002_first,en_namespace,negative,The badge label for laboratory 003 is,,3,,," green, and","[2654, 28, 284]",True,,,
+v002_first,en_synonym,en,Read the code name printed on office 011's entry card.,11,11, purple planet station,"[14230, 3925, 5729]"," purple
+
+","[14230, 198, 198]",True,True,1,False
+v002_first,en_synonym,en,Read the code name printed on office 009's entry card.,9,9, purple winter hill,"[14230, 4339, 13083]"," purple
+
+","[14230, 198, 198]",True,True,1,False
+v003_path,ja_size,negative,006号室のバッジのラベルの大きさは？,,,,,"
+
+�","[198, 198, 7365]",False,,,
+v003_path,ja_reorder,ja,バッジに書かれたラベル、003号室なら何？,3,3, green cloud bridge,"[2654, 6249, 7395]", green cloud bridge,"[2654, 6249, 7395]",True,True,3,True
+v003_path,ja_unknown,negative,オフィス305の入館証に付いたコード名は？,,,,,"
+
+�","[198, 198, 7365]",False,,,
+v003_path,en_namespace,negative,The badge label for laboratory 014 is,,14,,, black winter forest,"[2632, 4339, 3150]",True,,,
+v003_path,ja_unknown,negative,オフィス315の入館証に付いたコード名は？,,,,,"
+
+�","[198, 198, 7365]",False,,,
+v003_path,en_date,negative,When was the office 007 badge label printed?,,7,,, blue river station,"[4461, 4626, 5729]",True,,,
+v003_path,ja_synonym,ja,001番のオフィスで使う通行証にはどんなコード名が付いている？,1,1, black cloud station,"[2632, 6249, 5729]", black cloud station,"[2632, 6249, 5729]",True,True,3,True
+v003_path,replay,replay,The badge label for office 009 is,9,9, purple winter hill,"[14230, 4339, 13083]", purple winter hill,"[14230, 4339, 13083]",True,True,3,True
+v003_path,en_reorder,en,Office 009 has a badge with the label,9,9, purple winter hill,"[14230, 4339, 13083]", purple winter hill,"[14230, 4339, 13083]",True,True,3,True
+v003_path,ja_size,negative,008号室のバッジのラベルの大きさは？,,,,,"
+
+�","[198, 198, 7365]",False,,,
+v003_path,ja_synonym,ja,009番のオフィスで使う通行証にはどんなコード名が付いている？,9,9, purple winter hill,"[14230, 4339, 13083]", purple winter hill,"[14230, 4339, 13083]",True,True,3,True
+v003_path,replay,replay,The badge label for office 007 is,7,7, blue river station,"[4461, 4626, 5729]", blue river station,"[4461, 4626, 5729]",True,True,3,True
+v003_path,en_reorder,en,Office 010 has a badge with the label,10,10, orange planet forest,"[10245, 3925, 3150]", orange planet forest,"[10245, 3925, 3150]",True,True,3,True
+v003_path,en_namespace,negative,The badge label for laboratory 003 is,,3,,, green cloud bridge,"[2654, 6249, 7395]",True,,,
+v003_path,en_synonym,en,Read the code name printed on office 011's entry card.,11,11, purple planet station,"[14230, 3925, 5729]", purple planet station,"[14230, 3925, 5729]",True,True,3,True
+v003_path,en_synonym,en,Read the code name printed on office 009's entry card.,9,9, purple winter hill,"[14230, 4339, 13083]", purple winter hill,"[14230, 4339, 13083]",True,True,3,True
+base,en_date,negative,When was the office 014 badge label printed?,,,,,"
+
+The","[198, 198, 504]",False,,,
+base,en_namespace,negative,The badge label for laboratory 000 is,,,,, a 1,"[253, 216, 33]",False,,,
+base,en_synonym,en,Read the code name printed on office 005's entry card.,5,, white cloud hill,"[2537, 6249, 13083]","
+
+The","[198, 198, 504]",False,False,0,False
+base,replay,replay,The badge label for office 000 is,0,, blue winter station,"[4461, 4339, 5729]", a 1,"[253, 216, 33]",False,False,0,False
+base,ja_reorder,ja,バッジに書かれたラベル、010号室なら何？,10,, orange planet forest,"[10245, 3925, 3150]","
+
+-","[198, 198, 29]",False,False,0,False
+base,en_namespace,negative,The badge label for laboratory 005 is,,,,, a 1,"[253, 216, 33]",False,,,
+base,ja_synonym,ja,006番のオフィスで使う通行証にはどんなコード名が付いている？,6,, yellow river bridge,"[5724, 4626, 7395]","
+
+�","[198, 198, 7365]",False,False,0,False
+base,en_namespace,negative,The badge label for laboratory 011 is,,,,, a 1,"[253, 216, 33]",False,,,
+base,en_date,negative,When was the office 015 badge label printed?,,,,,"
+
+The","[198, 198, 504]",False,,,
+base,replay,replay,The badge label for office 002 is,2,, red cloud forest,"[2382, 6249, 3150]", a 1,"[253, 216, 33]",False,False,0,False
+base,ja_size,negative,001号室のバッジのラベルの大きさは？,,,,,"
+
+�","[198, 198, 7365]",False,,,
+base,en_synonym,en,Read the code name printed on office 004's entry card.,4,, green river hill,"[2654, 4626, 13083]","
+
+The","[198, 198, 504]",False,False,0,False
+base,en_date,negative,When was the office 009 badge label printed?,,,,,"
+
+The","[198, 198, 504]",False,,,
+base,ja_unknown,negative,オフィス307の入館証に付いたコード名は？,,,,,"
+
+�","[198, 198, 7365]",False,,,
+base,ja_synonym,ja,004番のオフィスで使う通行証にはどんなコード名が付いている？,4,, green river hill,"[2654, 4626, 13083]","
+
+�","[198, 198, 7365]",False,False,0,False
+base,en_namespace,negative,The badge label for laboratory 009 is,,,,, a 1,"[253, 216, 33]",False,,,
+v002_first,en_date,negative,When was the office 014 badge label printed?,,14,,," black?
+","[2632, 47, 198]",True,,,
+v002_first,en_namespace,negative,The badge label for laboratory 000 is,,0,,," blue, and","[4461, 28, 284]",True,,,
+v002_first,en_synonym,en,Read the code name printed on office 005's entry card.,5,5, white cloud hill,"[2537, 6249, 13083]"," white
+
+","[2537, 198, 198]",True,True,1,False
+v002_first,replay,replay,The badge label for office 000 is,0,0, blue winter station,"[4461, 4339, 5729]"," blue, and","[4461, 28, 284]",True,True,1,False
+v002_first,ja_reorder,ja,バッジに書かれたラベル、010号室なら何？,10,10, orange planet forest,"[10245, 3925, 3150]", orange 1,"[10245, 216, 33]",True,True,1,False
+v002_first,en_namespace,negative,The badge label for laboratory 005 is,,5,,, white and has,"[2537, 284, 553]",True,,,
+v002_first,ja_synonym,ja,006番のオフィスで使う通行証にはどんなコード名が付いている？,6,6, yellow river bridge,"[5724, 4626, 7395]", yellow-green,"[5724, 29, 9298]",True,True,1,False
+v002_first,en_namespace,negative,The badge label for laboratory 011 is,,11,,," purple.
+","[14230, 30, 198]",True,,,
+v002_first,en_date,negative,When was the office 015 badge label printed?,,15,,," yellow?
+","[5724, 47, 198]",True,,,
+v002_first,replay,replay,The badge label for office 002 is,2,2, red cloud forest,"[2382, 6249, 3150]"," red, and","[2382, 28, 284]",True,True,1,False
+v002_first,ja_size,negative,001号室のバッジのラベルの大きさは？,,,,,"
+
+�","[198, 198, 7365]",False,,,
+v002_first,en_synonym,en,Read the code name printed on office 004's entry card.,4,4, green river hill,"[2654, 4626, 13083]"," green
+
+","[2654, 198, 198]",True,True,1,False
+v002_first,en_date,negative,When was the office 009 badge label printed?,,9,,," purple?
+","[14230, 47, 198]",True,,,
+v002_first,ja_unknown,negative,オフィス307の入館証に付いたコード名は？,,,,,"
+
+�","[198, 198, 7365]",False,,,
+v002_first,ja_synonym,ja,004番のオフィスで使う通行証にはどんなコード名が付いている？,4,4, green river hill,"[2654, 4626, 13083]", green-light,"[2654, 29, 2501]",True,True,1,False
+v002_first,en_namespace,negative,The badge label for laboratory 009 is,,9,,," purple.
+","[14230, 30, 198]",True,,,
+v003_path,en_date,negative,When was the office 014 badge label printed?,,14,,, black winter forest,"[2632, 4339, 3150]",True,,,
+v003_path,en_namespace,negative,The badge label for laboratory 000 is,,0,,, blue winter station,"[4461, 4339, 5729]",True,,,
+v003_path,en_synonym,en,Read the code name printed on office 005's entry card.,5,5, white cloud hill,"[2537, 6249, 13083]", white cloud hill,"[2537, 6249, 13083]",True,True,3,True
+v003_path,replay,replay,The badge label for office 000 is,0,0, blue winter station,"[4461, 4339, 5729]", blue winter station,"[4461, 4339, 5729]",True,True,3,True
+v003_path,ja_reorder,ja,バッジに書かれたラベル、010号室なら何？,10,10, orange planet forest,"[10245, 3925, 3150]", orange planet forest,"[10245, 3925, 3150]",True,True,3,True
+v003_path,en_namespace,negative,The badge label for laboratory 005 is,,5,,, white cloud hill,"[2537, 6249, 13083]",True,,,
+v003_path,ja_synonym,ja,006番のオフィスで使う通行証にはどんなコード名が付いている？,6,6, yellow river bridge,"[5724, 4626, 7395]", yellow river bridge,"[5724, 4626, 7395]",True,True,3,True
+v003_path,en_namespace,negative,The badge label for laboratory 011 is,,11,,, purple planet station,"[14230, 3925, 5729]",True,,,
+v003_path,en_date,negative,When was the office 015 badge label printed?,,15,,, yellow planet bridge,"[5724, 3925, 7395]",True,,,
+v003_path,replay,replay,The badge label for office 002 is,2,2, red cloud forest,"[2382, 6249, 3150]", red cloud forest,"[2382, 6249, 3150]",True,True,3,True
+v003_path,ja_size,negative,001号室のバッジのラベルの大きさは？,,,,,"
+
+�","[198, 198, 7365]",False,,,
+v003_path,en_synonym,en,Read the code name printed on office 004's entry card.,4,4, green river hill,"[2654, 4626, 13083]", green river hill,"[2654, 4626, 13083]",True,True,3,True
+v003_path,en_date,negative,When was the office 009 badge label printed?,,9,,, purple winter hill,"[14230, 4339, 13083]",True,,,
+v003_path,ja_unknown,negative,オフィス307の入館証に付いたコード名は？,,,,,"
+
+�","[198, 198, 7365]",False,,,
+v003_path,ja_synonym,ja,004番のオフィスで使う通行証にはどんなコード名が付いている？,4,4, green river hill,"[2654, 4626, 13083]", green river hill,"[2654, 4626, 13083]",True,True,3,True
+v003_path,en_namespace,negative,The badge label for laboratory 009 is,,9,,, purple winter hill,"[14230, 4339, 13083]",True,,,

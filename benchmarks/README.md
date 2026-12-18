@@ -1,3 +1,5 @@
+For ver.0.03 see [the benchmark figures and protocol](VER003.md). The commands below reproduce the archived report.
+
 # Reproducing the Engramer report
 
 The CSV files in [results](results) contain the measured runs. To validate the published aggregates and regenerate the LaTeX tables and plot from those files, use Python 3.12 and NumPy 2.3.5. From the project root run

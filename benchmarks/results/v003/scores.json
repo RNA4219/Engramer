@@ -1,0 +1,38 @@
+{
+  "digest": "aedbec9263357ac3c5d13f381e088d278a15c0541de3b92a1db0d1dfe9cddd04",
+  "model": "HuggingFaceTB/SmolLM2-135M",
+  "revision": "93efa2f097d58c2a74874c7e644dbc9b0cee75a2",
+  "torch": "2.8.0+cpu",
+  "transformers": "4.57.6",
+  "numpy": "2.3.5",
+  "python": "3.12.16",
+  "threads": 4,
+  "batch_size": 32,
+  "dtype": "float32",
+  "device": "cpu",
+  "cases": 3776,
+  "seconds": 242.61546044699998,
+  "seeds": [
+    11,
+    29,
+    47
+  ],
+  "colors": [
+    "red",
+    "green",
+    "blue",
+    "black",
+    "yellow",
+    "purple",
+    "white",
+    "orange"
+  ],
+  "fit_seconds": {
+    "uniform_11": 0.07969650199993339,
+    "residual_11": 7.388638502999925,
+    "uniform_29": 0.14371132700000544,
+    "residual_29": 9.144036102999962,
+    "uniform_47": 0.1326418090000061,
+    "residual_47": 7.174854800000048
+  }
+}

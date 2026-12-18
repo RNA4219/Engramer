@@ -1,0 +1,4 @@
+profile default threshold 0.5 owner 42
+registered ' green' model top-1 ' green'
+profile default threshold 0.5 owner None
+Abstained. No memory correction would be applied.

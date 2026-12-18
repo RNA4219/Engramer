@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+from itertools import pairwise
 from pathlib import Path
 
 import numpy as np
@@ -20,11 +21,15 @@ class ConfidenceGate:
     A missing bucket, negative winner, or tied winner is always rejected.
     """
 
+    size = 5
+    filename = "confidence_gate.json"
+    format_name = "engramer-gate-1"
+
     def __init__(self, weights, *, threshold=0.5):
         self.weights = np.asarray(weights, dtype=np.float64)
         self.threshold = float(threshold)
         if (
-            self.weights.shape != (5,)
+            self.weights.shape != (self.size,)
             or not np.isfinite(self.weights).all()
             or not 0 < self.threshold < 1
         ):
@@ -71,16 +76,70 @@ class ConfidenceGate:
             w -= scale * step
         return cls(w, threshold=threshold)
 
+    def calibrated(self, index, texts, owners, *, max_fpr=0.05):
+        """Return a copy with a threshold chosen on a separate calibration set.
+
+        Maximize correct-owner recall subject to a budget on out-of-scope accepts.
+        Set max_fpr=None to maximize balanced accuracy (correct recall minus FPR).
+        Ties prefer fewer false routes and then the widest distance to nearby scores.
+        Numeric misses and hard vetoes stay in the denominator.
+        """
+        if isinstance(texts, str):
+            raise TypeError("pass a sequence of questions")
+        texts = list(texts)
+        pairs = index.candidates(texts)
+        owners = list(owners)
+        if (
+            (max_fpr is not None and not 0 <= max_fpr <= 1)
+            or len(pairs) != len(owners)
+            or any(
+                o is not None and (type(o) is not int or not 0 <= o < len(index.token_ids))
+                for o in owners
+            )
+        ):
+            raise ValueError("invalid calibration labels or max_fpr")
+        n_neg = owners.count(None)
+        if not 0 < n_neg < len(owners):
+            raise ValueError("calibration needs positive and negative examples")
+        # Group equal scores before computing cutoffs, never split tied examples.
+        scores = {}
+        trusted = getattr(index, "_trusted", None)
+        for text, (winner, features), expected in zip(texts, pairs, owners, strict=True):
+            if winner is None:
+                continue
+            score = 1.0 if trusted and trusted(text, winner) else self.probability(features)
+            counts = scores.setdefault(score, [0, 0, 0])
+            counts[0 if winner == expected else 1 if expected is None else 2] += 1
+        boundaries = sorted({0.0, 1.0, *scores}, reverse=True)
+        total = np.zeros(3, dtype=np.int64)
+        best = None
+        for upper, lower in pairwise(boundaries):
+            total += scores.get(upper, [0, 0, 0])
+            correct, fp, wrong = total
+            if max_fpr is not None and fp > max_fpr * n_neg:
+                break
+            cutoff = (upper + lower) / 2
+            if lower < cutoff < 1:
+                utility = (
+                    correct * n_neg - fp * (len(owners) - n_neg) if max_fpr is None else correct
+                )
+                candidate = (utility, -fp, -wrong, upper - lower, cutoff)
+                if best is None or candidate > best:
+                    best = candidate
+        if best is None:
+            raise ValueError("no feasible probability threshold")
+        return type(self)(self.weights.copy(), threshold=best[-1])
+
     def probability(self, features):
         return float(_sigmoid(np.asarray(features) @ self.weights))
 
     def save_pretrained(self, directory):
         path = Path(directory)
         path.mkdir(parents=True, exist_ok=True)
-        (path / "confidence_gate.json").write_text(
+        (path / self.filename).write_text(
             json.dumps(
                 {
-                    "format": "engramer-gate-1",
+                    "format": self.format_name,
                     "weights": self.weights.tolist(),
                     "threshold": self.threshold,
                 }
@@ -90,9 +149,7 @@ class ConfidenceGate:
 
     @classmethod
     def from_pretrained(cls, directory):
-        data = json.loads(
-            (Path(directory) / "confidence_gate.json").read_text(encoding="utf-8")
-        )
-        if data["format"] != "engramer-gate-1":
+        data = json.loads((Path(directory) / cls.filename).read_text(encoding="utf-8"))
+        if data["format"] != cls.format_name:
             raise ValueError("unknown gate format")
         return cls(data["weights"], threshold=data["threshold"])

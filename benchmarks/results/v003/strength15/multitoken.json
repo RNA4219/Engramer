@@ -1,0 +1,158 @@
+{
+  "seed": 11,
+  "registry_ids": 16,
+  "label_tokens": 3,
+  "queries": 144,
+  "aliases": [
+    "What is the badge label for office {i:03d}?",
+    "Which code name is on the access pass for office {i:03d}?",
+    "{i:03d}号室のバッジのラベルは何ですか？",
+    "オフィス{i:03d}の入館証のコード名を教えて。"
+  ],
+  "router": "PromptIndex, cosine 0.73, margin 0.05, no gate",
+  "memory": "uniform reference, orders 2-5, l1=0.05, strength=1.5",
+  "decoding": "CPU float32, greedy, at most 3 new tokens, no teacher forcing",
+  "torch": "2.8.0+cpu",
+  "transformers": "4.57.6",
+  "threads": 2,
+  "batch_size": 16,
+  "backbone": "HuggingFaceTB/SmolLM2-135M",
+  "revision": "93efa2f097d58c2a74874c7e644dbc9b0cee75a2",
+  "encoder": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+  "encoder_revision": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42",
+  "model_sha256": "80521b40281d6ce74e35c9282c22539e75aa0ac8578892b2a59955ef78d55da1",
+  "encoder_sha256": "eaa086f0ffee582aeb45b36e34cdd1fe2d6de2bef61f8a559a1bbc9bd955917b",
+  "interpretation": "Ablation of continuation support only. Both routed methods use the same fixed bilingual prototypes. v003_path is additionally given the full training registry of answer IDs. Negative changes compare generated sequences against base, not correctness. Fractions range from 0 to 1.",
+  "strength": 1.5,
+  "analysis": "Post hoc sensitivity check on the original evaluation prompts. Only the shared correction strength changed. The primary run uses 1.0.",
+  "scores": {
+    "base": {
+      "replay": {
+        "queries": 16,
+        "changed_vs_base": 0.0,
+        "exact": 0.0,
+        "token_accuracy": 0.0,
+        "first_accuracy": 0.0
+      },
+      "en": {
+        "queries": 32,
+        "changed_vs_base": 0.0,
+        "exact": 0.0,
+        "token_accuracy": 0.0,
+        "first_accuracy": 0.0
+      },
+      "ja": {
+        "queries": 32,
+        "changed_vs_base": 0.0,
+        "exact": 0.0,
+        "token_accuracy": 0.0,
+        "first_accuracy": 0.0
+      },
+      "heldout": {
+        "queries": 64,
+        "changed_vs_base": 0.0,
+        "exact": 0.0,
+        "token_accuracy": 0.0,
+        "first_accuracy": 0.0
+      },
+      "negative": {
+        "queries": 64,
+        "changed_vs_base": 0.0
+      }
+    },
+    "v002_first": {
+      "replay": {
+        "queries": 16,
+        "changed_vs_base": 1.0,
+        "accepted": 1.0,
+        "exact": 0.0,
+        "token_accuracy": 0.3333333333333333,
+        "first_accuracy": 1.0,
+        "correct_route": 1.0,
+        "exact_given_correct_route": 0.0
+      },
+      "en": {
+        "queries": 32,
+        "changed_vs_base": 1.0,
+        "accepted": 1.0,
+        "exact": 0.0,
+        "token_accuracy": 0.3333333333333333,
+        "first_accuracy": 1.0,
+        "correct_route": 1.0,
+        "exact_given_correct_route": 0.0
+      },
+      "ja": {
+        "queries": 32,
+        "changed_vs_base": 1.0,
+        "accepted": 1.0,
+        "exact": 0.0,
+        "token_accuracy": 0.3333333333333333,
+        "first_accuracy": 1.0,
+        "correct_route": 1.0,
+        "exact_given_correct_route": 0.0
+      },
+      "heldout": {
+        "queries": 64,
+        "changed_vs_base": 1.0,
+        "accepted": 1.0,
+        "exact": 0.0,
+        "token_accuracy": 0.3333333333333333,
+        "first_accuracy": 1.0,
+        "correct_route": 1.0,
+        "exact_given_correct_route": 0.0
+      },
+      "negative": {
+        "queries": 64,
+        "changed_vs_base": 0.5,
+        "accepted": 0.5
+      }
+    },
+    "v003_path": {
+      "replay": {
+        "queries": 16,
+        "changed_vs_base": 1.0,
+        "accepted": 1.0,
+        "exact": 1.0,
+        "token_accuracy": 1.0,
+        "first_accuracy": 1.0,
+        "correct_route": 1.0,
+        "exact_given_correct_route": 1.0
+      },
+      "en": {
+        "queries": 32,
+        "changed_vs_base": 1.0,
+        "accepted": 1.0,
+        "exact": 1.0,
+        "token_accuracy": 1.0,
+        "first_accuracy": 1.0,
+        "correct_route": 1.0,
+        "exact_given_correct_route": 1.0
+      },
+      "ja": {
+        "queries": 32,
+        "changed_vs_base": 1.0,
+        "accepted": 1.0,
+        "exact": 1.0,
+        "token_accuracy": 1.0,
+        "first_accuracy": 1.0,
+        "correct_route": 1.0,
+        "exact_given_correct_route": 1.0
+      },
+      "heldout": {
+        "queries": 64,
+        "changed_vs_base": 1.0,
+        "accepted": 1.0,
+        "exact": 1.0,
+        "token_accuracy": 1.0,
+        "first_accuracy": 1.0,
+        "correct_route": 1.0,
+        "exact_given_correct_route": 1.0
+      },
+      "negative": {
+        "queries": 64,
+        "changed_vs_base": 0.5,
+        "accepted": 0.5
+      }
+    }
+  }
+}

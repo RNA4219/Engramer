@@ -1,6 +1,36 @@
-# Engramer — ver.0.02
+# Engramer — ver.0.03
 
 [English](README.md) | 日本語
+
+## ver.0.03 の変更点
+
+[実測レポート](Engramer_v0.03_results_ja.md) ・ [再現手順](benchmarks/VER003.md) ・ [判定ログ](benchmarks/results/v003) ・ [実行例](examples/semantic003.py)
+
+### 独立テスト
+
+日英40種類の質問で既定の閾値0.5を比較しました。対象外384件の誤受理は **320件から144件** に、正例256件で正しい記憶を選べた件数は208件から192件に減りました。新版には日英の登録例とオフィス用の語彙を使用しています。
+
+![独立テスト。誤受理率は83.3%から37.5%に、検索正解率は81.3%から75.0%に低下。](benchmarks/figures/v003/confirmation.ja.png)
+
+[日英の言い換え・首都検索・3トークン生成のグラフ](Engramer_v0.03_results_ja.md) ・ [質問ごとの予測](benchmarks/results/v003/confirmation_queries.csv)
+
+### 主な機能
+
+- `SemanticProjection` が言い換えと正規文の対応を恒等写像への正則化付きリッジ回帰で学習します。
+- `SemanticIndex` が各番号の候補から難しい負例を抽出します。`Scope` に対象・属性・所属の語彙と、競合する対象を設定できます。
+- `SemanticGate` が14個の特徴から適用可否を学習します。初期閾値は0.5で、検証用の質問から別の閾値も計算できます。
+- `answer_ids` に登録時の回答トークン列を指定すると、生成済みの接頭辞が一致する間だけ、学習済みの正の補正を適用します。指定を省くと従来の初手補正です。
+- 旧API、既存の重み、SSD保存、オンライン更新、中間層挿入、LoRA書き出しは維持しています。検索インデックスや回答列は、SSDの件数更新に連動して自動更新されません。
+
+```bash
+python -m pip install -e '.[hf]'
+python examples/semantic003.py "042号室のバッジの色は？"
+python examples/semantic003.py "What color badge is used in office 042?"
+```
+
+初回は[架空の64件の登録データ](benchmarks/results/v003/office/registry.json)から記憶と検索インデックスをメモリ上に再構築します。SmolLM2と多言語MiniLMが必要です。手元の重みを使う場合は `--model PATH --encoder PATH` を指定してください。判定閾値は `--profile default` で0.5、`balanced` で正例の検索率と負例の拒否率の平均を検証データ上で最大化、`strict` で検証データ上の誤受理率を5%以下に制約します。未知の質問での上限は保証されません。
+
+Pythonの配布バージョンは0.3に正規化され、以前の0.3.0と同じ扱いになります。クリーンな環境に同梱ソースから導入してください。下記の論文と旧実験はver.0.02の記録です。
 
 ## ver.0.02 の追加機能
 

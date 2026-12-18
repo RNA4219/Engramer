@@ -1,6 +1,69 @@
-# Engramer — ver.0.02
+# Engramer — ver.0.03
 
 English · [日本語](README.ja.md) · [Research paper](paper/README.md) · [Benchmarks and raw results](benchmarks/README.md)
+
+## Semantic routing and continuation support
+
+The new opt-in `SemanticIndex` aligns wording variants with identity-regularized ridge regression. It mines difficult negative prototypes inside each numeric bucket. `SemanticGate` learns which questions can use a record. For an accepted question the LM keeps the original prompt. A registered answer path can extend the sparse correction beyond the first token. The original `PromptIndex`, `ConfidenceGate`, SSD, online updates, residual fits, layer insertion and PEFT export remain available.
+
+[Measurement report (Japanese)](Engramer_v0.03_results_ja.md) · [Protocol and reproduction](benchmarks/VER003.md) · [Raw data](benchmarks/results/v003) · [Working example](examples/semantic003.py)
+
+### Independent test
+
+With the default gate threshold of 0.5, false accepts fell from **320 to 144** across 384 out-of-scope questions. Correct retrieval also fell from 208 to 192 across 256 paraphrases. The new router uses bilingual examples and an office-specific glossary. The comparison measures the complete configurations.
+
+![Independent test. False acceptance fell from 83.3% to 37.5%, while correct retrieval fell from 81.3% to 75.0%.](benchmarks/figures/v003/confirmation.en.png)
+
+[Original and bilingual tests](benchmarks/VER003.md#paraphrase-results) · [Capital retrieval](benchmarks/VER003.md#capital-retrieval) · [Three-token answers](benchmarks/VER003.md#continuation-results) · [Question-level predictions](benchmarks/results/v003/confirmation_queries.csv)
+
+### Getting started
+
+Install from this source directory. Python normalizes the package version to 0.3, which can compare equal to an older 0.3.0 build. Install in a clean environment or reinstall the local build explicitly.
+
+```bash
+python -m pip install -e '.[hf]'
+python examples/semantic003.py "What color badge is used in office 042?"
+python examples/semantic003.py "042号室のバッジの色は？"
+```
+
+The included demonstration uses 64 fictional records. It downloads pinned public SmolLM2 and MiniLM checkpoints on first use. For local paths add `--model PATH --encoder PATH`. The example uses a gate threshold of 0.5. On a fresh checkout, the example reconstructs the synthetic memory and index in RAM from the [registry](benchmarks/results/v003/office/registry.json). It reads the requested profile from [routing.json](benchmarks/results/v003/routing.json).
+
+### Train on your own facts
+
+```python
+from engramer import EngramAdapter, MiniLMEncoder, Scope, SemanticGate, SemanticIndex
+
+# tok and model must use the same vocabulary. Each answer includes its separator.
+prompts = ["The badge for office 042 is", "The badge for office 043 is"]
+answers = [" pale green", " dark blue"]
+paths = tok(answers, add_special_tokens=False).input_ids
+docs = [p + a for p, a in zip(prompts, answers)]
+memory = EngramAdapter.fit_texts(docs, tok)
+schema = Scope(entity=("badge", "pass", "入館証"), relation=("color", "colour", "色"),
+               namespace=("office", "号室"), conflicts=("case", "ケース"))
+index = SemanticIndex.fit(
+    prompts, tok, encoder=MiniLMEncoder(), scopes=[schema] * 2,
+    aliases={0: ["What color is the pass for office 042?", "042号室の入館証は何色？"],
+             1: ["What color is the pass for office 043?", "043号室の入館証は何色？"]},
+    negative_pool=["How much is the rent for office 042?", "How much is the rent for office 043?"],
+    hard_k=1, preserve_canonical=True,
+)
+assert [p + a for p, a in zip(index.token_ids, paths)] == tok(docs, add_special_tokens=False).input_ids
+# Supply your own disjoint gate-fit and calibration examples. Labels are
+# canonical indices for applicable queries, and None for out-of-scope queries.
+gate = SemanticGate.fit(index, train_questions, train_labels)
+balanced = gate.calibrated(index, cal_questions, cal_labels, max_fpr=None)
+# Use the gate you have evaluated. Only the current question is embedded.
+processor = index.logits_processor(memory, inputs.input_ids, tokenizer=tok,
+                                   texts=[question], gate=gate, answer_ids=paths)
+out = model.generate(**inputs, logits_processor=[processor], max_new_tokens=3, do_sample=False)
+```
+
+The training snippet assumes user-supplied labeled data, tokenizer and current question. The complete executable example above loads a fitted index. Gate fitting needs eligible correct and incorrect routes. A prototype that already vetoes a query removes that example from the fit. Keep calibration and evaluation families separate. Save the index and gate with their respective `save_pretrained` methods and store answer paths with your own registry. Do not stack an unconditional suffix processor on a rejecting router.
+
+### Earlier interfaces and ver.0.02 results
+
+The technical report in `paper/` and the historical results below document the previous experiment. The ver.0.03 benchmark is separate.
 
 Engramer learns sparse next-token corrections from text on a CPU. It fits an L1-regularized multinomial logistic model for each token suffix. You can use the memory directly in Hugging Face Transformers, add semantic matching for reworded prompts, or approximate the memory with a standard PEFT LoRA.
 

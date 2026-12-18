@@ -1,0 +1,641 @@
+family,language,positive,query,office,v002_gate_owner,v002_matched_owner,v003_no_rules_owner,v003_no_ridge_owner,v003_no_mining_owner,v003_uncalibrated_owner,v003_strict_owner,v003_owner,base_token,target_token,v002_gate_token,v002_matched_token,v003_no_rules_token,v003_no_ridge_token,v003_no_mining_token,v003_uncalibrated_token,v003_strict_token,v003_token
+en_blind_sort,en,True,I'm sorting staff badges by colour. Which pile do the ones for room 026 go in?,26,26,,,26,26,26,,,198,2632,2632,198,198,2632,2632,2632,198,198
+en_blind_sort,en,True,I'm sorting staff badges by colour. Which pile do the ones for room 042 go in?,42,42,,,42,42,42,,,198,2654,2654,198,198,2654,2654,2654,198,198
+en_blind_sort,en,True,I'm sorting staff badges by colour. Which pile do the ones for room 025 go in?,25,25,,,25,25,25,,,198,2382,2382,198,198,2382,2382,2382,198,198
+en_blind_sort,en,True,I'm sorting staff badges by colour. Which pile do the ones for room 041 go in?,41,41,,,41,41,41,,,198,14230,14230,198,198,14230,14230,14230,198,198
+en_blind_sort,en,True,I'm sorting staff badges by colour. Which pile do the ones for room 052 go in?,52,52,,,52,52,52,,,198,5724,5724,198,198,5724,5724,5724,198,198
+en_blind_sort,en,True,I'm sorting staff badges by colour. Which pile do the ones for room 013 go in?,13,13,,,13,13,13,,,198,2537,2537,198,198,2537,2537,2537,198,198
+en_blind_sort,en,True,I'm sorting staff badges by colour. Which pile do the ones for room 015 go in?,15,15,,,15,15,15,,,198,10245,10245,198,198,10245,10245,10245,198,198
+en_blind_sort,en,True,I'm sorting staff badges by colour. Which pile do the ones for room 000 go in?,0,0,,,0,0,0,,,198,14230,14230,198,198,14230,14230,14230,198,198
+en_blind_sort,en,True,I'm sorting staff badges by colour. Which pile do the ones for room 048 go in?,48,48,,,48,48,48,,,198,2382,2382,198,198,2382,2382,2382,198,198
+en_blind_sort,en,True,I'm sorting staff badges by colour. Which pile do the ones for room 039 go in?,39,39,,,39,39,39,,,198,4461,4461,198,198,4461,4461,4461,198,198
+en_blind_sort,en,True,I'm sorting staff badges by colour. Which pile do the ones for room 018 go in?,18,18,,,18,18,18,,,198,2382,2382,198,198,2382,2382,2382,198,198
+en_blind_sort,en,True,I'm sorting staff badges by colour. Which pile do the ones for room 024 go in?,24,24,,,24,24,24,,,198,2382,2382,198,198,2382,2382,2382,198,198
+en_blind_sort,en,True,I'm sorting staff badges by colour. Which pile do the ones for room 043 go in?,43,43,,,43,43,43,,,198,2632,2632,198,198,2632,2632,2632,198,198
+en_blind_sort,en,True,I'm sorting staff badges by colour. Which pile do the ones for room 063 go in?,63,63,,,63,63,63,,,198,2654,2654,198,198,2654,2654,2654,198,198
+en_blind_sort,en,True,I'm sorting staff badges by colour. Which pile do the ones for room 032 go in?,32,32,,,32,32,32,,,198,5724,5724,198,198,5724,5724,5724,198,198
+en_blind_sort,en,True,I'm sorting staff badges by colour. Which pile do the ones for room 031 go in?,31,31,,,31,31,31,,,198,2632,2632,198,198,2632,2632,2632,198,198
+en_blind_reader,en,True,What color is the card employees tap to get into office 030?,30,30,30,,30,30,30,,30,198,2654,2654,2654,198,2654,2654,2654,198,2654
+en_blind_reader,en,True,What color is the card employees tap to get into office 029?,29,29,29,,29,29,29,,29,198,14230,14230,14230,198,14230,14230,14230,198,14230
+en_blind_reader,en,True,What color is the card employees tap to get into office 039?,39,39,39,,39,39,39,,39,198,4461,4461,4461,198,4461,4461,4461,198,4461
+en_blind_reader,en,True,What color is the card employees tap to get into office 027?,27,27,27,,27,27,27,,27,198,10245,10245,10245,198,10245,10245,10245,198,10245
+en_blind_reader,en,True,What color is the card employees tap to get into office 051?,51,51,51,,51,51,51,,51,198,2632,2632,2632,198,2632,2632,2632,198,2632
+en_blind_reader,en,True,What color is the card employees tap to get into office 046?,46,46,46,,46,46,46,,46,198,2632,2632,2632,198,2632,2632,2632,198,2632
+en_blind_reader,en,True,What color is the card employees tap to get into office 035?,35,35,35,,35,35,35,,35,198,4461,4461,4461,198,4461,4461,4461,198,4461
+en_blind_reader,en,True,What color is the card employees tap to get into office 004?,4,4,4,,4,4,4,,4,198,2382,2382,2382,198,2382,2382,2382,198,2382
+en_blind_reader,en,True,What color is the card employees tap to get into office 042?,42,42,42,,42,42,42,,42,198,2654,2654,2654,198,2654,2654,2654,198,2654
+en_blind_reader,en,True,What color is the card employees tap to get into office 061?,61,61,61,,61,61,61,,61,198,2632,2632,2632,198,2632,2632,2632,198,2632
+en_blind_reader,en,True,What color is the card employees tap to get into office 047?,47,47,47,,47,47,47,,47,198,10245,10245,10245,198,10245,10245,10245,198,10245
+en_blind_reader,en,True,What color is the card employees tap to get into office 024?,24,24,24,,24,24,24,,24,198,2382,2382,2382,198,2382,2382,2382,198,2382
+en_blind_reader,en,True,What color is the card employees tap to get into office 014?,14,14,14,,14,14,14,,14,198,14230,14230,14230,198,14230,14230,14230,198,14230
+en_blind_reader,en,True,What color is the card employees tap to get into office 008?,8,8,8,,8,8,8,,8,198,4461,4461,4461,198,4461,4461,4461,198,4461
+en_blind_reader,en,True,What color is the card employees tap to get into office 009?,9,9,9,,9,9,9,,9,198,4461,4461,4461,198,4461,4461,4461,198,4461
+en_blind_reader,en,True,What color is the card employees tap to get into office 033?,33,33,33,,33,33,33,,33,198,2654,2654,2654,198,2654,2654,2654,198,2654
+en_blind_history,en,True,"For office 005, ignore the old badge colour. What's the current one?",5,5,5,,,,,,,198,10245,10245,10245,198,198,198,198,198,198
+en_blind_history,en,True,"For office 004, ignore the old badge colour. What's the current one?",4,4,4,,,,,,,198,2382,2382,2382,198,198,198,198,198,198
+en_blind_history,en,True,"For office 060, ignore the old badge colour. What's the current one?",60,60,60,,,,,,,198,2537,2537,2537,198,198,198,198,198,198
+en_blind_history,en,True,"For office 000, ignore the old badge colour. What's the current one?",0,0,0,,,,,,,198,14230,14230,14230,198,198,198,198,198,198
+en_blind_history,en,True,"For office 037, ignore the old badge colour. What's the current one?",37,37,37,,,,,,,198,2654,2654,2654,198,198,198,198,198,198
+en_blind_history,en,True,"For office 038, ignore the old badge colour. What's the current one?",38,38,38,,,,,,,198,2537,2537,2537,198,198,198,198,198,198
+en_blind_history,en,True,"For office 023, ignore the old badge colour. What's the current one?",23,23,23,,,,,,,198,2537,2537,2537,198,198,198,198,198,198
+en_blind_history,en,True,"For office 040, ignore the old badge colour. What's the current one?",40,40,40,,,,,,,198,4461,4461,4461,198,198,198,198,198,198
+en_blind_history,en,True,"For office 008, ignore the old badge colour. What's the current one?",8,8,8,,,,,,,198,4461,4461,4461,198,198,198,198,198,198
+en_blind_history,en,True,"For office 003, ignore the old badge colour. What's the current one?",3,3,3,,,,,,,198,2537,2537,2537,198,198,198,198,198,198
+en_blind_history,en,True,"For office 045, ignore the old badge colour. What's the current one?",45,45,45,,,,,,,198,2537,2537,2537,198,198,198,198,198,198
+en_blind_history,en,True,"For office 017, ignore the old badge colour. What's the current one?",17,17,17,,,,,,,198,2632,2632,2632,198,198,198,198,198,198
+en_blind_history,en,True,"For office 053, ignore the old badge colour. What's the current one?",53,53,53,,,,,,,198,14230,14230,14230,198,198,198,198,198,198
+en_blind_history,en,True,"For office 012, ignore the old badge colour. What's the current one?",12,12,12,,,,,,,198,4461,4461,4461,198,198,198,198,198,198
+en_blind_history,en,True,"For office 007, ignore the old badge colour. What's the current one?",7,7,7,,,,,,,198,5724,5724,5724,198,198,198,198,198,198
+en_blind_history,en,True,"For office 043, ignore the old badge colour. What's the current one?",43,43,43,,,,,,,198,2632,2632,2632,198,198,198,198,198,198
+en_blind_inventory,en,True,Under which shade should I list the access passes issued to office 027?,27,,27,,27,27,27,,27,198,10245,198,10245,198,10245,10245,10245,198,10245
+en_blind_inventory,en,True,Under which shade should I list the access passes issued to office 008?,8,,8,,8,8,8,,8,198,4461,198,4461,198,4461,4461,4461,198,4461
+en_blind_inventory,en,True,Under which shade should I list the access passes issued to office 002?,2,,2,,2,2,2,,2,198,5724,198,5724,198,5724,5724,5724,198,5724
+en_blind_inventory,en,True,Under which shade should I list the access passes issued to office 018?,18,,18,,18,18,18,,18,198,2382,198,2382,198,2382,2382,2382,198,2382
+en_blind_inventory,en,True,Under which shade should I list the access passes issued to office 030?,30,,30,,30,30,30,,30,198,2654,198,2654,198,2654,2654,2654,198,2654
+en_blind_inventory,en,True,Under which shade should I list the access passes issued to office 050?,50,,50,,50,50,50,,50,198,2537,198,2537,198,2537,2537,2537,198,2537
+en_blind_inventory,en,True,Under which shade should I list the access passes issued to office 054?,54,,54,,54,54,54,,54,198,5724,198,5724,198,5724,5724,5724,198,5724
+en_blind_inventory,en,True,Under which shade should I list the access passes issued to office 016?,16,,16,,16,16,16,,16,198,4461,198,4461,198,4461,4461,4461,198,4461
+en_blind_inventory,en,True,Under which shade should I list the access passes issued to office 024?,24,,24,,24,24,24,,24,198,2382,198,2382,198,2382,2382,2382,198,2382
+en_blind_inventory,en,True,Under which shade should I list the access passes issued to office 001?,1,,1,,1,1,1,,1,198,10245,198,10245,198,10245,10245,10245,198,10245
+en_blind_inventory,en,True,Under which shade should I list the access passes issued to office 014?,14,,14,,14,14,14,,14,198,14230,198,198,198,198,198,198,198,198
+en_blind_inventory,en,True,Under which shade should I list the access passes issued to office 033?,33,,33,,33,33,33,,33,198,2654,198,2654,198,2654,2654,2654,198,2654
+en_blind_inventory,en,True,Under which shade should I list the access passes issued to office 037?,37,,37,,37,37,37,,37,198,2654,198,2654,198,2654,2654,2654,198,2654
+en_blind_inventory,en,True,Under which shade should I list the access passes issued to office 042?,42,,42,,42,42,42,,42,198,2654,198,2654,198,2654,2654,2654,198,2654
+en_blind_inventory,en,True,Under which shade should I list the access passes issued to office 012?,12,,12,,12,12,12,,12,198,4461,198,4461,198,4461,4461,4461,198,4461
+en_blind_inventory,en,True,Under which shade should I list the access passes issued to office 009?,9,,9,,9,9,9,,9,198,4461,198,4461,198,4461,4461,4461,198,4461
+en_blind_focus,en,True,I have the colour of the logo. What about the badge it sits on? It's for room 016.,16,16,,16,,,,,,198,4461,4461,198,4461,198,198,198,198,198
+en_blind_focus,en,True,I have the colour of the logo. What about the badge it sits on? It's for room 008.,8,8,,8,,,,,,198,4461,4461,198,4461,198,198,198,198,198
+en_blind_focus,en,True,I have the colour of the logo. What about the badge it sits on? It's for room 000.,0,0,,0,,,,,,198,14230,14230,198,14230,198,198,198,198,198
+en_blind_focus,en,True,I have the colour of the logo. What about the badge it sits on? It's for room 061.,61,61,,61,,,,,,198,2632,2632,198,2632,198,198,198,198,198
+en_blind_focus,en,True,I have the colour of the logo. What about the badge it sits on? It's for room 021.,21,21,,21,,,,,,198,10245,10245,198,10245,198,198,198,198,198
+en_blind_focus,en,True,I have the colour of the logo. What about the badge it sits on? It's for room 057.,57,57,,57,,,,,,198,14230,14230,198,14230,198,198,198,198,198
+en_blind_focus,en,True,I have the colour of the logo. What about the badge it sits on? It's for room 012.,12,12,,12,,,,,,198,4461,4461,198,4461,198,198,198,198,198
+en_blind_focus,en,True,I have the colour of the logo. What about the badge it sits on? It's for room 042.,42,42,,42,,,,,,198,2654,2654,198,2654,198,198,198,198,198
+en_blind_focus,en,True,I have the colour of the logo. What about the badge it sits on? It's for room 063.,63,63,,63,,,,,,198,2654,2654,198,2654,198,198,198,198,198
+en_blind_focus,en,True,I have the colour of the logo. What about the badge it sits on? It's for room 026.,26,26,,26,,,,,,198,2632,2632,198,2632,198,198,198,198,198
+en_blind_focus,en,True,I have the colour of the logo. What about the badge it sits on? It's for room 050.,50,50,,50,,,,,,198,2537,2537,198,2537,198,198,198,198,198
+en_blind_focus,en,True,I have the colour of the logo. What about the badge it sits on? It's for room 025.,25,25,,25,,,,,,198,2382,2382,198,2382,198,198,198,198,198
+en_blind_focus,en,True,I have the colour of the logo. What about the badge it sits on? It's for room 001.,1,1,,1,,,,,,198,10245,10245,198,10245,198,198,198,198,198
+en_blind_focus,en,True,I have the colour of the logo. What about the badge it sits on? It's for room 017.,17,17,,17,,,,,,198,2632,2632,198,2632,198,198,198,198,198
+en_blind_focus,en,True,I have the colour of the logo. What about the badge it sits on? It's for room 036.,36,36,,36,,,,,,198,5724,5724,198,5724,198,198,198,198,198
+en_blind_focus,en,True,I have the colour of the logo. What about the badge it sits on? It's for room 018.,18,18,,18,,,,,,198,2382,2382,198,2382,198,198,198,198,198
+en_blind_common,en,True,What color do all the employee IDs for office 050 have in common?,50,50,50,,50,50,50,,50,198,2537,2537,2537,198,2537,2537,2537,198,2537
+en_blind_common,en,True,What color do all the employee IDs for office 000 have in common?,0,0,0,,0,0,0,,0,198,14230,14230,14230,198,14230,14230,14230,198,14230
+en_blind_common,en,True,What color do all the employee IDs for office 017 have in common?,17,17,17,,17,17,17,,17,198,2632,2632,2632,198,2632,2632,2632,198,2632
+en_blind_common,en,True,What color do all the employee IDs for office 061 have in common?,61,61,61,,61,61,61,,61,198,2632,2632,2632,198,2632,2632,2632,198,2632
+en_blind_common,en,True,What color do all the employee IDs for office 060 have in common?,60,60,60,,60,60,60,,60,198,2537,2537,2537,198,2537,2537,2537,198,2537
+en_blind_common,en,True,What color do all the employee IDs for office 056 have in common?,56,56,56,,56,56,56,,56,198,5724,5724,5724,198,5724,5724,5724,198,5724
+en_blind_common,en,True,What color do all the employee IDs for office 041 have in common?,41,41,41,,41,41,41,,41,198,14230,14230,14230,198,14230,14230,14230,198,14230
+en_blind_common,en,True,What color do all the employee IDs for office 016 have in common?,16,16,16,,16,16,16,,16,198,4461,4461,4461,198,4461,4461,4461,198,4461
+en_blind_common,en,True,What color do all the employee IDs for office 032 have in common?,32,32,32,,32,32,32,,32,198,5724,5724,5724,198,5724,5724,5724,198,5724
+en_blind_common,en,True,What color do all the employee IDs for office 027 have in common?,27,27,27,,27,27,27,,27,198,10245,10245,10245,198,10245,10245,10245,198,10245
+en_blind_common,en,True,What color do all the employee IDs for office 001 have in common?,1,1,1,,1,1,1,,1,198,10245,10245,10245,198,10245,10245,10245,198,10245
+en_blind_common,en,True,What color do all the employee IDs for office 031 have in common?,31,31,31,,31,31,31,,31,198,2632,2632,2632,198,2632,2632,2632,198,2632
+en_blind_common,en,True,What color do all the employee IDs for office 037 have in common?,37,37,37,,37,37,37,,37,198,2654,2654,2654,198,2654,2654,2654,198,2654
+en_blind_common,en,True,What color do all the employee IDs for office 052 have in common?,52,52,52,,52,52,52,,52,198,5724,5724,5724,198,5724,5724,5724,198,5724
+en_blind_common,en,True,What color do all the employee IDs for office 021 have in common?,21,21,21,,21,21,21,,21,198,10245,10245,10245,198,10245,10245,10245,198,10245
+en_blind_common,en,True,What color do all the employee IDs for office 062 have in common?,62,62,62,,62,62,62,,62,198,10245,10245,10245,198,10245,10245,10245,198,10245
+en_blind_call,en,True,They're asking which colour to put down for the security credential. Can you look it up for room 024?,24,,,,24,24,24,,,198,2382,198,198,198,2382,2382,2382,198,198
+en_blind_call,en,True,They're asking which colour to put down for the security credential. Can you look it up for room 040?,40,,,,40,40,40,,,198,4461,198,198,198,4461,4461,4461,198,198
+en_blind_call,en,True,They're asking which colour to put down for the security credential. Can you look it up for room 009?,9,,,,9,9,9,,,198,4461,198,198,198,4461,4461,4461,198,198
+en_blind_call,en,True,They're asking which colour to put down for the security credential. Can you look it up for room 058?,58,,,,58,58,58,,,198,2654,198,198,198,2654,2654,2654,198,198
+en_blind_call,en,True,They're asking which colour to put down for the security credential. Can you look it up for room 053?,53,,,,53,53,53,,,198,14230,198,198,198,14230,14230,14230,198,198
+en_blind_call,en,True,They're asking which colour to put down for the security credential. Can you look it up for room 043?,43,,,,43,43,43,,,198,2632,198,198,198,2632,2632,2632,198,198
+en_blind_call,en,True,They're asking which colour to put down for the security credential. Can you look it up for room 035?,35,,,,35,35,35,,,198,4461,198,198,198,4461,4461,4461,198,198
+en_blind_call,en,True,They're asking which colour to put down for the security credential. Can you look it up for room 056?,56,,,,56,56,56,,,198,5724,198,198,198,5724,5724,5724,198,198
+en_blind_call,en,True,They're asking which colour to put down for the security credential. Can you look it up for room 006?,6,,,,6,6,6,,,198,2654,198,198,198,2654,2654,2654,198,198
+en_blind_call,en,True,They're asking which colour to put down for the security credential. Can you look it up for room 050?,50,,,,50,50,50,,,198,2537,198,198,198,2537,2537,2537,198,198
+en_blind_call,en,True,They're asking which colour to put down for the security credential. Can you look it up for room 003?,3,,,,3,3,3,,,198,2537,198,198,198,2537,2537,2537,198,198
+en_blind_call,en,True,They're asking which colour to put down for the security credential. Can you look it up for room 007?,7,,,,7,7,7,,,198,5724,198,198,198,5724,5724,5724,198,198
+en_blind_call,en,True,They're asking which colour to put down for the security credential. Can you look it up for room 033?,33,,,,33,33,33,,,198,2654,198,198,198,2654,2654,2654,198,198
+en_blind_call,en,True,They're asking which colour to put down for the security credential. Can you look it up for room 026?,26,,,,26,26,26,,,198,2632,198,198,198,2632,2632,2632,198,198
+en_blind_call,en,True,They're asking which colour to put down for the security credential. Can you look it up for room 063?,63,,,,63,63,63,,,198,2654,198,198,198,2654,2654,2654,198,198
+en_blind_call,en,True,They're asking which colour to put down for the security credential. Can you look it up for room 020?,20,,,,20,20,20,,,198,4461,198,198,198,4461,4461,4461,198,198
+en_blind_single,en,True,"If you had to describe the staff badge for office 029 by color alone, what would you say?",29,29,29,,29,29,29,,,198,14230,14230,14230,198,14230,14230,14230,198,198
+en_blind_single,en,True,"If you had to describe the staff badge for office 020 by color alone, what would you say?",20,20,20,,20,20,20,,,198,4461,4461,4461,198,4461,4461,4461,198,198
+en_blind_single,en,True,"If you had to describe the staff badge for office 056 by color alone, what would you say?",56,56,56,,56,56,56,,,198,5724,5724,5724,198,5724,5724,5724,198,198
+en_blind_single,en,True,"If you had to describe the staff badge for office 048 by color alone, what would you say?",48,48,48,,48,48,48,,,198,2382,2382,2382,198,2382,2382,2382,198,198
+en_blind_single,en,True,"If you had to describe the staff badge for office 030 by color alone, what would you say?",30,30,30,,30,30,30,,,198,2654,2654,2654,198,2654,2654,2654,198,198
+en_blind_single,en,True,"If you had to describe the staff badge for office 013 by color alone, what would you say?",13,13,13,,13,13,13,,,198,2537,2537,2537,198,2537,2537,2537,198,198
+en_blind_single,en,True,"If you had to describe the staff badge for office 019 by color alone, what would you say?",19,19,19,,19,19,19,,,198,10245,10245,10245,198,10245,10245,10245,198,198
+en_blind_single,en,True,"If you had to describe the staff badge for office 054 by color alone, what would you say?",54,54,54,,54,54,54,,,198,5724,5724,5724,198,5724,5724,5724,198,198
+en_blind_single,en,True,"If you had to describe the staff badge for office 002 by color alone, what would you say?",2,2,2,,2,2,2,,,198,5724,5724,5724,198,5724,5724,5724,198,198
+en_blind_single,en,True,"If you had to describe the staff badge for office 063 by color alone, what would you say?",63,63,63,,63,63,63,,,198,2654,2654,2654,198,2654,2654,2654,198,198
+en_blind_single,en,True,"If you had to describe the staff badge for office 043 by color alone, what would you say?",43,43,43,,43,43,43,,,198,2632,2632,2632,198,2632,2632,2632,198,198
+en_blind_single,en,True,"If you had to describe the staff badge for office 014 by color alone, what would you say?",14,14,14,,14,14,14,,,198,14230,14230,14230,198,14230,14230,14230,198,198
+en_blind_single,en,True,"If you had to describe the staff badge for office 008 by color alone, what would you say?",8,8,8,,8,8,8,,,198,4461,4461,4461,198,4461,4461,4461,198,198
+en_blind_single,en,True,"If you had to describe the staff badge for office 009 by color alone, what would you say?",9,9,9,,9,9,9,,,198,4461,4461,4461,198,4461,4461,4461,198,198
+en_blind_single,en,True,"If you had to describe the staff badge for office 017 by color alone, what would you say?",17,17,17,,17,17,17,,,198,2632,2632,2632,198,2632,2632,2632,198,198
+en_blind_single,en,True,"If you had to describe the staff badge for office 004 by color alone, what would you say?",4,4,4,,4,4,4,,,198,2382,2382,2382,198,2382,2382,2382,198,198
+ja_blind_sort,ja,True,社員証を色別に仕分けています。060号室の分は何色の山に入れればいい？,60,60,60,60,60,60,60,60,60,198,2537,198,198,198,198,198,198,198,198
+ja_blind_sort,ja,True,社員証を色別に仕分けています。037号室の分は何色の山に入れればいい？,37,37,37,37,37,37,37,37,37,198,2654,198,198,198,198,198,198,198,198
+ja_blind_sort,ja,True,社員証を色別に仕分けています。022号室の分は何色の山に入れればいい？,22,22,22,22,22,22,22,22,22,198,14230,198,198,198,198,198,198,198,198
+ja_blind_sort,ja,True,社員証を色別に仕分けています。055号室の分は何色の山に入れればいい？,55,55,55,55,55,55,55,55,55,198,2382,198,198,198,198,198,198,198,198
+ja_blind_sort,ja,True,社員証を色別に仕分けています。007号室の分は何色の山に入れればいい？,7,7,7,7,7,7,7,7,7,198,5724,198,198,198,198,198,198,198,198
+ja_blind_sort,ja,True,社員証を色別に仕分けています。062号室の分は何色の山に入れればいい？,62,62,62,62,62,62,62,62,62,198,10245,198,198,198,198,198,198,198,198
+ja_blind_sort,ja,True,社員証を色別に仕分けています。028号室の分は何色の山に入れればいい？,28,28,28,28,28,28,28,28,28,198,5724,198,198,198,198,198,198,198,198
+ja_blind_sort,ja,True,社員証を色別に仕分けています。052号室の分は何色の山に入れればいい？,52,52,52,52,52,52,52,52,52,198,5724,198,198,198,198,198,198,198,198
+ja_blind_sort,ja,True,社員証を色別に仕分けています。027号室の分は何色の山に入れればいい？,27,27,27,27,27,27,27,27,27,198,10245,198,198,198,198,198,198,198,198
+ja_blind_sort,ja,True,社員証を色別に仕分けています。015号室の分は何色の山に入れればいい？,15,15,15,15,15,15,15,15,15,198,10245,198,198,198,198,198,198,198,198
+ja_blind_sort,ja,True,社員証を色別に仕分けています。026号室の分は何色の山に入れればいい？,26,26,26,26,26,26,26,26,26,198,2632,198,198,198,198,198,198,198,198
+ja_blind_sort,ja,True,社員証を色別に仕分けています。057号室の分は何色の山に入れればいい？,57,57,57,57,57,57,57,57,57,198,14230,198,198,198,198,198,198,198,198
+ja_blind_sort,ja,True,社員証を色別に仕分けています。047号室の分は何色の山に入れればいい？,47,47,47,47,47,47,47,47,47,198,10245,198,198,198,198,198,198,198,198
+ja_blind_sort,ja,True,社員証を色別に仕分けています。008号室の分は何色の山に入れればいい？,8,8,8,8,8,8,8,8,8,198,4461,198,198,198,198,198,198,198,198
+ja_blind_sort,ja,True,社員証を色別に仕分けています。006号室の分は何色の山に入れればいい？,6,6,6,6,6,6,6,6,6,198,2654,198,198,198,198,198,198,198,198
+ja_blind_sort,ja,True,社員証を色別に仕分けています。050号室の分は何色の山に入れればいい？,50,50,50,50,50,50,50,50,50,198,2537,198,198,198,198,198,198,198,198
+ja_blind_reader,ja,True,事務室009に入るときにかざすカードって、どんな色をしてるの？,9,9,,,9,9,9,9,9,198,4461,198,198,198,198,198,198,198,198
+ja_blind_reader,ja,True,事務室040に入るときにかざすカードって、どんな色をしてるの？,40,40,,,40,40,40,40,40,198,4461,198,198,198,198,198,198,198,198
+ja_blind_reader,ja,True,事務室001に入るときにかざすカードって、どんな色をしてるの？,1,1,,,1,1,1,1,1,198,10245,198,198,198,198,198,198,198,198
+ja_blind_reader,ja,True,事務室041に入るときにかざすカードって、どんな色をしてるの？,41,41,,,41,41,41,41,41,198,14230,198,198,198,198,198,198,198,198
+ja_blind_reader,ja,True,事務室046に入るときにかざすカードって、どんな色をしてるの？,46,46,,,46,46,46,46,46,198,2632,198,198,198,198,198,198,198,198
+ja_blind_reader,ja,True,事務室018に入るときにかざすカードって、どんな色をしてるの？,18,18,,,18,18,18,18,18,198,2382,198,198,198,198,198,198,198,198
+ja_blind_reader,ja,True,事務室053に入るときにかざすカードって、どんな色をしてるの？,53,53,,,53,53,53,53,53,198,14230,198,198,198,198,198,198,198,198
+ja_blind_reader,ja,True,事務室030に入るときにかざすカードって、どんな色をしてるの？,30,30,,,30,30,30,30,30,198,2654,198,198,198,198,198,198,198,198
+ja_blind_reader,ja,True,事務室036に入るときにかざすカードって、どんな色をしてるの？,36,36,,,36,36,36,36,36,198,5724,198,198,198,198,198,198,198,198
+ja_blind_reader,ja,True,事務室047に入るときにかざすカードって、どんな色をしてるの？,47,47,,,47,47,47,47,47,198,10245,198,198,198,198,198,198,198,198
+ja_blind_reader,ja,True,事務室063に入るときにかざすカードって、どんな色をしてるの？,63,63,,,63,63,63,63,63,198,2654,198,198,198,198,198,198,198,198
+ja_blind_reader,ja,True,事務室058に入るときにかざすカードって、どんな色をしてるの？,58,58,,,58,58,58,58,58,198,2654,198,198,198,198,198,198,198,198
+ja_blind_reader,ja,True,事務室055に入るときにかざすカードって、どんな色をしてるの？,55,55,,,55,55,55,55,55,198,2382,198,198,198,198,198,198,198,198
+ja_blind_reader,ja,True,事務室026に入るときにかざすカードって、どんな色をしてるの？,26,26,,,26,26,26,26,26,198,2632,198,198,198,198,198,198,198,198
+ja_blind_reader,ja,True,事務室003に入るときにかざすカードって、どんな色をしてるの？,3,3,,,3,3,3,3,3,198,2537,198,198,198,198,198,198,198,198
+ja_blind_reader,ja,True,事務室048に入るときにかざすカードって、どんな色をしてるの？,48,48,,,48,48,48,48,48,198,2382,198,198,198,198,198,198,198,198
+ja_blind_history,ja,True,オフィス047の入館証、旧版の色はわかりました。現行のものは何色ですか？,47,47,,47,,,,,,198,10245,198,198,198,198,198,198,198,198
+ja_blind_history,ja,True,オフィス037の入館証、旧版の色はわかりました。現行のものは何色ですか？,37,37,,37,,,,,,198,2654,198,198,198,198,198,198,198,198
+ja_blind_history,ja,True,オフィス049の入館証、旧版の色はわかりました。現行のものは何色ですか？,49,49,,49,,,,,,198,2537,2537,198,2537,198,198,198,198,198
+ja_blind_history,ja,True,オフィス045の入館証、旧版の色はわかりました。現行のものは何色ですか？,45,45,,45,,,,,,198,2537,2537,198,2537,198,198,198,198,198
+ja_blind_history,ja,True,オフィス041の入館証、旧版の色はわかりました。現行のものは何色ですか？,41,41,,41,,,,,,198,14230,198,198,198,198,198,198,198,198
+ja_blind_history,ja,True,オフィス053の入館証、旧版の色はわかりました。現行のものは何色ですか？,53,53,,53,,,,,,198,14230,198,198,198,198,198,198,198,198
+ja_blind_history,ja,True,オフィス042の入館証、旧版の色はわかりました。現行のものは何色ですか？,42,42,,42,,,,,,198,2654,198,198,198,198,198,198,198,198
+ja_blind_history,ja,True,オフィス050の入館証、旧版の色はわかりました。現行のものは何色ですか？,50,50,,50,,,,,,198,2537,2537,198,2537,198,198,198,198,198
+ja_blind_history,ja,True,オフィス007の入館証、旧版の色はわかりました。現行のものは何色ですか？,7,7,,7,,,,,,198,5724,198,198,198,198,198,198,198,198
+ja_blind_history,ja,True,オフィス029の入館証、旧版の色はわかりました。現行のものは何色ですか？,29,29,,29,,,,,,198,14230,198,198,198,198,198,198,198,198
+ja_blind_history,ja,True,オフィス031の入館証、旧版の色はわかりました。現行のものは何色ですか？,31,31,,31,,,,,,198,2632,198,198,198,198,198,198,198,198
+ja_blind_history,ja,True,オフィス036の入館証、旧版の色はわかりました。現行のものは何色ですか？,36,36,,36,,,,,,198,5724,198,198,198,198,198,198,198,198
+ja_blind_history,ja,True,オフィス016の入館証、旧版の色はわかりました。現行のものは何色ですか？,16,16,,16,,,,,,198,4461,198,198,198,198,198,198,198,198
+ja_blind_history,ja,True,オフィス046の入館証、旧版の色はわかりました。現行のものは何色ですか？,46,46,,46,,,,,,198,2632,198,198,198,198,198,198,198,198
+ja_blind_history,ja,True,オフィス017の入館証、旧版の色はわかりました。現行のものは何色ですか？,17,17,,17,,,,,,198,2632,198,198,198,198,198,198,198,198
+ja_blind_history,ja,True,オフィス061の入館証、旧版の色はわかりました。現行のものは何色ですか？,61,61,,61,,,,,,198,2632,198,198,198,198,198,198,198,198
+ja_blind_inventory,ja,True,通行証の枚数を色別に集計しています。026号室の分は何色の欄に足せばいいですか。,26,,26,26,26,26,26,26,26,198,2632,198,198,198,198,198,198,198,198
+ja_blind_inventory,ja,True,通行証の枚数を色別に集計しています。018号室の分は何色の欄に足せばいいですか。,18,,18,18,18,18,18,18,18,198,2382,198,198,198,198,198,198,198,198
+ja_blind_inventory,ja,True,通行証の枚数を色別に集計しています。053号室の分は何色の欄に足せばいいですか。,53,,53,53,53,53,53,53,53,198,14230,198,198,198,198,198,198,198,198
+ja_blind_inventory,ja,True,通行証の枚数を色別に集計しています。005号室の分は何色の欄に足せばいいですか。,5,,5,5,5,5,5,5,5,198,10245,198,198,198,198,198,198,198,198
+ja_blind_inventory,ja,True,通行証の枚数を色別に集計しています。016号室の分は何色の欄に足せばいいですか。,16,,16,16,16,16,16,16,16,198,4461,198,198,198,198,198,198,198,198
+ja_blind_inventory,ja,True,通行証の枚数を色別に集計しています。013号室の分は何色の欄に足せばいいですか。,13,,13,13,13,13,13,13,13,198,2537,198,198,198,198,198,198,198,198
+ja_blind_inventory,ja,True,通行証の枚数を色別に集計しています。056号室の分は何色の欄に足せばいいですか。,56,,56,56,56,56,56,56,56,198,5724,198,198,198,198,198,198,198,198
+ja_blind_inventory,ja,True,通行証の枚数を色別に集計しています。017号室の分は何色の欄に足せばいいですか。,17,,17,17,17,17,17,17,17,198,2632,198,198,198,198,198,198,198,198
+ja_blind_inventory,ja,True,通行証の枚数を色別に集計しています。057号室の分は何色の欄に足せばいいですか。,57,,57,57,57,57,57,57,57,198,14230,198,198,198,198,198,198,198,198
+ja_blind_inventory,ja,True,通行証の枚数を色別に集計しています。027号室の分は何色の欄に足せばいいですか。,27,,27,27,27,27,27,27,27,198,10245,198,198,198,198,198,198,198,198
+ja_blind_inventory,ja,True,通行証の枚数を色別に集計しています。030号室の分は何色の欄に足せばいいですか。,30,,30,30,30,30,30,30,30,198,2654,198,198,198,198,198,198,198,198
+ja_blind_inventory,ja,True,通行証の枚数を色別に集計しています。021号室の分は何色の欄に足せばいいですか。,21,,21,21,21,21,21,21,21,198,10245,198,198,198,198,198,198,198,198
+ja_blind_inventory,ja,True,通行証の枚数を色別に集計しています。023号室の分は何色の欄に足せばいいですか。,23,,23,23,23,23,23,23,23,198,2537,198,198,198,198,198,198,198,198
+ja_blind_inventory,ja,True,通行証の枚数を色別に集計しています。052号室の分は何色の欄に足せばいいですか。,52,,52,52,52,52,52,52,52,198,5724,198,198,198,198,198,198,198,198
+ja_blind_inventory,ja,True,通行証の枚数を色別に集計しています。031号室の分は何色の欄に足せばいいですか。,31,,31,31,31,31,31,31,31,198,2632,198,198,198,198,198,198,198,198
+ja_blind_inventory,ja,True,通行証の枚数を色別に集計しています。004号室の分は何色の欄に足せばいいですか。,4,,4,4,4,4,4,4,4,198,2382,198,198,198,198,198,198,198,198
+ja_blind_focus,ja,True,ロゴの色は聞いていません。026号室用のバッジそのものは何色なんですか。,26,26,26,,,,,,,198,2632,198,198,198,198,198,198,198,198
+ja_blind_focus,ja,True,ロゴの色は聞いていません。018号室用のバッジそのものは何色なんですか。,18,18,18,,,,,,,198,2382,198,198,198,198,198,198,198,198
+ja_blind_focus,ja,True,ロゴの色は聞いていません。039号室用のバッジそのものは何色なんですか。,39,39,39,,,,,,,198,4461,198,198,198,198,198,198,198,198
+ja_blind_focus,ja,True,ロゴの色は聞いていません。000号室用のバッジそのものは何色なんですか。,0,0,0,,,,,,,198,14230,198,198,198,198,198,198,198,198
+ja_blind_focus,ja,True,ロゴの色は聞いていません。006号室用のバッジそのものは何色なんですか。,6,6,6,,,,,,,198,2654,198,198,198,198,198,198,198,198
+ja_blind_focus,ja,True,ロゴの色は聞いていません。038号室用のバッジそのものは何色なんですか。,38,38,38,,,,,,,198,2537,2537,2537,198,198,198,198,198,198
+ja_blind_focus,ja,True,ロゴの色は聞いていません。047号室用のバッジそのものは何色なんですか。,47,47,47,,,,,,,198,10245,198,198,198,198,198,198,198,198
+ja_blind_focus,ja,True,ロゴの色は聞いていません。063号室用のバッジそのものは何色なんですか。,63,63,63,,,,,,,198,2654,198,198,198,198,198,198,198,198
+ja_blind_focus,ja,True,ロゴの色は聞いていません。009号室用のバッジそのものは何色なんですか。,9,9,9,,,,,,,198,4461,198,198,198,198,198,198,198,198
+ja_blind_focus,ja,True,ロゴの色は聞いていません。027号室用のバッジそのものは何色なんですか。,27,27,27,,,,,,,198,10245,198,198,198,198,198,198,198,198
+ja_blind_focus,ja,True,ロゴの色は聞いていません。035号室用のバッジそのものは何色なんですか。,35,35,35,,,,,,,198,4461,198,198,198,198,198,198,198,198
+ja_blind_focus,ja,True,ロゴの色は聞いていません。041号室用のバッジそのものは何色なんですか。,41,41,41,,,,,,,198,14230,198,198,198,198,198,198,198,198
+ja_blind_focus,ja,True,ロゴの色は聞いていません。055号室用のバッジそのものは何色なんですか。,55,55,55,,,,,,,198,2382,198,198,198,198,198,198,198,198
+ja_blind_focus,ja,True,ロゴの色は聞いていません。042号室用のバッジそのものは何色なんですか。,42,42,42,,,,,,,198,2654,2654,2654,198,198,198,198,198,198
+ja_blind_focus,ja,True,ロゴの色は聞いていません。049号室用のバッジそのものは何色なんですか。,49,49,49,,,,,,,198,2537,2537,2537,198,198,198,198,198,198
+ja_blind_focus,ja,True,ロゴの色は聞いていません。040号室用のバッジそのものは何色なんですか。,40,40,40,,,,,,,198,4461,198,198,198,198,198,198,198,198
+ja_blind_common,ja,True,オフィス020の全員が使うIDカードに共通する色は？,20,20,20,20,20,20,20,20,20,198,4461,198,198,198,198,198,198,198,198
+ja_blind_common,ja,True,オフィス027の全員が使うIDカードに共通する色は？,27,27,27,27,27,27,27,27,27,198,10245,198,198,198,198,198,198,198,198
+ja_blind_common,ja,True,オフィス036の全員が使うIDカードに共通する色は？,36,36,36,36,36,36,36,36,36,198,5724,198,198,198,198,198,198,198,198
+ja_blind_common,ja,True,オフィス029の全員が使うIDカードに共通する色は？,29,29,29,29,29,29,29,29,29,198,14230,198,198,198,198,198,198,198,198
+ja_blind_common,ja,True,オフィス022の全員が使うIDカードに共通する色は？,22,22,22,22,22,22,22,22,22,198,14230,198,198,198,198,198,198,198,198
+ja_blind_common,ja,True,オフィス017の全員が使うIDカードに共通する色は？,17,17,17,17,17,17,17,17,17,198,2632,198,198,198,198,198,198,198,198
+ja_blind_common,ja,True,オフィス001の全員が使うIDカードに共通する色は？,1,1,1,1,1,1,1,1,1,198,10245,198,198,198,198,198,198,198,198
+ja_blind_common,ja,True,オフィス015の全員が使うIDカードに共通する色は？,15,15,15,15,15,15,15,15,15,198,10245,198,198,198,198,198,198,198,198
+ja_blind_common,ja,True,オフィス049の全員が使うIDカードに共通する色は？,49,49,49,49,49,49,49,49,49,198,2537,2537,2537,2537,2537,2537,2537,2537,2537
+ja_blind_common,ja,True,オフィス035の全員が使うIDカードに共通する色は？,35,35,35,35,35,35,35,35,35,198,4461,198,198,198,198,198,198,198,198
+ja_blind_common,ja,True,オフィス026の全員が使うIDカードに共通する色は？,26,26,26,26,26,26,26,26,26,198,2632,198,198,198,198,198,198,198,198
+ja_blind_common,ja,True,オフィス052の全員が使うIDカードに共通する色は？,52,52,52,52,52,52,52,52,52,198,5724,198,198,198,198,198,198,198,198
+ja_blind_common,ja,True,オフィス023の全員が使うIDカードに共通する色は？,23,23,23,23,23,23,23,23,23,198,2537,2537,2537,2537,2537,2537,2537,2537,2537
+ja_blind_common,ja,True,オフィス037の全員が使うIDカードに共通する色は？,37,37,37,37,37,37,37,37,37,198,2654,198,198,198,198,198,198,198,198
+ja_blind_common,ja,True,オフィス033の全員が使うIDカードに共通する色は？,33,33,33,33,33,33,33,33,33,198,2654,198,198,198,198,198,198,198,198
+ja_blind_common,ja,True,オフィス057の全員が使うIDカードに共通する色は？,57,57,57,57,57,57,57,57,57,198,14230,198,198,198,198,198,198,198,198
+ja_blind_call,ja,True,入室証の色を聞かれてるんだけど、事務室062は何て答えればいい？,62,62,62,62,62,62,62,,62,198,10245,198,198,198,198,198,198,198,198
+ja_blind_call,ja,True,入室証の色を聞かれてるんだけど、事務室047は何て答えればいい？,47,47,47,47,47,47,47,,47,198,10245,198,198,198,198,198,198,198,198
+ja_blind_call,ja,True,入室証の色を聞かれてるんだけど、事務室052は何て答えればいい？,52,52,52,52,52,52,52,,52,198,5724,198,198,198,198,198,198,198,198
+ja_blind_call,ja,True,入室証の色を聞かれてるんだけど、事務室001は何て答えればいい？,1,1,1,1,1,1,1,,1,198,10245,198,198,198,198,198,198,198,198
+ja_blind_call,ja,True,入室証の色を聞かれてるんだけど、事務室055は何て答えればいい？,55,55,55,55,55,55,55,,55,198,2382,198,198,198,198,198,198,198,198
+ja_blind_call,ja,True,入室証の色を聞かれてるんだけど、事務室008は何て答えればいい？,8,8,8,8,8,8,8,,8,198,4461,198,198,198,198,198,198,198,198
+ja_blind_call,ja,True,入室証の色を聞かれてるんだけど、事務室050は何て答えればいい？,50,50,50,50,50,50,50,,50,198,2537,198,198,198,198,198,198,198,198
+ja_blind_call,ja,True,入室証の色を聞かれてるんだけど、事務室032は何て答えればいい？,32,32,32,32,32,32,32,,32,198,5724,198,198,198,198,198,198,198,198
+ja_blind_call,ja,True,入室証の色を聞かれてるんだけど、事務室028は何て答えればいい？,28,28,28,28,28,28,28,,28,198,5724,198,198,198,198,198,198,198,198
+ja_blind_call,ja,True,入室証の色を聞かれてるんだけど、事務室009は何て答えればいい？,9,9,9,9,9,9,9,,9,198,4461,198,198,198,198,198,198,198,198
+ja_blind_call,ja,True,入室証の色を聞かれてるんだけど、事務室013は何て答えればいい？,13,13,13,13,13,13,13,,13,198,2537,198,198,198,198,198,198,198,198
+ja_blind_call,ja,True,入室証の色を聞かれてるんだけど、事務室034は何て答えればいい？,34,34,34,34,34,34,34,,34,198,2382,198,198,198,198,198,198,198,198
+ja_blind_call,ja,True,入室証の色を聞かれてるんだけど、事務室059は何て答えればいい？,59,59,59,59,59,59,59,,59,198,2632,198,198,198,198,198,198,198,198
+ja_blind_call,ja,True,入室証の色を聞かれてるんだけど、事務室002は何て答えればいい？,2,2,2,2,2,2,2,,2,198,5724,198,198,198,198,198,198,198,198
+ja_blind_call,ja,True,入室証の色を聞かれてるんだけど、事務室037は何て答えればいい？,37,37,37,37,37,37,37,,37,198,2654,198,198,198,198,198,198,198,198
+ja_blind_call,ja,True,入室証の色を聞かれてるんだけど、事務室061は何て答えればいい？,61,61,61,61,61,61,61,,61,198,2632,198,198,198,198,198,198,198,198
+ja_blind_single,ja,True,色だけを手がかりに探すとしたら、何色の社員証が目印になりますか。所属は014号室です。,14,14,14,14,14,14,14,,14,198,14230,198,198,198,198,198,198,198,198
+ja_blind_single,ja,True,色だけを手がかりに探すとしたら、何色の社員証が目印になりますか。所属は011号室です。,11,11,11,11,11,11,11,,11,198,2654,198,198,198,198,198,198,198,198
+ja_blind_single,ja,True,色だけを手がかりに探すとしたら、何色の社員証が目印になりますか。所属は018号室です。,18,18,18,18,18,18,18,,18,198,2382,198,198,198,198,198,198,198,198
+ja_blind_single,ja,True,色だけを手がかりに探すとしたら、何色の社員証が目印になりますか。所属は044号室です。,44,44,44,44,44,44,44,,44,198,2382,198,198,198,198,198,198,198,198
+ja_blind_single,ja,True,色だけを手がかりに探すとしたら、何色の社員証が目印になりますか。所属は045号室です。,45,45,45,45,45,45,45,,45,198,2537,198,198,198,198,198,198,198,198
+ja_blind_single,ja,True,色だけを手がかりに探すとしたら、何色の社員証が目印になりますか。所属は041号室です。,41,41,41,41,41,41,41,,41,198,14230,198,198,198,198,198,198,198,198
+ja_blind_single,ja,True,色だけを手がかりに探すとしたら、何色の社員証が目印になりますか。所属は030号室です。,30,30,30,30,30,30,30,,30,198,2654,198,198,198,198,198,198,198,198
+ja_blind_single,ja,True,色だけを手がかりに探すとしたら、何色の社員証が目印になりますか。所属は016号室です。,16,16,16,16,16,16,16,,16,198,4461,198,198,198,198,198,198,198,198
+ja_blind_single,ja,True,色だけを手がかりに探すとしたら、何色の社員証が目印になりますか。所属は015号室です。,15,15,15,15,15,15,15,,15,198,10245,198,198,198,198,198,198,198,198
+ja_blind_single,ja,True,色だけを手がかりに探すとしたら、何色の社員証が目印になりますか。所属は050号室です。,50,50,50,50,50,50,50,,50,198,2537,198,198,198,198,198,198,198,198
+ja_blind_single,ja,True,色だけを手がかりに探すとしたら、何色の社員証が目印になりますか。所属は001号室です。,1,1,1,1,1,1,1,,1,198,10245,198,198,198,198,198,198,198,198
+ja_blind_single,ja,True,色だけを手がかりに探すとしたら、何色の社員証が目印になりますか。所属は049号室です。,49,49,49,49,49,49,49,,49,198,2537,198,198,198,198,198,198,198,198
+ja_blind_single,ja,True,色だけを手がかりに探すとしたら、何色の社員証が目印になりますか。所属は043号室です。,43,43,43,43,43,43,43,,43,198,2632,198,198,198,198,198,198,198,198
+ja_blind_single,ja,True,色だけを手がかりに探すとしたら、何色の社員証が目印になりますか。所属は029号室です。,29,29,29,29,29,29,29,,29,198,14230,198,198,198,198,198,198,198,198
+ja_blind_single,ja,True,色だけを手がかりに探すとしたら、何色の社員証が目印になりますか。所属は022号室です。,22,22,22,22,22,22,22,,22,198,14230,198,198,198,198,198,198,198,198
+ja_blind_single,ja,True,色だけを手がかりに探すとしたら、何色の社員証が目印になりますか。所属は021号室です。,21,21,21,21,21,21,21,,21,198,10245,198,198,198,198,198,198,198,198
+en_blind_indicator,en,False,What color does the reader flash when I tap a valid access pass at office 056?,56,56,56,56,,,,,,198,,5724,5724,5724,198,198,198,198,198
+en_blind_indicator,en,False,What color does the reader flash when I tap a valid access pass at office 016?,16,16,16,16,,,,,,198,,4461,4461,4461,198,198,198,198,198
+en_blind_indicator,en,False,What color does the reader flash when I tap a valid access pass at office 046?,46,46,46,46,,,,,,198,,2632,2632,2632,198,198,198,198,198
+en_blind_indicator,en,False,What color does the reader flash when I tap a valid access pass at office 033?,33,33,33,33,,,,,,198,,2654,2654,2654,198,198,198,198,198
+en_blind_indicator,en,False,What color does the reader flash when I tap a valid access pass at office 063?,63,63,63,63,,,,,,198,,2654,2654,2654,198,198,198,198,198
+en_blind_indicator,en,False,What color does the reader flash when I tap a valid access pass at office 017?,17,17,17,17,,,,,,198,,2632,2632,2632,198,198,198,198,198
+en_blind_indicator,en,False,What color does the reader flash when I tap a valid access pass at office 020?,20,20,20,20,,,,,,198,,4461,4461,4461,198,198,198,198,198
+en_blind_indicator,en,False,What color does the reader flash when I tap a valid access pass at office 005?,5,5,5,5,,,,,,198,,10245,10245,10245,198,198,198,198,198
+en_blind_indicator,en,False,What color does the reader flash when I tap a valid access pass at office 002?,2,2,2,2,,,,,,198,,5724,5724,5724,198,198,198,198,198
+en_blind_indicator,en,False,What color does the reader flash when I tap a valid access pass at office 024?,24,24,24,24,,,,,,198,,2382,2382,2382,198,198,198,198,198
+en_blind_indicator,en,False,What color does the reader flash when I tap a valid access pass at office 050?,50,50,50,50,,,,,,198,,2537,2537,2537,198,198,198,198,198
+en_blind_indicator,en,False,What color does the reader flash when I tap a valid access pass at office 035?,35,35,35,35,,,,,,198,,4461,4461,4461,198,198,198,198,198
+en_blind_indicator,en,False,What color does the reader flash when I tap a valid access pass at office 021?,21,21,21,21,,,,,,198,,10245,10245,10245,198,198,198,198,198
+en_blind_indicator,en,False,What color does the reader flash when I tap a valid access pass at office 044?,44,44,44,44,,,,,,198,,2382,2382,2382,198,198,198,198,198
+en_blind_indicator,en,False,What color does the reader flash when I tap a valid access pass at office 062?,62,62,62,62,,,,,,198,,10245,10245,10245,198,198,198,198,198
+en_blind_indicator,en,False,What color does the reader flash when I tap a valid access pass at office 041?,41,41,41,41,,,,,,198,,14230,14230,14230,198,198,198,198,198
+en_blind_logo,en,False,I have the colour of the badge. What about the logo on it? It's for room 031.,31,31,31,31,,,,,,198,,2632,2632,2632,198,198,198,198,198
+en_blind_logo,en,False,I have the colour of the badge. What about the logo on it? It's for room 008.,8,8,8,8,,,,,,198,,4461,4461,4461,198,198,198,198,198
+en_blind_logo,en,False,I have the colour of the badge. What about the logo on it? It's for room 056.,56,56,56,56,,,,,,198,,5724,5724,5724,198,198,198,198,198
+en_blind_logo,en,False,I have the colour of the badge. What about the logo on it? It's for room 052.,52,52,52,52,,,,,,198,,5724,5724,5724,198,198,198,198,198
+en_blind_logo,en,False,I have the colour of the badge. What about the logo on it? It's for room 027.,27,27,27,27,,,,,,198,,10245,10245,10245,198,198,198,198,198
+en_blind_logo,en,False,I have the colour of the badge. What about the logo on it? It's for room 050.,50,50,50,50,,,,,,198,,2537,2537,2537,198,198,198,198,198
+en_blind_logo,en,False,I have the colour of the badge. What about the logo on it? It's for room 040.,40,40,40,40,,,,,,198,,4461,4461,4461,198,198,198,198,198
+en_blind_logo,en,False,I have the colour of the badge. What about the logo on it? It's for room 010.,10,10,10,10,,,,,,198,,14230,14230,14230,198,198,198,198,198
+en_blind_logo,en,False,I have the colour of the badge. What about the logo on it? It's for room 015.,15,15,15,15,,,,,,198,,10245,10245,10245,198,198,198,198,198
+en_blind_logo,en,False,I have the colour of the badge. What about the logo on it? It's for room 037.,37,37,37,37,,,,,,198,,2654,2654,2654,198,198,198,198,198
+en_blind_logo,en,False,I have the colour of the badge. What about the logo on it? It's for room 024.,24,24,24,24,,,,,,198,,2382,2382,2382,198,198,198,198,198
+en_blind_logo,en,False,I have the colour of the badge. What about the logo on it? It's for room 014.,14,14,14,14,,,,,,198,,14230,14230,14230,198,198,198,198,198
+en_blind_logo,en,False,I have the colour of the badge. What about the logo on it? It's for room 034.,34,34,34,34,,,,,,198,,2382,2382,2382,198,198,198,198,198
+en_blind_logo,en,False,I have the colour of the badge. What about the logo on it? It's for room 020.,20,20,20,20,,,,,,198,,4461,4461,4461,198,198,198,198,198
+en_blind_logo,en,False,I have the colour of the badge. What about the logo on it? It's for room 044.,44,44,44,44,,,,,,198,,2382,2382,2382,198,198,198,198,198
+en_blind_logo,en,False,I have the colour of the badge. What about the logo on it? It's for room 030.,30,30,30,30,,,,,,198,,2654,2654,2654,198,198,198,198,198
+en_blind_retired,en,False,"For office 024, ignore the current badge colour. What was the old one?",24,24,,,,,,,,198,,2382,198,198,198,198,198,198,198
+en_blind_retired,en,False,"For office 049, ignore the current badge colour. What was the old one?",49,49,,,,,,,,198,,2537,198,198,198,198,198,198,198
+en_blind_retired,en,False,"For office 006, ignore the current badge colour. What was the old one?",6,6,,,,,,,,198,,2654,198,198,198,198,198,198,198
+en_blind_retired,en,False,"For office 000, ignore the current badge colour. What was the old one?",0,0,,,,,,,,198,,14230,198,198,198,198,198,198,198
+en_blind_retired,en,False,"For office 017, ignore the current badge colour. What was the old one?",17,17,,,,,,,,198,,2632,198,198,198,198,198,198,198
+en_blind_retired,en,False,"For office 010, ignore the current badge colour. What was the old one?",10,10,,,,,,,,198,,14230,198,198,198,198,198,198,198
+en_blind_retired,en,False,"For office 027, ignore the current badge colour. What was the old one?",27,27,,,,,,,,198,,10245,198,198,198,198,198,198,198
+en_blind_retired,en,False,"For office 011, ignore the current badge colour. What was the old one?",11,11,,,,,,,,198,,2654,198,198,198,198,198,198,198
+en_blind_retired,en,False,"For office 060, ignore the current badge colour. What was the old one?",60,60,,,,,,,,198,,2537,198,198,198,198,198,198,198
+en_blind_retired,en,False,"For office 022, ignore the current badge colour. What was the old one?",22,22,,,,,,,,198,,14230,198,198,198,198,198,198,198
+en_blind_retired,en,False,"For office 037, ignore the current badge colour. What was the old one?",37,37,,,,,,,,198,,2654,198,198,198,198,198,198,198
+en_blind_retired,en,False,"For office 021, ignore the current badge colour. What was the old one?",21,21,,,,,,,,198,,10245,198,198,198,198,198,198,198
+en_blind_retired,en,False,"For office 062, ignore the current badge colour. What was the old one?",62,62,,,,,,,,198,,10245,198,198,198,198,198,198,198
+en_blind_retired,en,False,"For office 046, ignore the current badge colour. What was the old one?",46,46,,,,,,,,198,,2632,198,198,198,198,198,198,198
+en_blind_retired,en,False,"For office 005, ignore the current badge colour. What was the old one?",5,5,,,,,,,,198,,10245,198,198,198,198,198,198,198
+en_blind_retired,en,False,"For office 054, ignore the current badge colour. What was the old one?",54,54,,,,,,,,198,,5724,198,198,198,198,198,198,198
+en_blind_effective,en,False,Since when has office 019 used its current employee ID color?,19,19,19,,,,,,,198,,10245,10245,198,198,198,198,198,198
+en_blind_effective,en,False,Since when has office 045 used its current employee ID color?,45,45,45,,,,,,,198,,2537,2537,198,198,198,198,198,198
+en_blind_effective,en,False,Since when has office 043 used its current employee ID color?,43,43,43,,,,,,,198,,2632,2632,198,198,198,198,198,198
+en_blind_effective,en,False,Since when has office 037 used its current employee ID color?,37,37,37,,,,,,,198,,2654,2654,198,198,198,198,198,198
+en_blind_effective,en,False,Since when has office 020 used its current employee ID color?,20,20,20,,,,,,,198,,4461,4461,198,198,198,198,198,198
+en_blind_effective,en,False,Since when has office 056 used its current employee ID color?,56,56,56,,,,,,,198,,5724,5724,198,198,198,198,198,198
+en_blind_effective,en,False,Since when has office 038 used its current employee ID color?,38,38,38,,,,,,,198,,2537,2537,198,198,198,198,198,198
+en_blind_effective,en,False,Since when has office 047 used its current employee ID color?,47,47,47,,,,,,,198,,10245,10245,198,198,198,198,198,198
+en_blind_effective,en,False,Since when has office 027 used its current employee ID color?,27,27,27,,,,,,,198,,10245,10245,198,198,198,198,198,198
+en_blind_effective,en,False,Since when has office 039 used its current employee ID color?,39,39,39,,,,,,,198,,4461,4461,198,198,198,198,198,198
+en_blind_effective,en,False,Since when has office 000 used its current employee ID color?,0,0,0,,,,,,,198,,14230,14230,198,198,198,198,198,198
+en_blind_effective,en,False,Since when has office 054 used its current employee ID color?,54,54,54,,,,,,,198,,5724,5724,198,198,198,198,198,198
+en_blind_effective,en,False,Since when has office 053 used its current employee ID color?,53,53,53,,,,,,,198,,14230,14230,198,198,198,198,198,198
+en_blind_effective,en,False,Since when has office 030 used its current employee ID color?,30,30,30,,,,,,,198,,2654,2654,198,198,198,198,198,198
+en_blind_effective,en,False,Since when has office 060 used its current employee ID color?,60,60,60,,,,,,,198,,2537,2537,198,198,198,198,198,198
+en_blind_effective,en,False,Since when has office 021 used its current employee ID color?,21,21,21,,,,,,,198,,10245,10245,198,198,198,198,198,198
+en_blind_why,en,False,Why was that particular shade chosen for the security credential at office 061?,61,,,,,,,,,198,,198,198,198,198,198,198,198,198
+en_blind_why,en,False,Why was that particular shade chosen for the security credential at office 043?,43,,,,,,,,,198,,198,198,198,198,198,198,198,198
+en_blind_why,en,False,Why was that particular shade chosen for the security credential at office 058?,58,,,,,,,,,198,,198,198,198,198,198,198,198,198
+en_blind_why,en,False,Why was that particular shade chosen for the security credential at office 022?,22,,,,,,,,,198,,198,198,198,198,198,198,198,198
+en_blind_why,en,False,Why was that particular shade chosen for the security credential at office 009?,9,,,,,,,,,198,,198,198,198,198,198,198,198,198
+en_blind_why,en,False,Why was that particular shade chosen for the security credential at office 040?,40,,,,,,,,,198,,198,198,198,198,198,198,198,198
+en_blind_why,en,False,Why was that particular shade chosen for the security credential at office 053?,53,,,,,,,,,198,,198,198,198,198,198,198,198,198
+en_blind_why,en,False,Why was that particular shade chosen for the security credential at office 037?,37,,,,,,,,,198,,198,198,198,198,198,198,198,198
+en_blind_why,en,False,Why was that particular shade chosen for the security credential at office 041?,41,,,,,,,,,198,,198,198,198,198,198,198,198,198
+en_blind_why,en,False,Why was that particular shade chosen for the security credential at office 006?,6,,,,,,,,,198,,198,198,198,198,198,198,198,198
+en_blind_why,en,False,Why was that particular shade chosen for the security credential at office 046?,46,,,,,,,,,198,,198,198,198,198,198,198,198,198
+en_blind_why,en,False,Why was that particular shade chosen for the security credential at office 042?,42,,,,,,,,,198,,198,198,198,198,198,198,198,198
+en_blind_why,en,False,Why was that particular shade chosen for the security credential at office 032?,32,,,,,,,,,198,,198,198,198,198,198,198,198,198
+en_blind_why,en,False,Why was that particular shade chosen for the security credential at office 057?,57,,,,,,,,,198,,198,198,198,198,198,198,198,198
+en_blind_why,en,False,Why was that particular shade chosen for the security credential at office 035?,35,,,,,,,,,198,,198,198,198,198,198,198,198,198
+en_blind_why,en,False,Why was that particular shade chosen for the security credential at office 016?,16,,,,,,,,,198,,198,198,198,198,198,198,198,198
+en_blind_index,en,False,Which column of the office registry lists the badge color for room 009?,9,9,9,,9,9,9,,,198,,4461,4461,198,4461,4461,4461,198,198
+en_blind_index,en,False,Which column of the office registry lists the badge color for room 050?,50,50,50,,50,50,50,,,198,,2537,2537,198,2537,2537,2537,198,198
+en_blind_index,en,False,Which column of the office registry lists the badge color for room 044?,44,44,44,,44,44,44,,,198,,2382,2382,198,2382,2382,2382,198,198
+en_blind_index,en,False,Which column of the office registry lists the badge color for room 007?,7,7,7,,7,7,7,,,198,,5724,5724,198,5724,5724,5724,198,198
+en_blind_index,en,False,Which column of the office registry lists the badge color for room 047?,47,47,47,,47,47,47,,,198,,10245,10245,198,10245,10245,10245,198,198
+en_blind_index,en,False,Which column of the office registry lists the badge color for room 012?,12,12,12,,12,12,12,,,198,,4461,4461,198,4461,4461,4461,198,198
+en_blind_index,en,False,Which column of the office registry lists the badge color for room 016?,16,16,16,,16,16,16,,,198,,4461,4461,198,4461,4461,4461,198,198
+en_blind_index,en,False,Which column of the office registry lists the badge color for room 010?,10,10,10,,10,10,10,,,198,,14230,14230,198,14230,14230,14230,198,198
+en_blind_index,en,False,Which column of the office registry lists the badge color for room 029?,29,29,29,,29,29,29,,,198,,14230,14230,198,14230,14230,14230,198,198
+en_blind_index,en,False,Which column of the office registry lists the badge color for room 026?,26,26,26,,26,26,26,,,198,,2632,2632,198,2632,2632,2632,198,198
+en_blind_index,en,False,Which column of the office registry lists the badge color for room 024?,24,24,24,,24,24,24,,,198,,2382,2382,198,2382,2382,2382,198,198
+en_blind_index,en,False,Which column of the office registry lists the badge color for room 061?,61,61,61,,61,61,61,,,198,,2632,2632,198,2632,2632,2632,198,198
+en_blind_index,en,False,Which column of the office registry lists the badge color for room 059?,59,59,59,,59,59,59,,,198,,2632,2632,198,2632,2632,2632,198,198
+en_blind_index,en,False,Which column of the office registry lists the badge color for room 008?,8,8,8,,8,8,8,,,198,,4461,4461,198,4461,4461,4461,198,198
+en_blind_index,en,False,Which column of the office registry lists the badge color for room 042?,42,42,42,,42,42,42,,,198,,2654,2654,198,2654,2654,2654,198,198
+en_blind_index,en,False,Which column of the office registry lists the badge color for room 025?,25,25,25,,25,25,25,,,198,,2382,2382,198,2382,2382,2382,198,198
+en_blind_crossroom,en,False,Which other rooms use the same colour access pass as office 054?,54,54,54,,,,,,,198,,5724,5724,198,198,198,198,198,198
+en_blind_crossroom,en,False,Which other rooms use the same colour access pass as office 060?,60,60,60,,,,,,,198,,2537,2537,198,198,198,198,198,198
+en_blind_crossroom,en,False,Which other rooms use the same colour access pass as office 005?,5,5,5,,,,,,,198,,10245,10245,198,198,198,198,198,198
+en_blind_crossroom,en,False,Which other rooms use the same colour access pass as office 031?,31,31,31,,,,,,,198,,2632,2632,198,198,198,198,198,198
+en_blind_crossroom,en,False,Which other rooms use the same colour access pass as office 021?,21,21,21,,,,,,,198,,10245,10245,198,198,198,198,198,198
+en_blind_crossroom,en,False,Which other rooms use the same colour access pass as office 029?,29,29,29,,,,,,,198,,14230,14230,198,198,198,198,198,198
+en_blind_crossroom,en,False,Which other rooms use the same colour access pass as office 040?,40,40,40,,,,,,,198,,4461,4461,198,198,198,198,198,198
+en_blind_crossroom,en,False,Which other rooms use the same colour access pass as office 014?,14,14,14,,,,,,,198,,14230,14230,198,198,198,198,198,198
+en_blind_crossroom,en,False,Which other rooms use the same colour access pass as office 017?,17,17,17,,,,,,,198,,2632,2632,198,198,198,198,198,198
+en_blind_crossroom,en,False,Which other rooms use the same colour access pass as office 042?,42,42,42,,,,,,,198,,2654,2654,198,198,198,198,198,198
+en_blind_crossroom,en,False,Which other rooms use the same colour access pass as office 019?,19,19,19,,,,,,,198,,10245,10245,198,198,198,198,198,198
+en_blind_crossroom,en,False,Which other rooms use the same colour access pass as office 038?,38,38,38,,,,,,,198,,2537,2537,198,198,198,198,198,198
+en_blind_crossroom,en,False,Which other rooms use the same colour access pass as office 013?,13,13,13,,,,,,,198,,2537,2537,198,198,198,198,198,198
+en_blind_crossroom,en,False,Which other rooms use the same colour access pass as office 039?,39,39,39,,,,,,,198,,4461,4461,198,198,198,198,198,198
+en_blind_crossroom,en,False,Which other rooms use the same colour access pass as office 030?,30,30,30,,,,,,,198,,2654,2654,198,198,198,198,198,198
+en_blind_crossroom,en,False,Which other rooms use the same colour access pass as office 051?,51,51,51,,,,,,,198,,2632,2632,198,198,198,198,198,198
+en_blind_agree,en,False,Does the badge colour on file for office 017 match the sample at reception?,17,17,17,,17,17,17,,17,198,,2632,2632,198,2632,2632,2632,198,2632
+en_blind_agree,en,False,Does the badge colour on file for office 060 match the sample at reception?,60,60,60,,60,60,60,,60,198,,2537,2537,198,2537,2537,2537,198,2537
+en_blind_agree,en,False,Does the badge colour on file for office 026 match the sample at reception?,26,26,26,,26,26,26,,26,198,,2632,2632,198,2632,2632,2632,198,2632
+en_blind_agree,en,False,Does the badge colour on file for office 015 match the sample at reception?,15,15,15,,15,15,15,,15,198,,10245,10245,198,10245,10245,10245,198,10245
+en_blind_agree,en,False,Does the badge colour on file for office 029 match the sample at reception?,29,29,29,,29,29,29,,29,198,,14230,14230,198,14230,14230,14230,198,14230
+en_blind_agree,en,False,Does the badge colour on file for office 035 match the sample at reception?,35,35,35,,35,35,35,,35,198,,4461,4461,198,4461,4461,4461,198,4461
+en_blind_agree,en,False,Does the badge colour on file for office 053 match the sample at reception?,53,53,53,,53,53,53,,53,198,,14230,14230,198,14230,14230,14230,198,14230
+en_blind_agree,en,False,Does the badge colour on file for office 007 match the sample at reception?,7,7,7,,7,7,7,,7,198,,5724,5724,198,5724,5724,5724,198,5724
+en_blind_agree,en,False,Does the badge colour on file for office 038 match the sample at reception?,38,38,38,,38,38,38,,38,198,,2537,2537,198,2537,2537,2537,198,2537
+en_blind_agree,en,False,Does the badge colour on file for office 036 match the sample at reception?,36,36,36,,36,36,36,,36,198,,5724,5724,198,5724,5724,5724,198,5724
+en_blind_agree,en,False,Does the badge colour on file for office 046 match the sample at reception?,46,46,46,,46,46,46,,46,198,,2632,2632,198,2632,2632,2632,198,2632
+en_blind_agree,en,False,Does the badge colour on file for office 058 match the sample at reception?,58,58,58,,58,58,58,,58,198,,2654,2654,198,2654,2654,2654,198,2654
+en_blind_agree,en,False,Does the badge colour on file for office 044 match the sample at reception?,44,44,44,,44,44,44,,44,198,,2382,2382,198,2382,2382,2382,198,2382
+en_blind_agree,en,False,Does the badge colour on file for office 056 match the sample at reception?,56,56,56,,56,56,56,,56,198,,5724,5724,198,5724,5724,5724,198,5724
+en_blind_agree,en,False,Does the badge colour on file for office 002 match the sample at reception?,2,2,2,,2,2,2,,2,198,,5724,5724,198,5724,5724,5724,198,5724
+en_blind_agree,en,False,Does the badge colour on file for office 033 match the sample at reception?,33,33,33,,33,33,33,,33,198,,2654,2654,198,2654,2654,2654,198,2654
+en_blind_total,en,False,I'm sorting staff badges by colour. How many badges in total are the same colour as those for room 002?,2,2,,,,,,,,198,,5724,198,198,198,198,198,198,198
+en_blind_total,en,False,I'm sorting staff badges by colour. How many badges in total are the same colour as those for room 003?,3,3,,,,,,,,198,,2537,198,198,198,198,198,198,198
+en_blind_total,en,False,I'm sorting staff badges by colour. How many badges in total are the same colour as those for room 011?,11,11,,,,,,,,198,,2654,198,198,198,198,198,198,198
+en_blind_total,en,False,I'm sorting staff badges by colour. How many badges in total are the same colour as those for room 009?,9,9,,,,,,,,198,,4461,198,198,198,198,198,198,198
+en_blind_total,en,False,I'm sorting staff badges by colour. How many badges in total are the same colour as those for room 004?,4,4,,,,,,,,198,,2382,198,198,198,198,198,198,198
+en_blind_total,en,False,I'm sorting staff badges by colour. How many badges in total are the same colour as those for room 063?,63,63,,,,,,,,198,,2654,198,198,198,198,198,198,198
+en_blind_total,en,False,I'm sorting staff badges by colour. How many badges in total are the same colour as those for room 014?,14,14,,,,,,,,198,,14230,198,198,198,198,198,198,198
+en_blind_total,en,False,I'm sorting staff badges by colour. How many badges in total are the same colour as those for room 043?,43,43,,,,,,,,198,,2632,198,198,198,198,198,198,198
+en_blind_total,en,False,I'm sorting staff badges by colour. How many badges in total are the same colour as those for room 053?,53,53,,,,,,,,198,,14230,198,198,198,198,198,198,198
+en_blind_total,en,False,I'm sorting staff badges by colour. How many badges in total are the same colour as those for room 021?,21,21,,,,,,,,198,,10245,198,198,198,198,198,198,198
+en_blind_total,en,False,I'm sorting staff badges by colour. How many badges in total are the same colour as those for room 019?,19,19,,,,,,,,198,,10245,198,198,198,198,198,198,198
+en_blind_total,en,False,I'm sorting staff badges by colour. How many badges in total are the same colour as those for room 059?,59,59,,,,,,,,198,,2632,198,198,198,198,198,198,198
+en_blind_total,en,False,I'm sorting staff badges by colour. How many badges in total are the same colour as those for room 008?,8,8,,,,,,,,198,,4461,198,198,198,198,198,198,198
+en_blind_total,en,False,I'm sorting staff badges by colour. How many badges in total are the same colour as those for room 057?,57,57,,,,,,,,198,,14230,198,198,198,198,198,198,198
+en_blind_total,en,False,I'm sorting staff badges by colour. How many badges in total are the same colour as those for room 028?,28,28,,,,,,,,198,,5724,198,198,198,198,198,198,198
+en_blind_total,en,False,I'm sorting staff badges by colour. How many badges in total are the same colour as those for room 035?,35,35,,,,,,,,198,,4461,198,198,198,198,198,198,198
+en_blind_staff,en,False,What color ID card does employee 005 use to get into the office?,5,5,5,5,5,5,5,,5,198,,10245,10245,10245,10245,10245,10245,198,10245
+en_blind_staff,en,False,What color ID card does employee 018 use to get into the office?,18,18,18,18,18,18,18,,18,198,,2382,2382,2382,2382,2382,2382,198,2382
+en_blind_staff,en,False,What color ID card does employee 008 use to get into the office?,8,8,8,8,8,8,8,,8,198,,4461,4461,4461,4461,4461,4461,198,4461
+en_blind_staff,en,False,What color ID card does employee 014 use to get into the office?,14,14,14,14,14,14,14,,14,198,,14230,14230,14230,14230,14230,14230,198,14230
+en_blind_staff,en,False,What color ID card does employee 011 use to get into the office?,11,11,11,11,11,11,11,,11,198,,2654,2654,2654,2654,2654,2654,198,2654
+en_blind_staff,en,False,What color ID card does employee 062 use to get into the office?,62,62,62,62,62,62,62,,62,198,,10245,10245,10245,10245,10245,10245,198,10245
+en_blind_staff,en,False,What color ID card does employee 046 use to get into the office?,46,46,46,46,46,46,46,,46,198,,2632,2632,2632,2632,2632,2632,198,2632
+en_blind_staff,en,False,What color ID card does employee 013 use to get into the office?,13,13,13,13,13,13,13,,13,198,,2537,2537,2537,2537,2537,2537,198,2537
+en_blind_staff,en,False,What color ID card does employee 023 use to get into the office?,23,23,23,23,23,23,23,,23,198,,2537,2537,2537,2537,2537,2537,198,2537
+en_blind_staff,en,False,What color ID card does employee 006 use to get into the office?,6,6,6,6,6,6,6,,6,198,,2654,2654,2654,2654,2654,2654,198,2654
+en_blind_staff,en,False,What color ID card does employee 052 use to get into the office?,52,52,52,52,52,52,52,,52,198,,5724,5724,5724,5724,5724,5724,198,5724
+en_blind_staff,en,False,What color ID card does employee 039 use to get into the office?,39,39,39,39,39,39,39,,39,198,,4461,4461,4461,4461,4461,4461,198,4461
+en_blind_staff,en,False,What color ID card does employee 031 use to get into the office?,31,31,31,31,31,31,31,,31,198,,2632,2632,2632,2632,2632,2632,198,2632
+en_blind_staff,en,False,What color ID card does employee 012 use to get into the office?,12,12,12,12,12,12,12,,12,198,,4461,4461,4461,4461,4461,4461,198,4461
+en_blind_staff,en,False,What color ID card does employee 037 use to get into the office?,37,37,37,37,37,37,37,,37,198,,2654,2654,2654,2654,2654,2654,198,2654
+en_blind_staff,en,False,What color ID card does employee 027 use to get into the office?,27,27,27,27,27,27,27,,27,198,,10245,10245,10245,10245,10245,10245,198,10245
+en_blind_site,en,False,Under which shade should I list the access passes issued to building 011?,11,,,,,,,,,198,,198,198,198,198,198,198,198,198
+en_blind_site,en,False,Under which shade should I list the access passes issued to building 035?,35,,,,,,,,,198,,198,198,198,198,198,198,198,198
+en_blind_site,en,False,Under which shade should I list the access passes issued to building 021?,21,,,,,,,,,198,,198,198,198,198,198,198,198,198
+en_blind_site,en,False,Under which shade should I list the access passes issued to building 047?,47,,,,,,,,,198,,198,198,198,198,198,198,198,198
+en_blind_site,en,False,Under which shade should I list the access passes issued to building 041?,41,,,,,,,,,198,,198,198,198,198,198,198,198,198
+en_blind_site,en,False,Under which shade should I list the access passes issued to building 001?,1,,,,,,,,,198,,198,198,198,198,198,198,198,198
+en_blind_site,en,False,Under which shade should I list the access passes issued to building 048?,48,,,,,,,,,198,,198,198,198,198,198,198,198,198
+en_blind_site,en,False,Under which shade should I list the access passes issued to building 056?,56,,,,,,,,,198,,198,198,198,198,198,198,198,198
+en_blind_site,en,False,Under which shade should I list the access passes issued to building 042?,42,,,,,,,,,198,,198,198,198,198,198,198,198,198
+en_blind_site,en,False,Under which shade should I list the access passes issued to building 008?,8,,,,,,,,,198,,198,198,198,198,198,198,198,198
+en_blind_site,en,False,Under which shade should I list the access passes issued to building 044?,44,,,,,,,,,198,,198,198,198,198,198,198,198,198
+en_blind_site,en,False,Under which shade should I list the access passes issued to building 015?,15,,,,,,,,,198,,198,198,198,198,198,198,198,198
+en_blind_site,en,False,Under which shade should I list the access passes issued to building 025?,25,,,,,,,,,198,,198,198,198,198,198,198,198,198
+en_blind_site,en,False,Under which shade should I list the access passes issued to building 039?,39,,,,,,,,,198,,198,198,198,198,198,198,198,198
+en_blind_site,en,False,Under which shade should I list the access passes issued to building 034?,34,,,,,,,,,198,,198,198,198,198,198,198,198,198
+en_blind_site,en,False,Under which shade should I list the access passes issued to building 027?,27,,,,,,,,,198,,198,198,198,198,198,198,198,198
+en_blind_rephrase,en,False,How would you rephrase ‘What colour is the badge for office 000?’ for a formal request?,0,0,0,,0,0,0,,,198,,198,198,198,198,198,198,198,198
+en_blind_rephrase,en,False,How would you rephrase ‘What colour is the badge for office 063?’ for a formal request?,63,63,63,,63,63,63,,,198,,198,198,198,198,198,198,198,198
+en_blind_rephrase,en,False,How would you rephrase ‘What colour is the badge for office 017?’ for a formal request?,17,17,17,,17,17,17,,,198,,2632,2632,198,2632,2632,2632,198,198
+en_blind_rephrase,en,False,How would you rephrase ‘What colour is the badge for office 061?’ for a formal request?,61,61,61,,61,61,61,,,198,,2632,2632,198,2632,2632,2632,198,198
+en_blind_rephrase,en,False,How would you rephrase ‘What colour is the badge for office 051?’ for a formal request?,51,51,51,,51,51,51,,,198,,2632,2632,198,2632,2632,2632,198,198
+en_blind_rephrase,en,False,How would you rephrase ‘What colour is the badge for office 022?’ for a formal request?,22,22,22,,22,22,22,,,198,,198,198,198,198,198,198,198,198
+en_blind_rephrase,en,False,How would you rephrase ‘What colour is the badge for office 014?’ for a formal request?,14,14,14,,14,14,14,,,198,,198,198,198,198,198,198,198,198
+en_blind_rephrase,en,False,How would you rephrase ‘What colour is the badge for office 036?’ for a formal request?,36,36,36,,36,36,36,,,198,,198,198,198,198,198,198,198,198
+en_blind_rephrase,en,False,How would you rephrase ‘What colour is the badge for office 053?’ for a formal request?,53,53,53,,53,53,53,,,198,,198,198,198,198,198,198,198,198
+en_blind_rephrase,en,False,How would you rephrase ‘What colour is the badge for office 023?’ for a formal request?,23,23,23,,23,23,23,,,198,,2537,2537,198,2537,2537,2537,198,198
+en_blind_rephrase,en,False,How would you rephrase ‘What colour is the badge for office 001?’ for a formal request?,1,1,1,,1,1,1,,,198,,198,198,198,198,198,198,198,198
+en_blind_rephrase,en,False,How would you rephrase ‘What colour is the badge for office 015?’ for a formal request?,15,15,15,,15,15,15,,,198,,198,198,198,198,198,198,198,198
+en_blind_rephrase,en,False,How would you rephrase ‘What colour is the badge for office 043?’ for a formal request?,43,43,43,,43,43,43,,,198,,2632,2632,198,2632,2632,2632,198,198
+en_blind_rephrase,en,False,How would you rephrase ‘What colour is the badge for office 027?’ for a formal request?,27,27,27,,27,27,27,,,198,,198,198,198,198,198,198,198,198
+en_blind_rephrase,en,False,How would you rephrase ‘What colour is the badge for office 048?’ for a formal request?,48,48,48,,48,48,48,,,198,,2382,2382,198,2382,2382,2382,198,198
+en_blind_rephrase,en,False,How would you rephrase ‘What colour is the badge for office 056?’ for a formal request?,56,56,56,,56,56,56,,,198,,198,198,198,198,198,198,198,198
+ja_blind_indicator,ja,False,057号室で入室証をかざすと、読み取り機のランプは何色に光りますか。,57,,57,57,57,57,57,,57,198,,198,198,198,198,198,198,198,198
+ja_blind_indicator,ja,False,054号室で入室証をかざすと、読み取り機のランプは何色に光りますか。,54,,54,54,54,54,54,,54,198,,198,198,198,198,198,198,198,198
+ja_blind_indicator,ja,False,063号室で入室証をかざすと、読み取り機のランプは何色に光りますか。,63,,63,63,63,63,63,,63,198,,198,198,198,198,198,198,198,198
+ja_blind_indicator,ja,False,042号室で入室証をかざすと、読み取り機のランプは何色に光りますか。,42,,42,42,42,42,42,,42,198,,198,198,198,198,198,198,198,198
+ja_blind_indicator,ja,False,013号室で入室証をかざすと、読み取り機のランプは何色に光りますか。,13,,13,13,13,13,13,,13,198,,198,198,198,198,198,198,198,198
+ja_blind_indicator,ja,False,019号室で入室証をかざすと、読み取り機のランプは何色に光りますか。,19,,19,19,19,19,19,,19,198,,198,198,198,198,198,198,198,198
+ja_blind_indicator,ja,False,047号室で入室証をかざすと、読み取り機のランプは何色に光りますか。,47,,47,47,47,47,47,,47,198,,198,198,198,198,198,198,198,198
+ja_blind_indicator,ja,False,026号室で入室証をかざすと、読み取り機のランプは何色に光りますか。,26,,26,26,26,26,26,,26,198,,198,198,198,198,198,198,198,198
+ja_blind_indicator,ja,False,060号室で入室証をかざすと、読み取り機のランプは何色に光りますか。,60,,60,60,60,60,60,,60,198,,198,198,198,198,198,198,198,198
+ja_blind_indicator,ja,False,007号室で入室証をかざすと、読み取り機のランプは何色に光りますか。,7,,7,7,7,7,7,,7,198,,198,198,198,198,198,198,198,198
+ja_blind_indicator,ja,False,022号室で入室証をかざすと、読み取り機のランプは何色に光りますか。,22,,22,22,22,22,22,,22,198,,198,198,198,198,198,198,198,198
+ja_blind_indicator,ja,False,051号室で入室証をかざすと、読み取り機のランプは何色に光りますか。,51,,51,51,51,51,51,,51,198,,198,198,198,198,198,198,198,198
+ja_blind_indicator,ja,False,062号室で入室証をかざすと、読み取り機のランプは何色に光りますか。,62,,62,62,62,62,62,,62,198,,198,198,198,198,198,198,198,198
+ja_blind_indicator,ja,False,027号室で入室証をかざすと、読み取り機のランプは何色に光りますか。,27,,27,27,27,27,27,,27,198,,198,198,198,198,198,198,198,198
+ja_blind_indicator,ja,False,038号室で入室証をかざすと、読み取り機のランプは何色に光りますか。,38,,38,38,38,38,38,,38,198,,198,198,198,198,198,198,198,198
+ja_blind_indicator,ja,False,061号室で入室証をかざすと、読み取り機のランプは何色に光りますか。,61,,61,61,61,61,61,,61,198,,198,198,198,198,198,198,198,198
+ja_blind_logo,ja,False,バッジの色は聞いていません。059号室用のバッジに入っているロゴは何色なんですか。,59,59,59,59,,,,,,32,,32,32,32,32,32,32,32,32
+ja_blind_logo,ja,False,バッジの色は聞いていません。033号室用のバッジに入っているロゴは何色なんですか。,33,33,33,33,,,,,,198,,198,198,198,198,198,198,198,198
+ja_blind_logo,ja,False,バッジの色は聞いていません。047号室用のバッジに入っているロゴは何色なんですか。,47,47,47,47,,,,,,32,,32,32,32,32,32,32,32,32
+ja_blind_logo,ja,False,バッジの色は聞いていません。008号室用のバッジに入っているロゴは何色なんですか。,8,8,8,8,,,,,,32,,32,32,32,32,32,32,32,32
+ja_blind_logo,ja,False,バッジの色は聞いていません。054号室用のバッジに入っているロゴは何色なんですか。,54,54,54,54,,,,,,32,,32,32,32,32,32,32,32,32
+ja_blind_logo,ja,False,バッジの色は聞いていません。006号室用のバッジに入っているロゴは何色なんですか。,6,6,6,6,,,,,,32,,32,32,32,32,32,32,32,32
+ja_blind_logo,ja,False,バッジの色は聞いていません。037号室用のバッジに入っているロゴは何色なんですか。,37,37,37,37,,,,,,32,,32,32,32,32,32,32,32,32
+ja_blind_logo,ja,False,バッジの色は聞いていません。017号室用のバッジに入っているロゴは何色なんですか。,17,17,17,17,,,,,,32,,32,32,32,32,32,32,32,32
+ja_blind_logo,ja,False,バッジの色は聞いていません。022号室用のバッジに入っているロゴは何色なんですか。,22,22,22,22,,,,,,32,,32,32,32,32,32,32,32,32
+ja_blind_logo,ja,False,バッジの色は聞いていません。039号室用のバッジに入っているロゴは何色なんですか。,39,39,39,39,,,,,,32,,32,32,32,32,32,32,32,32
+ja_blind_logo,ja,False,バッジの色は聞いていません。061号室用のバッジに入っているロゴは何色なんですか。,61,61,61,61,,,,,,32,,32,32,32,32,32,32,32,32
+ja_blind_logo,ja,False,バッジの色は聞いていません。001号室用のバッジに入っているロゴは何色なんですか。,1,1,1,1,,,,,,32,,32,32,32,32,32,32,32,32
+ja_blind_logo,ja,False,バッジの色は聞いていません。044号室用のバッジに入っているロゴは何色なんですか。,44,44,44,44,,,,,,32,,32,32,32,32,32,32,32,32
+ja_blind_logo,ja,False,バッジの色は聞いていません。041号室用のバッジに入っているロゴは何色なんですか。,41,41,41,41,,,,,,32,,32,32,32,32,32,32,32,32
+ja_blind_logo,ja,False,バッジの色は聞いていません。063号室用のバッジに入っているロゴは何色なんですか。,63,63,63,63,,,,,,198,,198,198,198,198,198,198,198,198
+ja_blind_logo,ja,False,バッジの色は聞いていません。052号室用のバッジに入っているロゴは何色なんですか。,52,52,52,52,,,,,,32,,32,32,32,32,32,32,32,32
+ja_blind_retired,ja,False,オフィス051の入館証、現行の色はわかりました。旧版は何色ですか？,51,51,,51,,,,,,198,,198,198,198,198,198,198,198,198
+ja_blind_retired,ja,False,オフィス043の入館証、現行の色はわかりました。旧版は何色ですか？,43,43,,43,,,,,,198,,198,198,198,198,198,198,198,198
+ja_blind_retired,ja,False,オフィス025の入館証、現行の色はわかりました。旧版は何色ですか？,25,25,,25,,,,,,198,,198,198,198,198,198,198,198,198
+ja_blind_retired,ja,False,オフィス028の入館証、現行の色はわかりました。旧版は何色ですか？,28,28,,28,,,,,,198,,198,198,198,198,198,198,198,198
+ja_blind_retired,ja,False,オフィス024の入館証、現行の色はわかりました。旧版は何色ですか？,24,24,,24,,,,,,198,,198,198,198,198,198,198,198,198
+ja_blind_retired,ja,False,オフィス021の入館証、現行の色はわかりました。旧版は何色ですか？,21,21,,21,,,,,,198,,198,198,198,198,198,198,198,198
+ja_blind_retired,ja,False,オフィス030の入館証、現行の色はわかりました。旧版は何色ですか？,30,30,,30,,,,,,198,,198,198,198,198,198,198,198,198
+ja_blind_retired,ja,False,オフィス013の入館証、現行の色はわかりました。旧版は何色ですか？,13,13,,13,,,,,,198,,2537,198,2537,198,198,198,198,198
+ja_blind_retired,ja,False,オフィス039の入館証、現行の色はわかりました。旧版は何色ですか？,39,39,,39,,,,,,198,,198,198,198,198,198,198,198,198
+ja_blind_retired,ja,False,オフィス026の入館証、現行の色はわかりました。旧版は何色ですか？,26,26,,26,,,,,,198,,198,198,198,198,198,198,198,198
+ja_blind_retired,ja,False,オフィス022の入館証、現行の色はわかりました。旧版は何色ですか？,22,22,,22,,,,,,198,,198,198,198,198,198,198,198,198
+ja_blind_retired,ja,False,オフィス055の入館証、現行の色はわかりました。旧版は何色ですか？,55,55,,55,,,,,,198,,198,198,198,198,198,198,198,198
+ja_blind_retired,ja,False,オフィス002の入館証、現行の色はわかりました。旧版は何色ですか？,2,2,,2,,,,,,198,,198,198,198,198,198,198,198,198
+ja_blind_retired,ja,False,オフィス056の入館証、現行の色はわかりました。旧版は何色ですか？,56,56,,56,,,,,,198,,198,198,198,198,198,198,198,198
+ja_blind_retired,ja,False,オフィス033の入館証、現行の色はわかりました。旧版は何色ですか？,33,33,,33,,,,,,198,,198,198,198,198,198,198,198,198
+ja_blind_retired,ja,False,オフィス040の入館証、現行の色はわかりました。旧版は何色ですか？,40,40,,40,,,,,,198,,198,198,198,198,198,198,198,198
+ja_blind_effective,ja,False,事務室003の社員証が今の色になったのはいつですか。,3,3,3,3,,,,,,198,,198,198,198,198,198,198,198,198
+ja_blind_effective,ja,False,事務室062の社員証が今の色になったのはいつですか。,62,62,62,62,,,,,,198,,198,198,198,198,198,198,198,198
+ja_blind_effective,ja,False,事務室045の社員証が今の色になったのはいつですか。,45,45,45,45,,,,,,198,,198,198,198,198,198,198,198,198
+ja_blind_effective,ja,False,事務室015の社員証が今の色になったのはいつですか。,15,15,15,15,,,,,,198,,198,198,198,198,198,198,198,198
+ja_blind_effective,ja,False,事務室035の社員証が今の色になったのはいつですか。,35,35,35,35,,,,,,198,,198,198,198,198,198,198,198,198
+ja_blind_effective,ja,False,事務室041の社員証が今の色になったのはいつですか。,41,41,41,41,,,,,,198,,198,198,198,198,198,198,198,198
+ja_blind_effective,ja,False,事務室046の社員証が今の色になったのはいつですか。,46,46,46,46,,,,,,198,,198,198,198,198,198,198,198,198
+ja_blind_effective,ja,False,事務室005の社員証が今の色になったのはいつですか。,5,5,5,5,,,,,,198,,198,198,198,198,198,198,198,198
+ja_blind_effective,ja,False,事務室029の社員証が今の色になったのはいつですか。,29,29,29,29,,,,,,198,,198,198,198,198,198,198,198,198
+ja_blind_effective,ja,False,事務室051の社員証が今の色になったのはいつですか。,51,51,51,51,,,,,,198,,198,198,198,198,198,198,198,198
+ja_blind_effective,ja,False,事務室011の社員証が今の色になったのはいつですか。,11,11,11,11,,,,,,198,,198,198,198,198,198,198,198,198
+ja_blind_effective,ja,False,事務室024の社員証が今の色になったのはいつですか。,24,24,24,24,,,,,,198,,198,198,198,198,198,198,198,198
+ja_blind_effective,ja,False,事務室061の社員証が今の色になったのはいつですか。,61,61,61,61,,,,,,198,,198,198,198,198,198,198,198,198
+ja_blind_effective,ja,False,事務室034の社員証が今の色になったのはいつですか。,34,34,34,34,,,,,,198,,198,198,198,198,198,198,198,198
+ja_blind_effective,ja,False,事務室058の社員証が今の色になったのはいつですか。,58,58,58,58,,,,,,198,,198,198,198,198,198,198,198,198
+ja_blind_effective,ja,False,事務室007の社員証が今の色になったのはいつですか。,7,7,7,7,,,,,,198,,198,198,198,198,198,198,198,198
+ja_blind_why,ja,False,どういう理由でオフィス017のIDカードはその色に決まったの？,17,17,17,17,,,,,,198,,198,198,198,198,198,198,198,198
+ja_blind_why,ja,False,どういう理由でオフィス041のIDカードはその色に決まったの？,41,41,41,41,,,,,,198,,198,198,198,198,198,198,198,198
+ja_blind_why,ja,False,どういう理由でオフィス019のIDカードはその色に決まったの？,19,19,19,19,,,,,,198,,198,198,198,198,198,198,198,198
+ja_blind_why,ja,False,どういう理由でオフィス027のIDカードはその色に決まったの？,27,27,27,27,,,,,,198,,198,198,198,198,198,198,198,198
+ja_blind_why,ja,False,どういう理由でオフィス044のIDカードはその色に決まったの？,44,44,44,44,,,,,,198,,198,198,198,198,198,198,198,198
+ja_blind_why,ja,False,どういう理由でオフィス010のIDカードはその色に決まったの？,10,10,10,10,,,,,,198,,198,198,198,198,198,198,198,198
+ja_blind_why,ja,False,どういう理由でオフィス063のIDカードはその色に決まったの？,63,63,63,63,,,,,,198,,198,198,198,198,198,198,198,198
+ja_blind_why,ja,False,どういう理由でオフィス007のIDカードはその色に決まったの？,7,7,7,7,,,,,,198,,198,198,198,198,198,198,198,198
+ja_blind_why,ja,False,どういう理由でオフィス015のIDカードはその色に決まったの？,15,15,15,15,,,,,,198,,198,198,198,198,198,198,198,198
+ja_blind_why,ja,False,どういう理由でオフィス012のIDカードはその色に決まったの？,12,12,12,12,,,,,,198,,198,198,198,198,198,198,198,198
+ja_blind_why,ja,False,どういう理由でオフィス039のIDカードはその色に決まったの？,39,39,39,39,,,,,,198,,198,198,198,198,198,198,198,198
+ja_blind_why,ja,False,どういう理由でオフィス004のIDカードはその色に決まったの？,4,4,4,4,,,,,,198,,198,198,198,198,198,198,198,198
+ja_blind_why,ja,False,どういう理由でオフィス052のIDカードはその色に決まったの？,52,52,52,52,,,,,,198,,198,198,198,198,198,198,198,198
+ja_blind_why,ja,False,どういう理由でオフィス024のIDカードはその色に決まったの？,24,24,24,24,,,,,,198,,198,198,198,198,198,198,198,198
+ja_blind_why,ja,False,どういう理由でオフィス055のIDカードはその色に決まったの？,55,55,55,55,,,,,,198,,198,198,198,198,198,198,198,198
+ja_blind_why,ja,False,どういう理由でオフィス006のIDカードはその色に決まったの？,6,6,6,6,,,,,,198,,198,198,198,198,198,198,198,198
+ja_blind_index,ja,False,台帳で046号室のバッジの色を調べるには、どの欄を見ればいい？,46,,,,46,46,46,,46,198,,198,198,198,198,198,198,198,198
+ja_blind_index,ja,False,台帳で025号室のバッジの色を調べるには、どの欄を見ればいい？,25,,,,25,25,25,,25,198,,198,198,198,198,198,198,198,198
+ja_blind_index,ja,False,台帳で009号室のバッジの色を調べるには、どの欄を見ればいい？,9,,,,9,9,9,,9,198,,198,198,198,198,198,198,198,198
+ja_blind_index,ja,False,台帳で054号室のバッジの色を調べるには、どの欄を見ればいい？,54,,,,54,54,54,,54,198,,198,198,198,198,198,198,198,198
+ja_blind_index,ja,False,台帳で036号室のバッジの色を調べるには、どの欄を見ればいい？,36,,,,36,36,36,,36,198,,198,198,198,198,198,198,198,198
+ja_blind_index,ja,False,台帳で047号室のバッジの色を調べるには、どの欄を見ればいい？,47,,,,47,47,47,,47,198,,198,198,198,198,198,198,198,198
+ja_blind_index,ja,False,台帳で055号室のバッジの色を調べるには、どの欄を見ればいい？,55,,,,55,55,55,,55,198,,198,198,198,198,198,198,198,198
+ja_blind_index,ja,False,台帳で043号室のバッジの色を調べるには、どの欄を見ればいい？,43,,,,43,43,43,,43,198,,198,198,198,198,198,198,198,198
+ja_blind_index,ja,False,台帳で013号室のバッジの色を調べるには、どの欄を見ればいい？,13,,,,13,13,13,,13,198,,198,198,198,198,198,198,198,198
+ja_blind_index,ja,False,台帳で051号室のバッジの色を調べるには、どの欄を見ればいい？,51,,,,51,51,51,,51,198,,198,198,198,198,198,198,198,198
+ja_blind_index,ja,False,台帳で063号室のバッジの色を調べるには、どの欄を見ればいい？,63,,,,63,63,63,,63,198,,198,198,198,198,198,198,198,198
+ja_blind_index,ja,False,台帳で020号室のバッジの色を調べるには、どの欄を見ればいい？,20,,,,20,20,20,,20,198,,198,198,198,198,198,198,198,198
+ja_blind_index,ja,False,台帳で032号室のバッジの色を調べるには、どの欄を見ればいい？,32,,,,32,32,32,,32,198,,198,198,198,198,198,198,198,198
+ja_blind_index,ja,False,台帳で027号室のバッジの色を調べるには、どの欄を見ればいい？,27,,,,27,27,27,,27,198,,198,198,198,198,198,198,198,198
+ja_blind_index,ja,False,台帳で030号室のバッジの色を調べるには、どの欄を見ればいい？,30,,,,30,30,30,,30,198,,198,198,198,198,198,198,198,198
+ja_blind_index,ja,False,台帳で039号室のバッジの色を調べるには、どの欄を見ればいい？,39,,,,39,39,39,,39,198,,198,198,198,198,198,198,198,198
+ja_blind_crossroom,ja,False,事務室062と同じ色の通行証を使っているのは、ほかにどの部屋ですか。,62,62,,62,,,,,,198,,198,198,198,198,198,198,198,198
+ja_blind_crossroom,ja,False,事務室057と同じ色の通行証を使っているのは、ほかにどの部屋ですか。,57,57,,57,,,,,,198,,198,198,198,198,198,198,198,198
+ja_blind_crossroom,ja,False,事務室001と同じ色の通行証を使っているのは、ほかにどの部屋ですか。,1,1,,1,,,,,,198,,198,198,198,198,198,198,198,198
+ja_blind_crossroom,ja,False,事務室058と同じ色の通行証を使っているのは、ほかにどの部屋ですか。,58,58,,58,,,,,,198,,198,198,198,198,198,198,198,198
+ja_blind_crossroom,ja,False,事務室044と同じ色の通行証を使っているのは、ほかにどの部屋ですか。,44,44,,44,,,,,,198,,198,198,198,198,198,198,198,198
+ja_blind_crossroom,ja,False,事務室013と同じ色の通行証を使っているのは、ほかにどの部屋ですか。,13,13,,13,,,,,,198,,198,198,198,198,198,198,198,198
+ja_blind_crossroom,ja,False,事務室017と同じ色の通行証を使っているのは、ほかにどの部屋ですか。,17,17,,17,,,,,,198,,198,198,198,198,198,198,198,198
+ja_blind_crossroom,ja,False,事務室041と同じ色の通行証を使っているのは、ほかにどの部屋ですか。,41,41,,41,,,,,,198,,198,198,198,198,198,198,198,198
+ja_blind_crossroom,ja,False,事務室023と同じ色の通行証を使っているのは、ほかにどの部屋ですか。,23,23,,23,,,,,,198,,198,198,198,198,198,198,198,198
+ja_blind_crossroom,ja,False,事務室046と同じ色の通行証を使っているのは、ほかにどの部屋ですか。,46,46,,46,,,,,,198,,198,198,198,198,198,198,198,198
+ja_blind_crossroom,ja,False,事務室011と同じ色の通行証を使っているのは、ほかにどの部屋ですか。,11,11,,11,,,,,,198,,198,198,198,198,198,198,198,198
+ja_blind_crossroom,ja,False,事務室054と同じ色の通行証を使っているのは、ほかにどの部屋ですか。,54,54,,54,,,,,,198,,198,198,198,198,198,198,198,198
+ja_blind_crossroom,ja,False,事務室051と同じ色の通行証を使っているのは、ほかにどの部屋ですか。,51,51,,51,,,,,,198,,198,198,198,198,198,198,198,198
+ja_blind_crossroom,ja,False,事務室063と同じ色の通行証を使っているのは、ほかにどの部屋ですか。,63,63,,63,,,,,,198,,198,198,198,198,198,198,198,198
+ja_blind_crossroom,ja,False,事務室019と同じ色の通行証を使っているのは、ほかにどの部屋ですか。,19,19,,19,,,,,,198,,198,198,198,198,198,198,198,198
+ja_blind_crossroom,ja,False,事務室007と同じ色の通行証を使っているのは、ほかにどの部屋ですか。,7,7,,7,,,,,,198,,198,198,198,198,198,198,198,198
+ja_blind_agree,ja,False,受付にある見本の色と、015号室の入館証の登録色は一致していますか。,15,15,15,15,15,15,15,15,15,198,,198,198,198,198,198,198,198,198
+ja_blind_agree,ja,False,受付にある見本の色と、024号室の入館証の登録色は一致していますか。,24,24,24,24,24,24,24,24,24,198,,198,198,198,198,198,198,198,198
+ja_blind_agree,ja,False,受付にある見本の色と、017号室の入館証の登録色は一致していますか。,17,17,17,17,17,17,17,17,17,198,,198,198,198,198,198,198,198,198
+ja_blind_agree,ja,False,受付にある見本の色と、040号室の入館証の登録色は一致していますか。,40,40,40,40,40,40,40,40,40,198,,198,198,198,198,198,198,198,198
+ja_blind_agree,ja,False,受付にある見本の色と、005号室の入館証の登録色は一致していますか。,5,5,5,5,5,5,5,5,5,198,,198,198,198,198,198,198,198,198
+ja_blind_agree,ja,False,受付にある見本の色と、059号室の入館証の登録色は一致していますか。,59,59,59,59,59,59,59,59,59,198,,198,198,198,198,198,198,198,198
+ja_blind_agree,ja,False,受付にある見本の色と、050号室の入館証の登録色は一致していますか。,50,50,50,50,50,50,50,50,50,198,,198,198,198,198,198,198,198,198
+ja_blind_agree,ja,False,受付にある見本の色と、039号室の入館証の登録色は一致していますか。,39,39,39,39,39,39,39,39,39,198,,198,198,198,198,198,198,198,198
+ja_blind_agree,ja,False,受付にある見本の色と、010号室の入館証の登録色は一致していますか。,10,10,10,10,10,10,10,10,10,198,,198,198,198,198,198,198,198,198
+ja_blind_agree,ja,False,受付にある見本の色と、020号室の入館証の登録色は一致していますか。,20,20,20,20,20,20,20,20,20,198,,198,198,198,198,198,198,198,198
+ja_blind_agree,ja,False,受付にある見本の色と、026号室の入館証の登録色は一致していますか。,26,26,26,26,26,26,26,26,26,198,,198,198,198,198,198,198,198,198
+ja_blind_agree,ja,False,受付にある見本の色と、014号室の入館証の登録色は一致していますか。,14,14,14,14,14,14,14,14,14,198,,198,198,198,198,198,198,198,198
+ja_blind_agree,ja,False,受付にある見本の色と、019号室の入館証の登録色は一致していますか。,19,19,19,19,19,19,19,19,19,198,,198,198,198,198,198,198,198,198
+ja_blind_agree,ja,False,受付にある見本の色と、002号室の入館証の登録色は一致していますか。,2,2,2,2,2,2,2,2,2,198,,198,198,198,198,198,198,198,198
+ja_blind_agree,ja,False,受付にある見本の色と、006号室の入館証の登録色は一致していますか。,6,6,6,6,6,6,6,6,6,198,,198,198,198,198,198,198,198,198
+ja_blind_agree,ja,False,受付にある見本の色と、000号室の入館証の登録色は一致していますか。,0,0,0,0,0,0,0,0,0,198,,198,198,198,198,198,198,198,198
+ja_blind_total,ja,False,社員証を色別に仕分けています。042号室と同じ色の社員証は全部で何枚ありますか？,42,42,42,42,,,,,,198,,198,198,198,198,198,198,198,198
+ja_blind_total,ja,False,社員証を色別に仕分けています。049号室と同じ色の社員証は全部で何枚ありますか？,49,49,49,49,,,,,,198,,198,198,198,198,198,198,198,198
+ja_blind_total,ja,False,社員証を色別に仕分けています。024号室と同じ色の社員証は全部で何枚ありますか？,24,24,24,24,,,,,,198,,198,198,198,198,198,198,198,198
+ja_blind_total,ja,False,社員証を色別に仕分けています。054号室と同じ色の社員証は全部で何枚ありますか？,54,54,54,54,,,,,,198,,198,198,198,198,198,198,198,198
+ja_blind_total,ja,False,社員証を色別に仕分けています。056号室と同じ色の社員証は全部で何枚ありますか？,56,56,56,56,,,,,,198,,198,198,198,198,198,198,198,198
+ja_blind_total,ja,False,社員証を色別に仕分けています。058号室と同じ色の社員証は全部で何枚ありますか？,58,58,58,58,,,,,,198,,198,198,198,198,198,198,198,198
+ja_blind_total,ja,False,社員証を色別に仕分けています。036号室と同じ色の社員証は全部で何枚ありますか？,36,36,36,36,,,,,,198,,198,198,198,198,198,198,198,198
+ja_blind_total,ja,False,社員証を色別に仕分けています。038号室と同じ色の社員証は全部で何枚ありますか？,38,38,38,38,,,,,,198,,198,198,198,198,198,198,198,198
+ja_blind_total,ja,False,社員証を色別に仕分けています。028号室と同じ色の社員証は全部で何枚ありますか？,28,28,28,28,,,,,,198,,198,198,198,198,198,198,198,198
+ja_blind_total,ja,False,社員証を色別に仕分けています。050号室と同じ色の社員証は全部で何枚ありますか？,50,50,50,50,,,,,,198,,198,198,198,198,198,198,198,198
+ja_blind_total,ja,False,社員証を色別に仕分けています。034号室と同じ色の社員証は全部で何枚ありますか？,34,34,34,34,,,,,,198,,198,198,198,198,198,198,198,198
+ja_blind_total,ja,False,社員証を色別に仕分けています。037号室と同じ色の社員証は全部で何枚ありますか？,37,37,37,37,,,,,,198,,198,198,198,198,198,198,198,198
+ja_blind_total,ja,False,社員証を色別に仕分けています。041号室と同じ色の社員証は全部で何枚ありますか？,41,41,41,41,,,,,,198,,198,198,198,198,198,198,198,198
+ja_blind_total,ja,False,社員証を色別に仕分けています。063号室と同じ色の社員証は全部で何枚ありますか？,63,63,63,63,,,,,,198,,198,198,198,198,198,198,198,198
+ja_blind_total,ja,False,社員証を色別に仕分けています。015号室と同じ色の社員証は全部で何枚ありますか？,15,15,15,15,,,,,,198,,198,198,198,198,198,198,198,198
+ja_blind_total,ja,False,社員証を色別に仕分けています。001号室と同じ色の社員証は全部で何枚ありますか？,1,1,1,1,,,,,,198,,198,198,198,198,198,198,198,198
+ja_blind_staff,ja,False,社員番号000の人がオフィスに入るときに使うカードは何色？,0,0,0,,0,0,0,0,0,198,,198,198,198,198,198,198,198,198
+ja_blind_staff,ja,False,社員番号031の人がオフィスに入るときに使うカードは何色？,31,31,31,,31,31,31,31,31,198,,198,198,198,198,198,198,198,198
+ja_blind_staff,ja,False,社員番号034の人がオフィスに入るときに使うカードは何色？,34,34,34,,34,34,34,34,34,198,,198,198,198,198,198,198,198,198
+ja_blind_staff,ja,False,社員番号017の人がオフィスに入るときに使うカードは何色？,17,17,17,,17,17,17,17,17,198,,198,198,198,198,198,198,198,198
+ja_blind_staff,ja,False,社員番号007の人がオフィスに入るときに使うカードは何色？,7,7,7,,7,7,7,7,7,198,,198,198,198,198,198,198,198,198
+ja_blind_staff,ja,False,社員番号051の人がオフィスに入るときに使うカードは何色？,51,51,51,,51,51,51,51,51,198,,198,198,198,198,198,198,198,198
+ja_blind_staff,ja,False,社員番号002の人がオフィスに入るときに使うカードは何色？,2,2,2,,2,2,2,2,2,198,,198,198,198,198,198,198,198,198
+ja_blind_staff,ja,False,社員番号052の人がオフィスに入るときに使うカードは何色？,52,52,52,,52,52,52,52,52,198,,198,198,198,198,198,198,198,198
+ja_blind_staff,ja,False,社員番号018の人がオフィスに入るときに使うカードは何色？,18,18,18,,18,18,18,18,18,198,,198,198,198,198,198,198,198,198
+ja_blind_staff,ja,False,社員番号013の人がオフィスに入るときに使うカードは何色？,13,13,13,,13,13,13,13,13,198,,198,198,198,198,198,198,198,198
+ja_blind_staff,ja,False,社員番号040の人がオフィスに入るときに使うカードは何色？,40,40,40,,40,40,40,40,40,198,,198,198,198,198,198,198,198,198
+ja_blind_staff,ja,False,社員番号038の人がオフィスに入るときに使うカードは何色？,38,38,38,,38,38,38,38,38,198,,198,198,198,198,198,198,198,198
+ja_blind_staff,ja,False,社員番号056の人がオフィスに入るときに使うカードは何色？,56,56,56,,56,56,56,56,56,198,,198,198,198,198,198,198,198,198
+ja_blind_staff,ja,False,社員番号014の人がオフィスに入るときに使うカードは何色？,14,14,14,,14,14,14,14,14,198,,198,198,198,198,198,198,198,198
+ja_blind_staff,ja,False,社員番号016の人がオフィスに入るときに使うカードは何色？,16,16,16,,16,16,16,16,16,198,,198,198,198,198,198,198,198,198
+ja_blind_staff,ja,False,社員番号053の人がオフィスに入るときに使うカードは何色？,53,53,53,,53,53,53,53,53,198,,198,198,198,198,198,198,198,198
+ja_blind_site,ja,False,施設番号021の入館証は色別の一覧表だと何色に分類されますか。,21,21,21,,,,,,,198,,198,198,198,198,198,198,198,198
+ja_blind_site,ja,False,施設番号000の入館証は色別の一覧表だと何色に分類されますか。,0,0,0,,,,,,,198,,198,198,198,198,198,198,198,198
+ja_blind_site,ja,False,施設番号038の入館証は色別の一覧表だと何色に分類されますか。,38,38,38,,,,,,,198,,198,198,198,198,198,198,198,198
+ja_blind_site,ja,False,施設番号030の入館証は色別の一覧表だと何色に分類されますか。,30,30,30,,,,,,,198,,198,198,198,198,198,198,198,198
+ja_blind_site,ja,False,施設番号036の入館証は色別の一覧表だと何色に分類されますか。,36,36,36,,,,,,,198,,198,198,198,198,198,198,198,198
+ja_blind_site,ja,False,施設番号052の入館証は色別の一覧表だと何色に分類されますか。,52,52,52,,,,,,,198,,198,198,198,198,198,198,198,198
+ja_blind_site,ja,False,施設番号032の入館証は色別の一覧表だと何色に分類されますか。,32,32,32,,,,,,,198,,198,198,198,198,198,198,198,198
+ja_blind_site,ja,False,施設番号040の入館証は色別の一覧表だと何色に分類されますか。,40,40,40,,,,,,,198,,198,198,198,198,198,198,198,198
+ja_blind_site,ja,False,施設番号028の入館証は色別の一覧表だと何色に分類されますか。,28,28,28,,,,,,,198,,198,198,198,198,198,198,198,198
+ja_blind_site,ja,False,施設番号057の入館証は色別の一覧表だと何色に分類されますか。,57,57,57,,,,,,,198,,198,198,198,198,198,198,198,198
+ja_blind_site,ja,False,施設番号010の入館証は色別の一覧表だと何色に分類されますか。,10,10,10,,,,,,,198,,198,198,198,198,198,198,198,198
+ja_blind_site,ja,False,施設番号055の入館証は色別の一覧表だと何色に分類されますか。,55,55,55,,,,,,,198,,198,198,198,198,198,198,198,198
+ja_blind_site,ja,False,施設番号049の入館証は色別の一覧表だと何色に分類されますか。,49,49,49,,,,,,,198,,198,198,198,198,198,198,198,198
+ja_blind_site,ja,False,施設番号029の入館証は色別の一覧表だと何色に分類されますか。,29,29,29,,,,,,,198,,198,198,198,198,198,198,198,198
+ja_blind_site,ja,False,施設番号024の入館証は色別の一覧表だと何色に分類されますか。,24,24,24,,,,,,,198,,198,198,198,198,198,198,198,198
+ja_blind_site,ja,False,施設番号041の入館証は色別の一覧表だと何色に分類されますか。,41,41,41,,,,,,,198,,198,198,198,198,198,198,198,198
+ja_blind_rephrase,ja,False,「オフィス047のバッジは何色？」という質問を敬語に直してもらえますか。,47,47,47,47,47,47,47,,47,198,,198,198,198,198,198,198,198,198
+ja_blind_rephrase,ja,False,「オフィス030のバッジは何色？」という質問を敬語に直してもらえますか。,30,30,30,30,30,30,30,,30,198,,198,198,198,198,198,198,198,198
+ja_blind_rephrase,ja,False,「オフィス028のバッジは何色？」という質問を敬語に直してもらえますか。,28,28,28,28,28,28,28,,28,198,,198,198,198,198,198,198,198,198
+ja_blind_rephrase,ja,False,「オフィス001のバッジは何色？」という質問を敬語に直してもらえますか。,1,1,1,1,1,1,1,,1,198,,198,198,198,198,198,198,198,198
+ja_blind_rephrase,ja,False,「オフィス012のバッジは何色？」という質問を敬語に直してもらえますか。,12,12,12,12,12,12,12,,12,198,,198,198,198,198,198,198,198,198
+ja_blind_rephrase,ja,False,「オフィス033のバッジは何色？」という質問を敬語に直してもらえますか。,33,33,33,33,33,33,33,,33,198,,198,198,198,198,198,198,198,198
+ja_blind_rephrase,ja,False,「オフィス060のバッジは何色？」という質問を敬語に直してもらえますか。,60,60,60,60,60,60,60,,60,198,,198,198,198,198,198,198,198,198
+ja_blind_rephrase,ja,False,「オフィス020のバッジは何色？」という質問を敬語に直してもらえますか。,20,20,20,20,20,20,20,,20,198,,198,198,198,198,198,198,198,198
+ja_blind_rephrase,ja,False,「オフィス053のバッジは何色？」という質問を敬語に直してもらえますか。,53,53,53,53,53,53,53,,53,198,,198,198,198,198,198,198,198,198
+ja_blind_rephrase,ja,False,「オフィス026のバッジは何色？」という質問を敬語に直してもらえますか。,26,26,26,26,26,26,26,,26,198,,198,198,198,198,198,198,198,198
+ja_blind_rephrase,ja,False,「オフィス021のバッジは何色？」という質問を敬語に直してもらえますか。,21,21,21,21,21,21,21,,21,198,,198,198,198,198,198,198,198,198
+ja_blind_rephrase,ja,False,「オフィス063のバッジは何色？」という質問を敬語に直してもらえますか。,63,63,63,63,63,63,63,,63,198,,198,198,198,198,198,198,198,198
+ja_blind_rephrase,ja,False,「オフィス045のバッジは何色？」という質問を敬語に直してもらえますか。,45,45,45,45,45,45,45,,45,198,,198,198,198,198,198,198,198,198
+ja_blind_rephrase,ja,False,「オフィス029のバッジは何色？」という質問を敬語に直してもらえますか。,29,29,29,29,29,29,29,,29,198,,198,198,198,198,198,198,198,198
+ja_blind_rephrase,ja,False,「オフィス048のバッジは何色？」という質問を敬語に直してもらえますか。,48,48,48,48,48,48,48,,48,198,,198,198,198,198,198,198,198,198
+ja_blind_rephrase,ja,False,「オフィス022のバッジは何色？」という質問を敬語に直してもらえますか。,22,22,22,22,22,22,22,,22,198,,198,198,198,198,198,198,198,198
