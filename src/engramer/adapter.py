@@ -18,7 +18,9 @@ from safetensors.numpy import save_file
 from ._fit import count_transitions, fit_logits
 
 if TYPE_CHECKING:
-    from transformers import LogitsProcessor, PreTrainedTokenizerBase
+    from transformers import LogitsProcessor, PreTrainedModel, PreTrainedTokenizerBase
+
+    from .lora import LoraExport
 
 _FILENAME = "engramer.safetensors"
 
@@ -174,6 +176,41 @@ class EngramAdapter:
         if tokenizer is not None:
             self._check_tokenizer(tokenizer)
         return EngramLogitsProcessor(self, strength)
+
+    def save_lora_pretrained(
+        self,
+        directory: str | Path,
+        model: PreTrainedModel,
+        *,
+        tokenizer: PreTrainedTokenizerBase | None = None,
+        calibration_ids: Sequence[Sequence[int]] | None = None,
+        rank: int = 8,
+        strength: float = 1.0,
+        ridge: float = 1e-3,
+        max_contexts: int = 256,
+        batch_size: int = 16,
+    ) -> LoraExport:
+        """Approximate memory logits with a standalone PEFT LoRA on the output head.
+
+        Pass an unadapted causal LM. Each unpadded calibration prompt contributes
+        its final position. By default, sample stored suffixes deterministically.
+        The result reports the effective rank, sample size and relative fit error.
+        """
+        if tokenizer is not None:
+            self._check_tokenizer(tokenizer)
+        from .lora import export_lora
+
+        return export_lora(
+            self,
+            Path(directory),
+            model,
+            calibration_ids,
+            rank,
+            strength,
+            ridge,
+            max_contexts,
+            batch_size,
+        )
 
     def save_pretrained(self, directory: str | Path) -> None:
         """Save just the adapter. The config travels inside the safetensors file."""

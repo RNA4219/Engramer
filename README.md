@@ -1,8 +1,13 @@
 # Engramer
 
-トークン列を CPU で学習し、Hugging Face Transformers の `generate()` に次トークンの補正を追加します。直前の N トークンをキーにした記憶と、**L1 正則化付き多クラスロジスティック回帰**を使います。学習にベースモデルの重み、逆伝播、GPU は不要です。
+トークン列を CPU で学習し、Hugging Face Transformers の `generate()` に次トークンの補正を追加します。直前の N トークンをキーにした記憶と、**L1 正則化付き多クラスロジスティック回帰**を使います。記憶の学習にベースモデルの重み、逆伝播、GPU は不要です。
 
-[DeepSeek の Engram 論文](https://arxiv.org/abs/2601.07372) の N-gram 検索に着想を得た独自の生成アダプターです。原論文は Transformer 内部で記憶埋め込みを統合します。Engramer は出力スコアに [LogitsProcessor](https://huggingface.co/docs/transformers/en/internal/generation_utils#transformers.LogitsProcessor) で補正を加えます。PEFT / LoRA 用の `PeftModel.from_pretrained()` や `model.load_adapter()` には非対応です。
+[DeepSeek の Engram 論文](https://arxiv.org/abs/2601.07372) の N-gram 検索に着想を得た生成アダプターです。次の 2 通りで使えます。
+
+| 目的 | 適用方法 | 推論時の挙動 |
+| --- | --- | --- |
+| N-gram の完全一致を保つ、既存の LoRA と併用する | [LogitsProcessor](https://huggingface.co/docs/transformers/en/internal/generation_utils#transformers.LogitsProcessor) | 一致した文脈だけを補正 |
+| [標準 PEFT LoRA として使う](#peft--lora) | `save_lora_pretrained()` で変換し、`PeftModel.from_pretrained()` または `model.load_adapter()` で読み込む | 出力層の低ランク行列で近似。推論時は Engramer 不要 |
 
 ## 試す
 
@@ -34,6 +39,98 @@ python examples/train.py facts.txt ./memory \
 ```
 
 保存先の `engramer.safetensors` に設定、語彙ハッシュ、文脈と非ゼロ係数が入ります。ベースモデルの重みは含みません。トークン列から学習文の一部を復元できるため、機密データで作ったアダプターは慎重に扱ってください。
+
+## PEFT / LoRA
+
+### 学習済みの記憶を標準 LoRA に変換する
+
+上で作った `./memory` を使います。変換には推論時と同じベースモデルの重みが必要です。既存のアダプターを付ける前のモデルを指定します。
+
+```bash
+python -m pip install -e '.[peft]'
+python examples/export_lora.py ./memory ./lora \
+  --model HuggingFaceTB/SmolLM2-135M --rank 8 \
+  --try-prompt 'The mascot of Blue Mountain is a'
+```
+
+出力は [PEFT 形式](https://huggingface.co/docs/peft/en/developer_guides/checkpoint) の `adapter_config.json` と `adapter_model.safetensors` です。後者は出力層の LoRA 行列 A と B だけを含みます。`--try-prompt` は保存した LoRA を PEFT で再読込して生成します。
+
+上記の 1 文から得た 26 文脈を CPU で変換した例です。モデル読込と生成は変換時間に含みません。
+
+| Transformers / PEFT | 変換時間 | 補正の相対誤差 | 生成された続き |
+| --- | ---: | ---: | --- |
+| 4.57.6 / 0.18.1 | 0.608 秒 | 0.73% | `penguin. Blue` |
+| 5.27.1 / 0.22.0 | 0.816 秒 | 0.75% | `penguin. Blue` |
+
+どちらも最初の語は元の記憶と一致し、ピリオドの次のトークンは異なりました。変換時間はベースモデル、文脈数、入力長、実行環境で変わります。
+
+Python から変換する場合は以下を実行します。
+
+```python
+from transformers import AutoModelForCausalLM, AutoTokenizer
+from engramer import EngramAdapter
+
+model_id = "HuggingFaceTB/SmolLM2-135M"
+tokenizer = AutoTokenizer.from_pretrained(model_id)
+base = AutoModelForCausalLM.from_pretrained(model_id, use_safetensors=True)
+memory = EngramAdapter.from_pretrained("./memory", tokenizer=tokenizer)
+report = memory.save_lora_pretrained("./lora", base, rank=8)
+print(report.rank, report.contexts, report.relative_error)
+```
+
+推論環境では以下のコードだけで利用できます。
+
+```python
+from peft import PeftModel
+from transformers import AutoModelForCausalLM, AutoTokenizer
+
+model_id = "HuggingFaceTB/SmolLM2-135M"
+tokenizer = AutoTokenizer.from_pretrained(model_id)
+base = AutoModelForCausalLM.from_pretrained(model_id, use_safetensors=True)
+model = PeftModel.from_pretrained(base, "./lora").eval()
+inputs = tokenizer("The mascot of Blue Mountain is a", return_tensors="pt")
+ids = model.generate(**inputs, do_sample=False, max_new_tokens=3)
+print(tokenizer.decode(ids[0], skip_special_tokens=True))
+```
+
+Transformers の組み込み機能を使う場合は `PeftModel.from_pretrained` の行を `base.load_adapter("./lora")` と `model = base.eval()` に置き換えます。同じ記憶の `LogitsProcessor` も付けると補正が重複します。
+
+### 変換の仕組みと精度
+
+各プロンプトの最終位置で、出力層に入るベクトルを $X$、記憶が返す補正を $Y$ に並べます。ベースモデルの順伝播と低ランクのリッジ回帰で次の目的関数を最小化します。
+
+$$
+\min_{A,B}\ \|X A^\top B^\top - Y\|_F^2 + \lambda \|B A\|_F^2,\quad
+\lambda=\text{ridge}\cdot\|X\|_F^2/n.
+$$
+
+$n$ は変換に使う文脈数です。特異値分解で解くため逆伝播は行いません。補正が必要な出力列だけで回帰し、保存時に語彙全体に展開します。LoRA は入力ごとに働くため、未一致の文脈にも影響が出ます。
+
+- 既定では保存済みの文脈から最大 256 件を使用します。超過時はシード 0 で抽出し、警告します。`max_contexts` を増やすと対象が広がり、計算量も増えます。
+- `calibration_ids` にパディングなしのプロンプト ID 列を渡すと、指定した各プロンプトの**最後の位置**を使います。CLI では `--prompts prompts.txt` に 1 行 1 プロンプトで指定します。補正を抑えたい未一致の入力も混ぜると、補正 0 の例として扱います。
+- `rank` は既定 8 で、文脈数、隠れ次元、補正対象のトークン種類数が上限です。`strength` は補正倍率、`ridge` は正則化の強さで、既定値はそれぞれ 1 と 0.001 です。
+- `relative_error` は変換に用いた文脈上の相対誤差 $\|X A^\top B^\top - Y\|_F / \|Y\|_F$ です。未知の入力での生成精度は別途検証してください。
+- 対象は線形の出力層を持つデコーダー専用の causal LM です。入力埋め込みと出力層が重みを共有するモデルでは [PEFT の警告](https://huggingface.co/docs/peft/en/package_reference/lora#weight-tying) が出る場合があります。入力埋め込みへの影響を避けるため、LoRA をマージせずに使ってください。
+
+### 手持ちの LoRA に N-gram の完全一致補正を追加する
+
+すでに学習した別の LoRA には、元の記憶を生成時に組み合わせられます。LoRA の再学習や変換は不要です。次の例では上記の `inputs`、`tokenizer` と、まだアダプターを適用していない `base` を使います。
+
+```python
+from peft import PeftModel
+from engramer import EngramAdapter
+
+model = PeftModel.from_pretrained(base, "./existing-lora").eval()
+memory = EngramAdapter.from_pretrained("./memory", tokenizer=tokenizer)
+ids = model.generate(
+    **inputs,
+    max_new_tokens=16,
+    renormalize_logits=True,
+    logits_processor=[memory.logits_processor(strength=0.5)],
+)
+```
+
+## Engramer の使い方
 
 ### Python で生成する
 
