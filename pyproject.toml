@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "engramer"
-version = "0.3.0"
+version = "0.02"
 description = "Fit sparse n-gram logistic memory for Hugging Face text generation on CPU"
 readme = "README.md"
 requires-python = ">=3.10"

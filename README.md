@@ -1,4 +1,4 @@
-# Engramer
+# Engramer — ver.0.02
 
 English · [日本語](README.ja.md) · [Research paper](paper/README.md) · [Benchmarks and raw results](benchmarks/README.md)
 
@@ -11,6 +11,162 @@ Engramer learns sparse next-token corrections from text on a CPU. It fits an L1-
 | Deploy in a PEFT runtime | `EngramAdapter.save_lora_pretrained()` | Fits an approximate output-head LoRA with no backpropagation. Inference works without Engramer. |
 
 The sparse fit needs only a tokenizer or token IDs. Semantic matching uses a separate frozen encoder. LoRA export needs a forward pass over calibration inputs with the base model. The [Engram paper](https://arxiv.org/abs/2601.07372) inspired the suffix lookup. Engramer applies corrections to output logits and leaves the Transformer's internal layers unchanged.
+
+## Release ver.0.02: optional adaptation and disk-backed memory
+
+The original API and safetensors format remain supported. The new features are
+opt-in. The display version is **ver.0.02** (Python package tooling normalizes
+`0.02` to `0.2`; this sorts below the former 0.3.0 package, so install from the
+desired Git revision explicitly).
+
+### Frozen-model residual memory
+
+```python
+memory = EngramAdapter.fit_texts(docs, tok, model=model, batch_size=16)
+```
+
+With `model=`, each distinct suffix is scored by the frozen causal LM **in
+isolation**. Fit the sparse residual to that distribution instead of a uniform
+reference. The output vocabulary must equal the tokenizer size. This is not
+training on arbitrary full-prefix per-example offsets. The memory is intended
+for the same model/tokenizer used to fit it. Longer prefixes may have different
+base logits; empty rows still fall back to shorter informative suffixes. No
+backpropagation, but the forward passes can dominate build time. Omit `model`
+for the original fast CPU-only objective.
+
+### Supervised routing confidence
+
+```python
+from engramer import ConfidenceGate
+
+# Separate labeled examples, not the prototype aliases or evaluation queries.
+gate = ConfidenceGate.fit(
+    index,
+    ["Which badge colour applies to office 042?", "What is the rent for office 043?"],
+    [0, None],
+    ridge=0.01,
+)
+gate.save_pretrained("./memory")
+gate = ConfidenceGate.from_pretrained("./memory")
+processor = index.logits_processor(memory, inputs.input_ids, tokenizer=tok, gate=gate)
+```
+
+The example assumes both candidates are eligible; fitting requires both correct
+and incorrect eligible routes. The learned sigmoid uses cosine, gap, competing
+score and bucket size (plus intercept). A missing numeric bucket, tied or
+negative winner remains rejected. The gate replaces fixed cosine/margin
+cutoffs; its probability threshold defaults to 0.5. Calibrate on independent
+representative queries and tune the threshold for your risk tolerance. It does
+not guarantee safe decisions, particularly for negation or competing entity
+types. Do not combine a rejected semantic route with unconditional suffix lookup.
+
+### Protected PEFT export
+
+```python
+report = memory.save_lora_pretrained(
+    "./protected-lora",
+    model,
+    rank=8,
+    calibration_ids=edit_prompts,
+    protection_ids=unrelated_prompts,
+    protection_weight=10.0,
+)
+print(report.relative_error, report.protection_rms)
+```
+
+Both prompt lists contain unpadded token ID sequences and must be disjoint.
+Protection minimizes squared additive score changes on the supplied control
+activations, using all supplied protection examples and preserving the original
+ridge scale. The returned RMS is over protected positions and the full output
+vocabulary. The standalone PEFT adapter contains no retrieval or gate.
+Protection trades off recall and interference; it is not a guarantee of
+preserved knowledge. Do not merge into tied embeddings.
+
+### SSD storage and online learning
+
+```python
+from engramer import SSDMemory, OnlineMemory
+
+memory.save_ssd_pretrained("/path/on/ssd/static-memory")
+with SSDMemory.from_pretrained(
+    "/path/on/ssd/static-memory", tokenizer=tok, cache_mib=8
+) as disk:
+    out = model.generate(**inputs, logits_processor=[disk.logits_processor()], max_new_tokens=1)
+
+# Create once, then reopen with OnlineMemory.from_pretrained(path).
+with OnlineMemory.create(
+    "/path/on/ssd/live-memory", vocab_size=len(tok), tokenizer=tok
+) as live:
+    live.update_texts(["The badge for office 042 is green"], tok)
+    live.update_texts(["The badge for office 043 is red"], tok)
+    out = model.generate(**inputs, logits_processor=[live.logits_processor()], max_new_tokens=1)
+```
+
+SQLite stores indexed binary suffix keys and sparse coefficients, with bounded
+SQLite page cache and no eager loading of all rows. OS filesystem caching is
+separate. The database can reside on SSD, HDD or any local filesystem supporting
+SQLite locking; physical SSD performance is deployment-specific. Static
+conversion starts from an in-memory adapter. Online memory additionally stores
+raw transition counts, retaining even below-threshold rows. Each update counts
+complete documents, refits only changed suffixes with the **uniform-reference**
+objective, and commits atomically. It is equivalent to a batch fit of accumulated
+documents (up to numerical precision). Updates do not cross document boundaries;
+there is no deletion/forgetting or residual-LM online mode yet. Use one writer
+and separate connections per reader/worker; reopen readers to refresh metadata.
+A chunk's counts live in RAM during update, so use bounded chunks. Do not share
+an active database file without a consistent SQLite backup. SSDMemory supports
+generation and PromptIndex routing, not direct PEFT export.
+
+### Experimental intermediate-layer insertion
+
+```python
+from engramer import intermediate_memory
+
+# SmolLM2 example: zero-indexed decoder layer 14.
+with intermediate_memory(model, memory, model.model.layers[14], strength=0.1):
+    out = model.generate(**inputs, use_cache=False, max_new_tokens=1)
+```
+
+The context manager inserts retrieval-conditioned hidden-state corrections at
+the chosen decoder block, using a ridge projection through the selected frozen
+output-head rows. It supports RAM or SSD memory, and removes hooks on exit.
+This is an experimental proxy, **not** a learned Engram embedding layer or an
+exact output-logit correction. Only unpadded token inputs, no KV cache, matching
+hidden sizes, single-threaded inference; no concurrent forwards or training.
+Do not combine with the logit processor unless deliberately testing both.
+
+
+### ver.0.02 measured results
+
+SmolLM2-135M, CPU, three seeds, 64 synthetic associations per seed and 2,048
+WikiText test predictions. See [raw CSVs](benchmarks/results) and the
+[manuscript](paper/engramer.tex).
+
+| Method | Replay accuracy | Foil top-token change | Wiki top-token change | Wiki NLL |
+| --- | ---: | ---: | ---: | ---: |
+| Uniform lookup | 100% | 89.1% | 2.3% | 4.266 |
+| Residual lookup | 100% | 94.3% | 1.4% | 4.198 |
+| Residual LoRA, unprotected | 42.7% | 100% | 99.2% | 38.116 |
+| Residual LoRA, protected | 21.4% | 100% | 32.1% | 5.094 |
+
+Base Wiki NLL: 4.182. The mean fit time was 0.119 s for uniform lookup and
+8.003 s for residual lookup (excluding backbone loading). Fixed semantic routing
+achieved 75% new-template accuracy and 50% negative acceptance; the learned gate
+achieved 100% and 66.7%, respectively. **Higher recall did not mean better
+adversarial selectivity.**
+
+| Storage (116,735 rows) | File size | Open time | Mean lookup |
+| --- | ---: | ---: | ---: |
+| RAM safetensors | 4.01 MiB | 0.351 s | 2.24 µs |
+| SQLite, 4 MiB cache | 3.66 MiB | 0.007 s | 14.27 µs |
+
+All 2,000 mixed hit/miss lookups matched. Local filesystem with OS caching;
+physical SSD hardware was not verified. Eight online updates of 64 documents
+took 0.074 s including creation, and matched all 64 batch-fit prompts after
+reopening. Experimental last-block insertion (layer 29, strength 10, seed 11)
+achieved 87.5% replay and 62.5% foil changes; midpoint insertion at layer 14
+achieved 0% replay at all tested strengths.
+
 
 ## Quick start
 

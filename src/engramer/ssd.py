@@ -1,0 +1,238 @@
+"""Read-only on-disk suffix lookup with bounded SQLite page cache."""
+
+from __future__ import annotations
+
+import json
+import os
+import sqlite3
+from dataclasses import asdict
+from operator import index
+from pathlib import Path
+from tempfile import NamedTemporaryFile
+
+import numpy as np
+
+from .adapter import EngramAdapter, _Config, _vocab_hash
+
+_FILE = "engramer.sqlite3"
+
+
+def _key(ids):
+    return np.asarray(ids, dtype="<i4").tobytes()
+
+
+def save_ssd(adapter, directory):
+    path = Path(directory)
+    path.mkdir(parents=True, exist_ok=True)
+    with NamedTemporaryFile(dir=path, delete=False) as temporary:
+        tmp = temporary.name
+    try:
+        db = sqlite3.connect(tmp)
+        try:
+            with db:
+                db.execute(
+                    "CREATE TABLE memory (key BLOB PRIMARY KEY, tokens BLOB NOT NULL, weights BLOB NOT NULL) WITHOUT ROWID"
+                )
+                db.execute("CREATE TABLE metadata (config TEXT, contexts INTEGER, nnz INTEGER)")
+                db.execute(
+                    "INSERT INTO metadata VALUES (?, ?, ?)",
+                    (json.dumps(asdict(adapter.config)), adapter.num_contexts, adapter.nnz),
+                )
+
+                def rows():
+                    for key, row in adapter._index.items():
+                        sl = slice(adapter._offsets[row], adapter._offsets[row + 1])
+                        yield (
+                            _key(key),
+                            adapter._tokens[sl].astype("<i4").tobytes(),
+                            adapter._weights[sl].astype("<f4").tobytes(),
+                        )
+
+                db.executemany("INSERT INTO memory VALUES (?, ?, ?)", rows())
+        finally:
+            db.close()
+        os.replace(tmp, path / _FILE)
+    finally:
+        if os.path.exists(tmp):
+            os.unlink(tmp)
+
+
+class SSDMemory:
+    """Local read-only memory; one connection per worker, close when finished."""
+
+    def __init__(self, directory, *, tokenizer=None, cache_mib=8):
+        if type(cache_mib) is not int or cache_mib < 1:
+            raise ValueError("cache_mib must be a positive integer")
+        path = (Path(directory) / _FILE).resolve()
+        self._db = sqlite3.connect(path.as_uri() + "?mode=ro", uri=True)
+        try:
+            self._db.execute(f"PRAGMA cache_size={-1024 * cache_mib}")
+            self._db.execute("PRAGMA mmap_size=0")
+            self._db.execute("PRAGMA trusted_schema=OFF")
+            config, self.num_contexts, self.nnz = self._db.execute(
+                "SELECT config, contexts, nnz FROM metadata"
+            ).fetchone()
+            self.config = _Config(**json.loads(config))
+            if tokenizer is not None:
+                self._check_tokenizer(tokenizer)
+        except BaseException:
+            self.close()
+            raise
+
+    _check_tokenizer = EngramAdapter._check_tokenizer
+    logits_processor = EngramAdapter.logits_processor
+
+    @classmethod
+    def from_pretrained(cls, directory, **kwargs):
+        return cls(directory, **kwargs)
+
+    def lookup(self, ids):
+        suffix = tuple(map(index, ids[-self.config.max_order :]))
+        for order in range(len(suffix), self.config.min_order - 1, -1):
+            if any(t < 0 or t >= self.config.vocab_size for t in suffix[-order:]):
+                continue
+            row = self._db.execute(
+                "SELECT tokens, weights FROM memory WHERE key=?", (_key(suffix[-order:]),)
+            ).fetchone()
+            if row is not None:
+                tokens = np.frombuffer(row[0], dtype="<i4")
+                weights = np.frombuffer(row[1], dtype="<f4")
+                if (
+                    len(tokens) != len(weights)
+                    or not np.isfinite(weights).all()
+                    or np.any(tokens < 0)
+                    or np.any(tokens >= self.config.vocab_size)
+                ):
+                    raise ValueError("invalid SSD memory row")
+                return dict(zip(tokens.tolist(), weights.tolist()))
+        return {}
+
+    def close(self):
+        self._db.close()
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *exc):
+        self.close()
+
+
+class OnlineMemory(SSDMemory):
+    """Incremental uniform-reference L1 fit on SQLite, with exact count accumulation.
+
+    Each update consumes complete independent documents. Changes become visible
+    atomically on commit. Use one writer per database and separate read connections.
+    """
+
+    @classmethod
+    def create(
+        cls,
+        directory,
+        *,
+        vocab_size,
+        min_order=2,
+        max_order=5,
+        l1=0.05,
+        min_count=1,
+        cache_mib=8,
+        tokenizer=None,
+    ):
+        if tokenizer is not None and len(tokenizer) != vocab_size:
+            raise ValueError("tokenizer vocabulary size mismatch")
+        cfg = _Config(
+            vocab_size,
+            min_order,
+            max_order,
+            float(l1),
+            min_count,
+            None if tokenizer is None else _vocab_hash(tokenizer),
+        )
+        path = Path(directory)
+        path.mkdir(parents=True, exist_ok=True)
+        file = path / _FILE
+        # Exclusive creation: never overwrite a previously trained memory.
+        with file.open("xb"):
+            pass
+        db = sqlite3.connect(file)
+        try:
+            with db:
+                db.execute(
+                    "CREATE TABLE memory (key BLOB PRIMARY KEY, tokens BLOB NOT NULL, weights BLOB NOT NULL) WITHOUT ROWID"
+                )
+                db.execute("CREATE TABLE metadata (config TEXT, contexts INTEGER, nnz INTEGER)")
+                db.execute("INSERT INTO metadata VALUES (?,0,0)", (json.dumps(asdict(cfg)),))
+                db.execute(
+                    "CREATE TABLE counts (key BLOB, token INTEGER, count INTEGER NOT NULL, PRIMARY KEY(key,token)) WITHOUT ROWID"
+                )
+        finally:
+            db.close()
+        return cls(directory, cache_mib=cache_mib)
+
+    def __init__(self, directory, *, tokenizer=None, cache_mib=8):
+        super().__init__(directory, tokenizer=tokenizer, cache_mib=cache_mib)
+        self.close()
+        self._db = sqlite3.connect(
+            (Path(directory) / _FILE).resolve().as_uri() + "?mode=rw", uri=True
+        )
+        try:
+            self._db.execute(f"PRAGMA cache_size={-1024 * cache_mib}")
+            self._db.execute("PRAGMA trusted_schema=OFF")
+            self._db.execute("SELECT count FROM counts LIMIT 1")
+        except BaseException:
+            self.close()
+            raise
+
+    def update(self, sequences):
+        """Accumulate counts and refit only affected suffixes; no replay corpus required."""
+        from ._fit import count_transitions, fit_logits
+
+        table = count_transitions(
+            sequences, self.config.vocab_size, self.config.min_order, self.config.max_order
+        )
+        with self._db:
+            self._db.execute("BEGIN IMMEDIATE")
+            contexts, nnz = self._db.execute("SELECT contexts, nnz FROM metadata").fetchone()
+            for key, counts in table.items():
+                blob = _key(key)
+                self._db.executemany(
+                    "INSERT INTO counts VALUES (?,?,?) ON CONFLICT(key,token) DO UPDATE SET count=count+excluded.count",
+                    [(blob, t, c) for t, c in counts.items()],
+                )
+                old = self._db.execute(
+                    "SELECT length(tokens)/4 FROM memory WHERE key=?", (blob,)
+                ).fetchone()
+                if old:
+                    contexts -= 1
+                    nnz -= old[0]
+                pairs = self._db.execute(
+                    "SELECT token,count FROM counts WHERE key=? ORDER BY token", (blob,)
+                ).fetchall()
+                tokens, frequencies = np.array(pairs, dtype=np.int64).T
+                if frequencies.sum() >= self.config.min_count:
+                    weights = fit_logits(
+                        frequencies,
+                        np.array([0, len(tokens)]),
+                        self.config.vocab_size,
+                        self.config.l1,
+                    )
+                    keep = weights != 0
+                    if keep.any():
+                        self._db.execute(
+                            "INSERT OR REPLACE INTO memory VALUES (?,?,?)",
+                            (blob, _key(tokens[keep]), weights[keep].astype("<f4").tobytes()),
+                        )
+                        contexts += 1
+                        nnz += int(keep.sum())
+                        continue
+                self._db.execute("DELETE FROM memory WHERE key=?", (blob,))
+            self._db.execute("UPDATE metadata SET contexts=?,nnz=?", (contexts, nnz))
+        self.num_contexts, self.nnz = contexts, nnz
+        return self
+
+    def update_texts(self, texts, tokenizer):
+        if isinstance(texts, str):
+            raise TypeError("pass a collection of documents")
+        self._check_tokenizer(tokenizer)
+        return self.update(
+            tokenizer(text, add_special_tokens=False)["input_ids"] for text in texts
+        )

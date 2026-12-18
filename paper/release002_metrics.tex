@@ -1,0 +1,40 @@
+\subsection{Results}
+\begingroup\smalltable
+\begin{tabular}{lrrrr}\toprule
+Method & Recall (\%) & Foil flip (\%) & Wiki flip (\%) & Wiki NLL \\ \midrule
+Uniform memory & 100.0 & 89.1 & 2.3 & 4.266 \\
+Residual memory & 100.0 & 94.3 & 1.4 & 4.198 \\
+Uniform LoRA & 52.1 & 100.0 & 99.4 & 43.675 \\
+Uniform LoRA, protected & 31.2 & 100.0 & 40.5 & 5.581 \\
+Residual LoRA & 42.7 & 100.0 & 99.2 & 38.116 \\
+Residual LoRA, protected & 21.4 & 100.0 & 32.1 & 5.094 \\
+\bottomrule\end{tabular}\endgroup
+\par Three seeds; same SmolLM2 and WikiText-2 test slice as before. Protection uses 128 training-split anchors, $\beta=10$, rank 8. Lower natural-text interference comes at a substantial replay cost. The base NLL is 4.1825. Residual lookup improves natural-text loss relative to uniform memory, but worsens attribute-foil flips.
+Mean fit times (excluding model load) were 0.119 s for uniform memory and 8.003 s for residual memory. These are small edit workloads, not a large-corpus residual speed claim.
+\subsubsection{Held-out wording and adversarial queries}
+\begingroup\smalltable\begin{tabular}{lrrr}\toprule
+Router & Positive accuracy (\%) & Negative accepted (\%) & Negative flip (\%) \\ \midrule
+fixed & 75.0 & 50.0 & 48.6 \\
+gate & 100.0 & 66.7 & 65.3 \\
+\bottomrule\end{tabular}\endgroup
+\par Four positive and six negative new wording families, 64 IDs, three assignments. Gate supervision comes from the earlier holdout templates; the test template text does not train the gate. Routing decisions are identical across assignments. The learned gate trades precision for recall and is not a successful reduction in adversarial false acceptance.
+\subsubsection{Disk-backed storage and incremental updates}
+\begingroup\smalltable\begin{tabular}{lrrrr}\toprule
+Backend & MiB & Save (s) & Open (s) & Lookup ($\mu$s) \\ \midrule
+ram & 4.01 & 0.069 & 0.351 & 2.24 \\
+ssd & 3.66 & 0.522 & 0.007 & 14.27 \\
+\bottomrule\end{tabular}\endgroup
+\par 32,768 synthetic tokens, 116,735 context rows, 2000 mixed valid hits and unseen-key misses. SQLite cache 4 MiB; local filesystem and warm OS cache, not certified physical SSD throughput. All queried results matched RAM.
+Eight online transactions for 64 documents took 0.074 s including creation, versus 0.012 s for RAM batch fit. All 64 final prompt lookups matched the batch result after reopening.
+\subsubsection{Intermediate-layer intervention (exploratory)}
+\begingroup\smalltable\begin{tabular}{lrrrrr}\toprule
+Block & Strength & Recall (\%) & Foil flip (\%) & Wiki flip (\%) & Wiki NLL \\ \midrule
+base & 0 & 0.0 & 0.0 & 0.0 & 4.182 \\
+14 & 0.1 & 0.0 & 0.0 & 0.0 & 4.183 \\
+29 & 0.1 & 0.0 & 0.0 & 0.0 & 4.183 \\
+14 & 1 & 0.0 & 0.0 & 0.2 & 4.183 \\
+29 & 1 & 0.0 & 0.0 & 0.1 & 4.184 \\
+14 & 10 & 0.0 & 3.1 & 1.7 & 4.187 \\
+29 & 10 & 87.5 & 62.5 & 1.0 & 4.201 \\
+\bottomrule\end{tabular}\endgroup
+\par Seed 11 only. Strengths 1 and 10 were added after observing the 0.1 run. A layer insertion API is feasible, but the proxy does not guarantee recall or locality and the sweep is exploratory. No comparison with the internal Engram layer is claimed.

@@ -16,3 +16,11 @@ paper/*.out
 paper/*.pdf
 paper/*.fls
 paper/*.fdb_latexmk
+
+# Local disk memory may contain private training data
+*.sqlite3
+*.sqlite3-journal
+*.sqlite3-wal
+*.sqlite3-shm
+
+paper/metrics.tex

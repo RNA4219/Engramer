@@ -131,10 +131,15 @@ class PromptIndex:
             encoder,
         )
 
-    def match_many(self, texts, *, threshold=0.73, margin=0.05):
+    def match_many(self, texts, *, threshold=0.73, margin=0.05, gate=None):
         """Return a canonical prompt index or None for each query."""
         if not 0 <= threshold <= 1 or not 0 <= margin <= 2:
             raise ValueError("expected threshold in [0,1] and margin in [0,2]")
+        if gate is not None:
+            return [
+                winner if winner is not None and gate.probability(f) >= gate.threshold else None
+                for winner, f in self.candidates(texts)
+            ]
         queries = [_split(text) for text in texts]
         unique = list(dict.fromkeys(w for k, w in queries if k in self._buckets and w))
         if not unique:
@@ -160,6 +165,32 @@ class PromptIndex:
             )
         return matches
 
+    def candidates(self, texts):
+        """Return eligible owner and [bias, similarity, gap, competitor, log-count]."""
+        queries = [_split(text) for text in texts]
+        unique = list(dict.fromkeys(w for k, w in queries if k in self._buckets and w))
+        encoded = dict(zip(unique, _vectors(self.encoder, unique))) if unique else {}
+        results = []
+        for key, words in queries:
+            rows = self._buckets.get(key)
+            if not rows or not words:
+                results.append((None, None))
+                continue
+            scores = np.clip(self.vectors[rows] @ encoded[words], -1, 1)
+            owners = self.owners[rows]
+            best = int(scores.argmax())
+            winner, top = int(owners[best]), float(scores[best])
+            other = scores[owners != winner]
+            competitor = float(other.max()) if other.size else -1.0
+            gap = top - competitor
+            if winner < 0 or top <= 0 or gap <= 1e-7:
+                results.append((None, None))
+            else:
+                results.append(
+                    (winner, [1.0, top, gap, competitor, float(np.log1p(len(rows)))])
+                )
+        return results
+
     def match(self, text, **kwargs):
         return self.match_many([text], **kwargs)[0]
 
@@ -177,6 +208,7 @@ class PromptIndex:
         strength=1.0,
         threshold=0.73,
         margin=0.05,
+        gate=None,
     ):
         """Bind to a specific input batch. Only the first generated token receives a bias."""
         from .generation import PromptLogitsProcessor
@@ -193,7 +225,7 @@ class PromptIndex:
             texts = tokenizer.batch_decode(input_ids, skip_special_tokens=True)
         if isinstance(texts, str) or len(texts) != len(input_ids):
             raise ValueError("supply one query text per prompt")
-        matches = self.match_many(texts, threshold=threshold, margin=margin)
+        matches = self.match_many(texts, threshold=threshold, margin=margin, gate=gate)
         updates = {}
         for prompt, match in zip(input_ids.tolist(), matches):
             key = tuple(prompt)

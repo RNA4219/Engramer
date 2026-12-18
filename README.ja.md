@@ -1,6 +1,89 @@
-# Engramer
+# Engramer — ver.0.02
 
 [English](README.md) | 日本語
+
+## ver.0.02 の追加機能
+
+従来のAPIと safetensors は維持しています。新機能はすべて任意です。
+表記は **ver.0.02**（Pythonのバージョン規則では 0.2 に正規化され、
+旧 0.3.0 より小さいため、対象Gitリビジョンから明示的にインストールしてください）。
+
+- **残差学習**: `EngramAdapter.fit_texts(docs, tok, model=model)`。
+  凍結LLMで各サフィックス単体を予測し、基準分布へのL1残差を求めます。
+  基準モデルと語彙を揃えて使用してください。長い文脈への一般化は保証しません。
+- **信頼度ゲート**: `ConfidenceGate.fit(index, queries, owners, ridge=0.01)`。
+  正しい候補IDまたは対象外を示す `None` を教師とし、正・誤の有効候補が必要です。
+  `index.logits_processor(..., gate=gate)` で既存マッチ閾値を置換。
+  ゲートは保存・再ロード可能で、同点・未知の数値ID・負例勝者は拒否します。
+- **知識保護付きLoRA**: `memory.save_lora_pretrained(path, model,
+  calibration_ids=edit_ids, protection_ids=control_ids, protection_weight=10.0)`。
+  別々の編集・保護プロンプトを入力し、保護側のスコア変化を抑制します。
+  保護は保証ではなく、再現率とのトレードオフがあります。
+
+### SSD・オンライン学習
+
+```python
+from engramer import SSDMemory, OnlineMemory
+
+memory.save_ssd_pretrained("/path/on/ssd/static-memory")
+with SSDMemory.from_pretrained(
+    "/path/on/ssd/static-memory", tokenizer=tok, cache_mib=8
+) as disk:
+    out = model.generate(**inputs, logits_processor=[disk.logits_processor()], max_new_tokens=1)
+
+with OnlineMemory.create(
+    "/path/on/ssd/live-memory", vocab_size=len(tok), tokenizer=tok
+) as live:
+    live.update_texts(["The badge for office 042 is green"], tok)
+    live.update_texts(["The badge for office 043 is red"], tok)
+    out = model.generate(**inputs, logits_processor=[live.logits_processor()], max_new_tokens=1)
+```
+
+SQLiteの索引を使用し、全記憶をRAMに展開せず必要な行だけ読み込みます。
+OSのキャッシュは別です。オンライン学習は累積件数をSSDに保持し、変更された行だけ
+従来の一様基準L1回帰で再推定し、トランザクション単位で確定します。
+`OnlineMemory.from_pretrained(path)` で再開できます。書き込みは1接続、
+読出しはワーカーごとに別接続とし、文書は小さなチャンクで渡してください。
+残差LLMを用いたオンライン学習、忘却、SSDから直接LoRA出力は未対応です。
+
+### 中間層への挿入（実験的）
+
+```python
+from engramer import intermediate_memory
+
+with intermediate_memory(model, memory, model.model.layers[14], strength=0.1):
+    out = model.generate(**inputs, use_cache=False, max_new_tokens=1)
+```
+
+SmolLM2の14番目（0始まり）のブロック出力に、出力ヘッドの対象行を使ったリッジ射影で
+隠れ状態の補正を加えます。RAM・SSD双方の記憶に対応。
+パディングなし・KVキャッシュなしの単一推論処理が必要です。
+中間層での厳密なロジット補正やDeepSeek Engramと同じ構造ではありません。
+
+
+### ver.0.02 の実測結果
+
+SmolLM2-135M、CPU、3乱数シード、各64件の合成事実とWikiTextの2,048予測で比較。
+
+| 方式 | 再現率 | Wiki予測変化率 | Wiki NLL |
+| --- | ---: | ---: | ---: |
+| 一様基準 | 100% | 2.3% | 4.266 |
+| 残差 | 100% | 1.4% | 4.198 |
+| 残差LoRA（保護なし） | 42.7% | 99.2% | 38.116 |
+| 残差LoRA（保護あり） | 21.4% | 32.1% | 5.094 |
+
+ベースNLLは4.182。学習平均時間は一様基準0.119秒、残差8.003秒（モデル読込除外）。
+新規言い換えでゲートは正答率75%→100%に改善した一方、負例受理率50%→66.7%に悪化。
+**敵対的選択性の改善には未到達**です。
+
+116,735行のSQLite索引は3.66 MiB、開くのに0.007秒、平均検索14.27 µs。
+RAM版は4.01 MiB、0.351秒、2.24 µs。2,000クエリで結果が一致しました。
+物理SSDの性能検証ではなく、ローカルファイルシステムの測定です。
+64件のオンライン学習を8回に分け、作成を含め0.074秒で一括学習と同じ結果を確認。
+中間層挿入は最終層（29、強度10、seed 11）で87.5%再現・62.5%誤発火、
+14層では全強度で再現率0%でした。
+[実測CSV](benchmarks/results)・[論文](paper/engramer.tex) を参照。
+
 
 ## 言い換えを使う
 

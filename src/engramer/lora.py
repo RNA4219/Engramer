@@ -27,6 +27,8 @@ class LoraExport:
     rank: int
     contexts: int
     relative_error: float
+    protection_contexts: int = 0
+    protection_rms: float = 0.0
 
 
 def _prompts(adapter, calibration_ids, limit):
@@ -82,15 +84,19 @@ def _features(model, head, prompts, batch_size):
     return torch.cat(states)
 
 
-def _solve(x, y, rank, ridge):
+def _solve(x, y, rank, ridge, x0=None, beta=1.0):
     """Reduced-rank ridge regression of logit deltas Y on frozen activations X.
 
     For X = U diag(s) Vᵀ, project diag(s / sqrt(s² + λ)) Uᵀ Y onto
     its top left singular subspace, then undo the ridge rescaling. This
     minimizes ||X Aᵀ Bᵀ - Y||² + λ ||B A||² without forming B A.
     """
+    original_x, original_y = x, y
+    penalty = ridge * x.square().sum() / x.size(0)
+    if x0 is not None and beta > 0:
+        x = torch.cat((x, math.sqrt(beta) * x0))
+        y = torch.cat((y, y.new_zeros(len(x0), y.size(1))))
     u, s, vh = torch.linalg.svd(x, full_matrices=False)
-    penalty = ridge * s.square().sum() / x.size(0)
     if not torch.isfinite(penalty) or penalty <= 0:
         raise ValueError("expected finite, nonzero output-head activations")
     scale = (s.square() + penalty).rsqrt()
@@ -99,7 +105,9 @@ def _solve(x, y, rank, ridge):
     q = torch.linalg.eigh(t @ t.T).eigenvectors[:, -rank:]
     a = (q.T * scale) @ vh
     b = t.T @ q
-    error = torch.linalg.vector_norm((x @ a.T) @ b.T - y) / torch.linalg.vector_norm(y)
+    error = torch.linalg.vector_norm(
+        (original_x @ a.T) @ b.T - original_y
+    ) / torch.linalg.vector_norm(original_y)
     if not torch.isfinite(error) or not b.any():
         raise ValueError("could not fit a finite, nonzero LoRA on these calibration prompts")
     return a.float().contiguous(), b.float(), float(error)
@@ -115,6 +123,8 @@ def export_lora(
     ridge: float,
     max_contexts: int,
     batch_size: int,
+    protection_ids=None,
+    protection_weight: float = 1.0,
 ) -> LoraExport:
     try:
         from peft import LoraConfig
@@ -139,6 +149,8 @@ def export_lora(
         raise ValueError("base model vocabulary is smaller than the memory vocabulary")
     name = next(n for n, module in model.named_modules() if module is head)
 
+    if not math.isfinite(protection_weight) or protection_weight < 0:
+        raise ValueError("protection_weight must be finite and non-negative")
     prompts = _prompts(adapter, calibration_ids, max_contexts)
     updates = [adapter.lookup(p) for p in prompts]
     tokens = sorted({token for update in updates for token in update})
@@ -152,7 +164,21 @@ def export_lora(
         for token, delta in update.items():
             y[row, columns[token]] = strength * delta
     x = _features(model, head, prompts, batch_size)
-    a, b, error = _solve(x, y, rank, ridge)
+    x0 = None
+    if protection_ids is not None:
+        controls = _prompts(adapter, protection_ids, len(protection_ids))
+        if set(controls) & set(prompts):
+            raise ValueError("protection and calibration prompts must be disjoint")
+        x0 = _features(model, head, controls, batch_size)
+    a, b, error = _solve(x, y, rank, ridge, x0, protection_weight)
+    rms = (
+        0.0
+        if x0 is None
+        else float(
+            ((x0 @ a.double().T) @ b.double().T).square().sum() / (len(x0) * head.out_features)
+        )
+        ** 0.5
+    )
     rank = a.size(0)
     full_b = torch.zeros(head.out_features, rank, device="cpu", dtype=torch.float32)
     full_b[tokens] = b
@@ -177,4 +203,10 @@ def export_lora(
         directory / "adapter_model.safetensors",
         metadata={"format": "pt"},
     )
-    return LoraExport(rank=rank, contexts=len(prompts), relative_error=error)
+    return LoraExport(
+        rank=rank,
+        contexts=len(prompts),
+        relative_error=error,
+        protection_contexts=0 if x0 is None else len(x0),
+        protection_rms=rms,
+    )

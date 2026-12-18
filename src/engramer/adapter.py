@@ -87,10 +87,12 @@ class EngramAdapter:
         max_order: int = 5,
         l1: float = 0.05,
         min_count: int = 1,
+        model: PreTrainedModel | None = None,
+        batch_size: int = 16,
     ) -> EngramAdapter:
         """Fit separate documents of unpadded token IDs. Order counts prefix tokens."""
         config = _Config(vocab_size, min_order, max_order, float(l1), min_count, None)
-        return cls._fit(sequences, config)
+        return cls._fit(sequences, config, model, batch_size)
 
     @classmethod
     def fit_texts(
@@ -102,6 +104,8 @@ class EngramAdapter:
         max_order: int = 5,
         l1: float = 0.05,
         min_count: int = 1,
+        model: PreTrainedModel | None = None,
+        batch_size: int = 16,
     ) -> EngramAdapter:
         """Tokenize each document independently, with no padding or added BOS/EOS."""
         if isinstance(texts, str):
@@ -115,10 +119,12 @@ class EngramAdapter:
             while batch := list(islice(iterator, 256)):
                 yield from tokenizer(batch, add_special_tokens=False)["input_ids"]
 
-        return cls._fit(documents(), config)
+        return cls._fit(documents(), config, model, batch_size)
 
     @classmethod
-    def _fit(cls, sequences: Iterable[Iterable[int]], config: _Config) -> EngramAdapter:
+    def _fit(
+        cls, sequences: Iterable[Iterable[int]], config: _Config, model=None, batch_size=16
+    ) -> EngramAdapter:
         table = count_transitions(
             sequences, config.vocab_size, config.min_order, config.max_order
         )
@@ -134,7 +140,12 @@ class EngramAdapter:
         counts = np.fromiter(
             chain.from_iterable(v.values() for v in table.values()), np.int64, count=offsets[-1]
         )
-        weights = fit_logits(counts, offsets, config.vocab_size, config.l1)
+        if model is None:
+            weights = fit_logits(counts, offsets, config.vocab_size, config.l1)
+        else:
+            from .residual import fit_reference
+
+            weights = fit_reference(table, model, config.vocab_size, config.l1, batch_size)
         keep = weights != 0
         # Remove empty rows as well, so a shorter, informative suffix can still match.
         sizes = np.add.reduceat(keep.astype(np.int64), offsets[:-1])
@@ -189,6 +200,8 @@ class EngramAdapter:
         ridge: float = 1e-3,
         max_contexts: int = 256,
         batch_size: int = 16,
+        protection_ids: Sequence[Sequence[int]] | None = None,
+        protection_weight: float = 1.0,
     ) -> LoraExport:
         """Approximate memory logits with a standalone PEFT LoRA on the output head.
 
@@ -210,7 +223,15 @@ class EngramAdapter:
             ridge,
             max_contexts,
             batch_size,
+            protection_ids,
+            protection_weight,
         )
+
+    def save_ssd_pretrained(self, directory: str | Path) -> None:
+        """Write an indexed SQLite memory for disk-backed generation."""
+        from .ssd import save_ssd
+
+        save_ssd(self, directory)
 
     def save_pretrained(self, directory: str | Path) -> None:
         """Save just the adapter. The config travels inside the safetensors file."""

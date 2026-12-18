@@ -1,276 +1,184 @@
-\documentclass[10pt,a4paper]{article}
+\documentclass[11pt,a4paper]{article}
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
-\usepackage{mathpazo,amsmath,amssymb}
-\usepackage[scaled=0.92]{helvet}
-\usepackage{courier,microtype,booktabs,array,xcolor,tikz,graphicx}
-\usepackage[top=24mm,bottom=23mm,left=25mm,right=25mm,headheight=19pt,headsep=8mm,footskip=12mm]{geometry}
-\usepackage{titlesec,fancyhdr,caption}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage[margin=25mm]{geometry}
 \usepackage[numbers,sort&compress]{natbib}
-\usepackage{hyperref}
-\definecolor{ink}{HTML}{182F43}
-\definecolor{teal}{HTML}{006E69}
-\definecolor{muted}{HTML}{465D6E}
-\definecolor{light}{HTML}{E9F3F2}
-\definecolor{line}{HTML}{CCD9DF}
-\definecolor{rust}{HTML}{B34722}
-\hypersetup{colorlinks=true,citecolor=teal,linkcolor=teal,urlcolor=teal,
-  pdftitle={Engramer - Backpropagation-Free Knowledge Adaptation via Sparse Logistic Memory and Low-Rank Distillation},
-  pdfauthor={Okamoto hiroki},pdfsubject={Language model adaptation and controlled evaluations}}
-\urlstyle{same}
-\pagestyle{fancy}\fancyhf{}
-\fancyhead[L]{\sffamily\footnotesize\bfseries\color{teal}ENGRAMER}
-\fancyhead[R]{\sffamily\footnotesize\color{muted}Sparse logistic memory and low-rank distillation}
-\fancyfoot[L]{\sffamily\footnotesize\color{muted}Okamoto hiroki\quad\textcolor{line}{/}\quad December 2026}
-\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
-\renewcommand{\headrule}{\hbox to\headwidth{\color{line}\leaders\hrule height .45pt\hfill}}
-\fancypagestyle{front}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}\renewcommand{\headrule}{}}
-\titleformat{\section}{\sffamily\bfseries\Large\color{ink}}{\textcolor{teal}{\thesection}}{.65em}{}
-\titleformat{\subsection}{\sffamily\bfseries\large\color{ink}}{\thesubsection}{.6em}{}
-\titlespacing*{\section}{0pt}{13pt}{6pt}
-\titlespacing*{\subsection}{0pt}{10pt}{4pt}
-\captionsetup{hypcap=false,font=small,labelfont={bf,sf,color=teal},labelsep=quad,
-  justification=raggedright,singlelinecheck=false,skip=5pt}
-\newcommand{\lead}[1]{\textsf{\textbf{\color{ink}#1}}\enspace}
-\newcommand{\kicker}[1]{{\sffamily\bfseries\fontsize{9}{11}\selectfont\color{teal}\MakeUppercase{#1}\par}}
+\usepackage[hidelinks]{hyperref}
 \newcommand{\norm}[1]{\lVert#1\rVert_F}
-\newcommand{\trans}{^{\mathsf T}}
-\newcommand{\RR}{\mathbb R}
-\newcommand{\pct}{\%}
-\newcommand{\smalltable}{\small\sffamily\renewcommand{\arraystretch}{1.14}\setlength{\tabcolsep}{4.3pt}}
-\newcommand{\partpage}[1]{\clearpage\section{#1}}
-\newcommand{\takeaway}[1]{\par\smallskip\noindent\begingroup\setlength{\fboxsep}{9pt}\colorbox{light}{\parbox{\dimexpr\linewidth-18pt\relax}{\color{ink}#1}}\par\endgroup}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{4.6pt plus 0.6pt minus 0.4pt}
-\setlength{\emergencystretch}{2em}
-\linespread{1.08}
-\raggedbottom
-\input{metrics.tex}
+\newcommand{\smalltable}{\small\renewcommand{\arraystretch}{1.15}\setlength{\tabcolsep}{4pt}}
+\title{Engramer: Backpropagation-Free Sparse Residual Memory for Language Model Adaptation}
 \author{Okamoto hiroki}
-\title{Engramer -- Backpropagation-Free Knowledge Adaptation via Sparse Logistic Memory and Low-Rank Distillation}
-\date{18 December 2026}
+\date{18 December 2026 \\ Technical report (ver.0.02)}
 \begin{document}
-\thispagestyle{front}
-\kicker{Research report\hfill 18 December 2026}
-\vspace{3pt}
-{\color{teal}\hrule height 1.1pt}
-\vspace{10pt}
-{\fontsize{32}{36}\selectfont\bfseries\color{ink}Engramer\par}
-{\fontsize{17}{20}\selectfont\sffamily\color{ink}Backpropagation-Free Knowledge Adaptation via\\
-Sparse Logistic Memory and Low-Rank Distillation\par}
-\vspace{6pt}
-{\large\bfseries Okamoto hiroki\par}
-\vspace{6pt}
-\kicker{Abstract}
-\input{abstract.tex}
+\maketitle
+\begin{abstract}
+We introduce Engramer, a modular memory for adapting frozen autoregressive language
+models without backpropagation through the backbone. Engramer fits context-indexed
+$\ell_1$-regularized multinomial logistic residuals, learns a supervised confidence
+gate for semantic retrieval, and exports a standard low-rank adapter using
+protected reduced-rank ridge regression. Sparse memory can be queried and updated
+on a local disk-backed database. On SmolLM2-135M, residual lookup achieves 100\%
+replay accuracy on 64 synthetic facts over three seeds and reduces held-out
+WikiText-2 negative log likelihood from 4.266 to 4.198 relative to uniform-reference
+lookup; the unmodified model achieves 4.182. Semantic gating raises accuracy on
+new paraphrase templates from 75\% to 100\%, but increases false acceptance from
+50\% to 66.7\%. Protected residual rank-8 export lowers natural-text top-token
+changes from 99.2\% to 32.1\% while reducing replay accuracy from 42.7\% to 21.4\%.
+Online updates reproduce batch memory, and disk-backed lookup matches all 2,000
+tested queries. Experimental intermediate-layer intervention exhibits strong
+layer and strength sensitivity. These results establish feasibility and quantify
+limitations, rather than demonstrate equivalence to neural conditional memory.
+\end{abstract}
+
 \section{Introduction}
-Updating a small set of associations in a language model presents two distinct problems.
-A developer may want a precise trigger that can be inspected or deleted. A deployment
-system may instead require an ordinary low-rank adapter with no custom code at inference.
-Can a single set of observations support both uses, and what changes in the conversion?
+Updating a small set of associations in a frozen language model requires precise
+recall, robustness to wording changes, and minimal intervention outside the edit
+scope. Gradient-based parameter-efficient fine-tuning is widely used, but
+distilling a localized memory into shared parameters can create interference.
+Engramer explores a lightweight alternative: estimate sparse corrections from
+token transitions and apply them through exact lookup, semantic routing, or
+a portable output-head adapter. The proposed system additionally supports
+persistent local memory and incremental count updates. Our contributions are
+(i) a scalar optimality solver for frozen-model residuals, (ii) supervised
+routing with explicit abstention, (iii) an anchor-regularized rank-constrained
+export, and (iv) a reproducible evaluation of recall, locality and storage.
+The implementation is publicly available at
+\url{https://github.com/Summer110622/Engramer}.
 
-Engramer estimates a sparse correction for each observed token suffix. A lookup
-can apply the correction directly during decoding. For a portable alternative, a
-single pass over calibration prompts supplies frozen hidden vectors. Reduced-rank
-ridge regression maps them to the same corrections, producing two matrices for the
-language model's output layer. The memory fit needs only token IDs. Conversion needs
-the base model but no gradients.
+\section{Related Work}
+Engram uses scalable lookup of hashed learned embeddings inside Transformer
+layers~\cite{engram}; our primary mechanism instead operates on output logits.
+Infini-gram retrieves continuations from long token contexts~\cite{infini},
+and n-gram logit scaling has been used to steer language generation~\cite{ngram}.
+Sparse-plus-low-rank maximum entropy models combine both parameter
+structures~\cite{sparse}; here sparse estimation precedes low-rank projection.
+LoRA~\cite{lora} and PEFT~\cite{peft} provide portable parameter-efficient
+adapters. Our projection uses the classical reduced-rank ridge
+estimator~\cite{ridge} rather than gradient training. We do not evaluate against
+a trained Engram architecture and make no claim of equivalent quality or scale.
 
-\subsection{What counts as a successful edit?}
-Consider the statement \emph{The badge for office 042 is green}. Predicting the color
-after the original prompt measures recall. Changing the introduction while retaining
-the key tests prefix robustness. Rephrasing the end tests transfer. Replacing
-\emph{badge} with \emph{rent} tests whether the update fires when it should stay silent.
-A single accuracy number can conceal these differences.
-
-\input{front_example.tex}
-\lead{Scope.}We study single-token associations, a small public language model, and
-a fixed sample of natural text. The tests isolate the effects of suffix length,
-calibration context and rank. They do not establish general factual reasoning.
-
-\partpage{Sparse conditional memory}
-\subsection{One logistic model per suffix}
-A document is a sequence of token IDs from a vocabulary of size $V$. At position $t$,
-we count the next token $x_t$ after each suffix $c=x_{t-k:t-1}$ for which the document
-contains $k$ preceding tokens. Counts reset at document boundaries. Let $S_c$ contain
-the observed next tokens, $K=|S_c|$, and $f_i$ be their within-context relative
-frequencies. We omit $c$ below. Features are one-hot context indicators. A coefficient
-for an unobserved token stays fixed at zero. For each context the mean cross-entropy
-with an $\ell_1$ penalty is
-\begin{equation}
- \mathcal L(w)=\log\!\left(V-K+\sum_{i\in S_c}\exp w_i\right)
- -\sum_{i\in S_c} f_i w_i+\lambda\sum_{i\in S_c}|w_i|,\quad 0<\lambda<1 .
- \label{eq:loss}
-\end{equation}
-The normalization by context count makes the solution invariant to uniformly
-duplicating a context's observations. It also gives a singleton the same empirical
-distribution as a unanimous set of a thousand examples. A minimum support filter
-can exclude such low-evidence contexts before fitting.
-
-\subsection{A scalar equation from the optimality conditions}
-Let $a$ be the reciprocal softmax normalizer. Every unobserved token then has
-probability $a$, and an observed token has $p_i=a\exp w_i$. Convexity makes
-$0\in p_i-f_i+\lambda\partial |w_i|$ both necessary and sufficient. If $w_i>0$,
-$p_i=f_i-\lambda>a$. If $w_i<0$, $p_i=f_i+\lambda<a$. Otherwise
-$p_i=a$ and $|a-f_i|\leq\lambda$. Combining these cases gives
+\section{Method}
+\subsection{Sparse next-token memory}
+Within each independent document, count next-token transitions for suffixes
+of length $k\in[k_{\min},k_{\max}]$. Let $S_c$ be observed continuations
+and $f_i$ the normalized count in context $c$. For a frozen reference
+distribution $q$, let $p_i=q_i\exp(w_i)/Z$ and restrict $w_i=0$ for $i\notin S_c$.
+The objective is
+\[
+\min_w -\sum_{i\in S_c} f_i\log p_i+\lambda\sum_{i\in S_c}|w_i|.
+\]
+For uniform $q_i=1/V$, the memory is independent of the backbone. For
+residual fitting, $q$ is obtained from a forward pass over each suffix alone.
+The optimality condition $0\in p_i-f_i+\lambda\partial |w_i|$ implies
 \begin{align}
- p_i(a)&=\operatorname{clip}(a,f_i-\lambda,f_i+\lambda),&
- w_i&=\log p_i(a)-\log a,\\
- g(a)&=(V-K)a+\sum_{i\in S_c}p_i(a)=1. \label{eq:root}
+p_i(a)&=\operatorname{clip}(a q_i,f_i-\lambda,f_i+\lambda),\
+1&=a\sum_{i\notin S_c}q_i + \sum_{i\in S_c}p_i(a),\
+w_i&=\log p_i(a)-\log(aq_i).
 \end{align}
-The left side of Eq.~\eqref{eq:root} is continuous and nondecreasing, with
-$g(0)<1$ and $g(1)\geq 1$. For $K<V$ the solution is unique. With full coverage,
-a flat interval can give equivalent probability vectors. Any root on this interval
-is valid.
+We solve the monotone scalar normalization with bisection in log space.
+Zero coefficients are discarded. At inference, the longest nonempty
+matching suffix contributes additive logits $\gamma w$; a miss is a no-op.
+A singleton uniform-reference row is equivalent to adding a constant
+$\log((1-\lambda)(V-1)/\lambda)$ to its observed token. Counts do not
+cross document boundaries.
 
-\lead{Fast path.}Take $P=\{i:f_i>\lambda\}$. If all these lower bounds are active
-and the remaining entries stay at $a$, the candidate is
-\begin{equation}
- a_0=\frac{\sum_i \min(f_i,\lambda)}{V-|P|}.
-\end{equation}
-We verify the assumed inequalities. If the denominator vanishes or the check fails,
-we use 52 geometric bisection steps on $[\lambda/V,1]$. This lower bound follows
-from $g(a)\leq Va+\sum_i(f_i-\lambda)_+\leq Va+1-\lambda$.
-All operations run over observed pairs. The solver stores no dense context-by-vocabulary
-matrix. It removes coefficients below $10^{-12}$ in absolute value before storing
-the remaining values as FP32.
+\subsection{Supervised routing and knowledge protection}
+A frozen multilingual MiniLM encoder embeds normalized prompts; numeric ID strings (including leading zeros and ordering) define hard buckets. Canonical prompts and aliases are prototypes. Given the best eligible prototype, the confidence gate estimates
+$\sigma(\theta^\top\phi)$, where $\phi$ comprises intercept, cosine similarity,
+competing-score gap, competitor score, and $\log(1+\text{bucket size})$.
+A damped Newton solver minimizes binary cross-entropy plus $0.01\|\theta\|^2/2$
+on labeled queries. A label is one only when the selected canonical owner is
+correct. Missing numeric groups, negative winners and ties remain hard
+rejections. The reported gate is thresholded at 0.5.
 
-\lead{Row sparsity.}If $V\lambda>1$, then $g(\lambda)\ge V\lambda>1$. Hence $a<\lambda$,
-so a negative coefficient would require $p_i=f_i+\lambda<a$, a contradiction.
-Every nonzero coefficient therefore consumes more than $\lambda$ of empirical
-mass. At $\lambda=0.05$ each row has at most 19 active tokens, even if every
-vocabulary item was observed. A diffuse row can disappear entirely.
+For PEFT export we add a protected activation matrix $X_0$ from independent
+unrelated prompts:
+\[
+\min_{\operatorname{rank}(W)\le r}
+\norm{XW-Y}^2+\beta\norm{X_0 W}^2+\rho\norm{W}^2 .
+\]
+For edit activations $X$ and sparse logit targets $Y$, let $\rho=10^{-3}\norm{X}^2/n$. Solve using augmented inputs
+$[X;\sqrt{\beta}X_0]$ and targets $[Y;0]$, while keeping $\rho$ computed
+from edit activations only. For augmented thin SVD $X'=U\operatorname{diag}(s)R^\top$,
+let $D=\operatorname{diag}((s_j^2+\rho)^{-1/2})$ and $T=D\operatorname{diag}(s)U^\top Y'$.
+If $Q$ contains the leading $r$ eigenvectors of $TT^\top$, save
+$A=Q^\top DR^\top$ and $B=T^\top Q$ as PEFT factors (alpha equals rank). This penalizes intervention on the supplied
+controls, not on every possible unrelated prompt.
 
-\subsection{Inference and a useful control}
-The longest matching nonempty row modifies base scores by $z'_i=z_i+\gamma w_i$.
-A miss leaves every score unchanged. For a single observed continuation with
-$\lambda<1-1/V$, the correction equals
-$\log((1-\lambda)(V-1)/\lambda)$. For $V=49{,}152$ and $\lambda=0.05$ this is
-$13.75$ logits. A frequency table with the same bonus on its modal token therefore
-makes exactly the same update on singleton rows. This motivates the count baseline.
+\subsection{SSD storage and incremental learning}
+A SQLite B-tree indexes binary token suffixes; rows hold sparse token IDs
+and FP32 coefficients. The read-only interface loads queried rows rather
+than materializing all keys and can bound SQLite's page cache. The OS may
+also retain cached pages. The online interface stores cumulative counts
+in a second table, including rows below the minimum support or with zero
+weights. An append transaction adds counts and refits only changed rows
+using the uniform-reference objective. This is equivalent to batch training
+on the concatenated collection of independent documents, not concatenation
+into one sequence. Online residual fitting and forgetting are not implemented.
 
-\partpage{From a lookup table to a LoRA adapter}
-\subsection{Specify the inputs that the adapter should match}
-For $n$ calibration prompts, let $X\in\RR^{n\times d}$ contain the final-position
-inputs to the frozen language model head. Let $Y\in\RR^{n\times m}$ hold the desired
-additive corrections $\gamma w$ for the $m$ tokens with nonzero corrections somewhere
-in the batch. Unmatched prompts, if supplied, have zero targets. Using the original
-prompts preserves the preceding context seen by the model. Using stored suffixes
-requires no original prompts, but a suffix in isolation may have a different hidden
-representation.
+\subsection{Experimental intermediate-layer intervention}
+Let $E_S$ denote the frozen output projection rows for the retrieved tokens.
+For the sparse correction $w_S$, we inject the direction
+\[
+h=E_S^\top(E_SE_S^\top+\rho_h I)^{-1}w_S
+\]
+at a chosen decoder block output, multiplied by a strength parameter.
+The downstream network is nonlinear: this is only a ridge-based proxy for
+the desired score change, not an exact inverse of the downstream Jacobian.
+The implementation uses unpadded inputs, no KV cache and one forward at a time.
 
-We approximate the correction with two LoRA factors $A\in\RR^{r\times d}$ and
-$B\in\RR^{m\times r}$. The scale is one because the saved LoRA alpha equals the
-rank~\cite{lora}. With $W=A\trans B\trans$, we solve
-\begin{equation}
- \min_{\operatorname{rank}(W)\leq r}
- \norm{XW-Y}^2+\rho\norm{W}^2,\qquad
- \rho=\eta\,\norm{X}^2/n,\quad\eta=10^{-3}.
- \label{eq:ridge}
-\end{equation}
+\section{Experiments}
+\subsection{Setup}
+We use FP32 SmolLM2-135M~\cite{smol,smolmodel}, pinned at revision
+\texttt{93efa2f}, on CPU. For each of seeds 11, 29 and 47, assign 64 office
+IDs (000--063) to eight balanced nonce color labels. Each association has
+a nine-token prompt and a one-token answer. Train on complete ten-token
+statements with orders 2--5, $\lambda=0.05$ and unit output strength.
+Accuracy is full-vocabulary top-1 recall; foil changes compare the top
+prediction on rent queries to the unmodified model. Natural text uses the
+first 64 eligible WikiText-2 raw test rows~\cite{wikitext}, 32 predictions
+per row. Log loss is in nats. All methods use identical observations.
+The protected exports use rank 8 and 128 independent WikiText training
+prompts with weight 10. The gate trains on six positive and six negative
+earlier wording families, then evaluates four new positive and six
+adversarial negative templates, each instantiated for the same 64 IDs.
+The test includes near-neighbor attributes, namespace and ID changes.
+Encoder revision \texttt{e8f8c21} is fixed. Model startup is excluded from
+reported adaptation timings.
+\input{release002_metrics.tex}
 
-\subsection{Closed-form factorization}
-Take the thin singular value decomposition $X=U\operatorname{diag}(s)R\trans$ and put
-$D=\operatorname{diag}((s_j^2+\rho)^{-1/2})$. Components of $W$ orthogonal to the
-columns of $R$ only add penalty. With $W=RDC$, completing the square in
-Eq.~\eqref{eq:ridge} reduces the problem, up to a constant, to
-\begin{equation}
- \min_{\operatorname{rank}(C)\leq r}\norm{C-T}^2,\qquad
- T=D\operatorname{diag}(s)U\trans Y.
-\end{equation}
-Let $Q$ contain the leading $r$ eigenvectors of $TT\trans$. The truncated singular
-value solution $C=QQ\trans T$ yields the reduced-rank ridge estimator~\cite{ridge},
-which we store as
-\begin{equation}
- A=Q\trans DR\trans,\qquad B=T\trans Q .
-\end{equation}
-The implementation caps $r$ by $\min(n,d,m)$, solves in FP64 on CPU, and expands
-$B$ with zero rows before saving both factors in FP32. Output storage is
-$4r(d+V)$ bytes plus metadata. The fitted adapter loads through the standard
-PEFT interface~\cite{peft}. No external lookup runs during inference.
+\section{Limitations and Ethical Considerations}
+The controlled tasks measure synthetic single-token associations, not factual
+reasoning, multi-token generation, or long-context task performance. The
+reference distribution is based on isolated suffixes and can differ from that
+of full prompts. The gate is trained using a small number of correlated
+templates; accepting more paraphrases also increases false acceptance.
+Anchor protection trades off recall for lower measured score interference
+and does not imply preservation of general knowledge. Disk throughput
+depends on hardware and caching; our local filesystem test is not a physical
+SSD certification. Incremental updates keep all observed counts, so disk
+space grows, and no forgetting or online residual fit is provided. Intermediate
+block injection is an output-head proxy with no KV cache support, and
+late-block success does not imply arbitrary-layer effectiveness.
+Stored prompts and counts may expose private training data; local memory
+files should be protected and not published unintentionally.
 
-\lead{What the fit error measures.}We report $\norm{XW-Y}/\norm{Y}$ on the calibration
-inputs before serialization. This is an error on additive scores. A small value gives
-no guarantee of identical argmax decisions on other prompts. A linear projection
-can act on an input that would have missed every lookup key.
+\section{Conclusion}
+Engramer offers sparse, incremental memory and standard adapter export
+without differentiating through the base language model. The evaluations
+demonstrate exact lookup recall and disk persistence, but also show the
+cost of broadening routing and approximating retrieval with a shared
+low-rank projection. Future work should focus on independent calibration
+sets, context-specific residual reference models, and layer-specific
+surrogates that better approximate downstream effects.
 
-\subsection{When a count target is sufficient}
-If every calibration prompt matches a singleton row, $Y$ is a scaled one-hot
-label matrix. The scale is the same for every prompt. Under these conditions,
-distilling the logistic memory is equivalent to fitting ridge regression to
-scaled labels. No performance gap on this task can be attributed to a uniquely
-logistic signal. Contexts with several plausible continuations provide a
-stronger test of the sparse estimator.
-
-\subsection{Relation to previous work}
-Engram retrieves hashed embeddings inside a Transformer~\cite{engram}.
-Infini-gram uses long suffix matches to predict continuations~\cite{infini}.
-Work on logit steering adds $n$-gram information during generation and documents
-sensitivity to the mixing strength~\cite{ngram,limits}. Sparse-plus-low-rank maximum
-entropy models estimate both components jointly~\cite{sparse}. Here the sparse model
-is fitted first and a separate projection approximates its output. Doc-to-LoRA learns
-a hypernetwork for context distillation~\cite{doclora}. Our projection instead solves
-a new regression for each memory and base model.
-\partpage{Evaluation design}
-\subsection{A controlled association task}
-The base model is SmolLM2-135M~\cite{smol,smolmodel}, a decoder with 30 layers,
-hidden dimension 576, and a vocabulary of 49,152 tokens. We use FP32 weights
-and score the full vocabulary at the last input position. A correct prediction
-means that the highest-scoring token equals the assigned color, including the
-leading space. There is no restriction to the eight answer tokens.
-
-For each of three seeds (11, 29, 47), we shuffle eight copies of each of
-\emph{red, green, blue, black, yellow, purple, white, orange} over office IDs
-000--063. All 64 prompts are nine tokens long. Each answer adds exactly one
-token. We verify the joint tokenization before fitting. All adapted methods use the same
-64 associations. The prefix and rewrite probes use held-out wording for these
-same IDs. They do not test learning facts about unseen offices.
-
-\lead{Controls.}The attribute foil replaces \emph{badge} with \emph{rent}.
-The unseen-ID control adds 100 to the office number, retaining the final two digits.
-We measure the fraction of top predictions that change relative to the base model
-on each control. A change indicates an intervention, even when both predictions
-are plausible. On natural text we also measure mean negative log likelihood (NLL)
-in nats per token and the fraction of changed predictions.
-
-\subsection{Matched baselines and ablations}
-\lead{Count and sparse memories.}We fit each complete ten-token statement as one
-document, including its internal transitions. The default suffix lengths are
-2 through 5, with minimum count one, $\lambda=0.05$ and $\gamma=1$. The count
-control uses the modal continuation of the longest observed suffix, with ties
-resolved by the smallest token ID. Its bonus is the singleton correction of
-Section~2.3. A second sparse run uses lengths 8 and 9, so that a matching suffix
-must include the attribute.
-
-\lead{Exported adapters.}We compare calibration on the stored suffixes with
-calibration on the 64 original nine-token prompts. The former samples 256
-stored keys with seed 0. The latter uses the replay inputs themselves, with no
-prefix, rewrite or foil prompts. We sweep ranks 2, 4 and 8 on the original prompts, and
-use rank 8 for suffix calibration. PEFT reloads each LoRA for evaluation.
-
-\lead{Gradient-trained LoRA.}We train rank-8 LoRA with unit scaling, zero dropout,
-AdamW without weight decay, and full-batch cross-entropy on the answer token.
-One baseline trains the query and value projections of all layers for 32 steps
-at learning rate $10^{-3}$. The other trains the output head for 100 or 1,000 steps
-at $5\cdot10^{-3}$, caching the frozen hidden states and base logits. We added
-the longer run after observing slow optimization at 100 steps. These budgets define fixed comparisons. Other schedules may improve the scores.
-
-\subsection{Natural-text controls}
-For WikiText-2 raw~\cite{wikitext}, we take the first 64 stripped rows with
-at least 33 tokens per split, retaining the first 33 tokens of each. With
-teacher forcing this yields $64\times32=2{,}048$ targets per split. We reset
-context at each row and add no special tokens. The edit experiment uses the
-test slice only for evaluation. A separate experiment in Section~6 fits the
-memory on WikiText training rows instead of badge assignments.
-\subsection{Verification and aggregation}
-To reduce evaluation cost we reuse the frozen decoder states for output-only
-methods. For each LoRA we compare the scores on three prompts against a full
-forward pass after reloading. We evaluate query and value updates with new
-decoder states. No adapter is merged into the tied input embedding. We retain
-per-prompt token IDs and verify the aggregate recall and change rates against
-these predictions. Each seed receives equal weight.
-\input{results.tex}
-\input{natural.tex}
-\input{retrieval.tex}
-\input{cost.tex}
-\input{ending.tex}
+\paragraph{Reproducibility.}
+The repository includes tests, raw release CSVs, frozen model/data
+revisions and commands in the benchmark README. The reported revision
+uses Python 3.12, PyTorch 2.8.0 CPU, Transformers 4.57.6 and PEFT 0.18.1.
+No base model weights or raw WikiText corpus are redistributed.
+This is a technical report, not an accepted or peer-reviewed publication.
+\bibliographystyle{plainnat}
+\bibliography{references}
+\end{document}

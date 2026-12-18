@@ -30,7 +30,7 @@ bash benchmarks/run.sh
 | [scale.py](scale.py) | `scaling` contains 5 timings for each document count. The warmed tokenizer processes the text again in every timed call. |
 | [anchors.py](anchors.py) | `anchors` adds unmatched training prompts. `matched` holds the target corrections fixed and uses the last five prompt tokens. These two checks were added after inspecting the main results. |
 | [paraphrase.py](paraphrase.py) | Scores reworded prompts and negative controls on the two template sets described below. |
-| [report.py](report.py) | Checks the per-prompt rates and per-row losses, recomputes the paired bootstrap, and writes [metrics.tex](../paper/metrics.tex). |
+| [report.py](report.py) | Checks the per-prompt rates and per-row losses, recomputes the paired bootstrap, and writes legacy metrics.tex (not included in the current manuscript). |
 
 ## Reading the numbers
 
@@ -43,3 +43,26 @@ The replay probes use associations that were available for fitting. Prompt-calib
 [paraphrase.py](paraphrase.py) reloads the native memories from the edit study. The prompt index uses [multilingual MiniLM](https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2/tree/e8f8c211226b894fcb81acc59f3b34ba3efd5f42). This adds a separate encoder download of about 470 MB. The original rewrite served as a development probe. The additional templates are in [holdout.py](holdout.py) (set A) and [challenge.py](challenge.py) (set B). [query_config.py](query_config.py) fixes the first two aliases and thresholds. The exploratory contrast condition uses set A as additional supervision and is evaluated only on B.
 
 Use the entries in `paraphrases.csv` and `challenge_paraphrases.csv` to inspect family-level scores. The corresponding `paraphrase_ids.csv` files store top token IDs and masks in office order. The two `index.csv` files record build and save time after encoder loading. The report checks rates against the saved predictions. Each template is weighted equally. The effective diversity of phrasings is much lower than the number of token-level decisions.
+
+## Release ver.0.02
+
+Run the additional studies independently of the earlier results:
+
+```bash
+python benchmarks/release002.py
+python benchmarks/online_layer.py
+python benchmarks/report002.py
+```
+
+The first script compares uniform and residual memory and protected/unprotected
+rank-8 PEFT (128 independent WikiText training controls, weight 10). Gate
+supervision uses the old holdout families, and new fixed probe families are
+defined in the script; the test uses the same 64 synthetic entities, not
+unseen facts. The routing gate shares a single fit across seeds, so routing
+decisions repeat across seeds. The SSD study includes 1,000 valid hits and
+1,000 valid unseen-key misses, uses a local filesystem and a 4 MiB SQLite page cache;
+it is not a physical SSD cold-cache measurement. The second script measures
+64 facts in eight online transactions and experimental decoder intervention
+at layers 14/29 (0-based), on seed 11 only. Strengths 1 and 10 are exploratory
+after the initial 0.1 run, not a blind test. Raw CSVs are retained in results/.
+The report script regenerates the release table for the paper.
